@@ -21,13 +21,14 @@ To use Oyster's S3-compatible API, you create S3 access keys, configure the AWS 
 ## Prerequisites
 
 - An Oyster API key (Bearer token); see [Getting Started](../getting-started.mdx)
+- An Oyster admin key, to create S3 access keys; see [Authenticate with an admin key](../json-api/authentication.mdx#how-to-authenticate-with-an-admin-key)
 - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
   (for CLI usage)
 
 ## Step 1: Create S3 access keys
 
 Create access keys through the [Admin API](../json-api/admin.mdx#create-access-key)
-using admin-key authentication. Before running the command, set `$ADMIN_KEY` to your admin key, `$ACCOUNT_ID` to the ID of the account the access keys belong to, and `$OYSTER_URL` to your Oyster instance's endpoint URL, for example `http://localhost:3000`:
+using admin-key authentication. Before you run the command, set `$ADMIN_KEY` to your admin key, `$ACCOUNT_ID` to the UUID that [Create account](../json-api/admin.mdx#create-account) returns or that [List accounts](../json-api/admin.mdx#list-accounts) shows, and `$OYSTER_URL` to your Oyster instance's endpoint URL, for example `http://localhost:3000`:
 
 ```bash
 curl -s -X POST \
@@ -43,7 +44,7 @@ and limits.
 
 ## Step 2: Configure the AWS CLI
 
-Set up a named profile pointing at your Oyster instance. Set `$OYSTER_URL` to that instance's endpoint URL, for example `http://localhost:3000`:
+Set up a named profile pointing at your Oyster instance:
 
 ```bash
 aws configure set aws_access_key_id "OYAK1234567890ABCDEF" --profile oyster
@@ -89,7 +90,7 @@ aws --profile oyster s3api get-object \
 cat /tmp/downloaded.txt
 ```
 
-## How to configure AWS SDKs for Oyster
+## How do I configure AWS SDKs for Oyster?
 
 When using AWS SDKs programmatically, you need to set **path-style
 addressing** and a custom endpoint. Here are examples for common SDKs:
