@@ -323,7 +323,7 @@
       },
       "https://walrus-aggregator-testnet.cetus.zone": {
         "operator": "Cetus",
-        "cache": true
+        "functional": false
       },
       "https://walrus-aggregator-testnet.haedal.xyz": {
         "operator": "Haedal",
@@ -467,7 +467,7 @@
       },
       "https://walrusagg.testnet.pops.one": {
         "operator": "P-OPS Team",
-        "cache": false
+        "cache": true
       },
       "http://cs74th801mmedkqu25ng.bdnodes.net:8443": {
         "operator": "Blockdaemon",
