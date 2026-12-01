@@ -1,10 +1,137 @@
 [
   {
+    "id": "console-v0.3.0",
+    "date": "2026-11-30T12:23:46Z",
+    "category": "walrus-console",
+    "title": "Walrus Console v0.3.0",
+    "description": "API key create reserves now require `members`, so the server no longer chooses their recipients.\nRevoking a key moves it to `revoking` immediately, which frees its slot while unshares drain, and\nthe key list offers Resume revoke. Both file list routes accept an optional `status=active` query\nparameter. Console now asks for your account email as the last onboarding step and offers a Remind\nme later option.\n\nNested folders are available behind the `nested_folders_enabled` gate. This includes subfolder\nroutes, `folderId` for listing, uploading, and moving files, `recursive` subtree listing, a folder\ntree, and subfolder search. Fixes cover folder sizes after uploads, the upload dock closing early,\nand rename validation. This release also includes security strengthening.",
+    "badge": null,
+    "githubUrl": null,
+    "changes": [
+      {
+        "text": "store an account's campaign touches and return its first touch on /auth/me",
+        "url": null
+      },
+      {
+        "text": "ask for the account email as the last onboarding step and once for existing accounts, with a server-side Remind me later that brings it back up to three times, replacing the email updates prompt card",
+        "url": null
+      },
+      {
+        "text": "add the account email record and one-time code verification for a typed address behind the email updates gate",
+        "url": null
+      },
+      {
+        "text": "trace ordinary uploads from the request through the queue to each Oyster try, and observe the Console, Oyster and wait split per upload",
+        "url": null
+      },
+      {
+        "text": "Console tags (Google Analytics, ad pixels) run in a hidden frame on a separate domain",
+        "url": null
+      },
+      {
+        "text": "show each file's folder path in search results and the Home file list, and list matching subfolders in search, behind the nested-folders gate",
+        "url": null
+      },
+      {
+        "text": "Move to on the file and subfolder menus, with one folder tree shared by the move dialog and the upload destination, behind the nested-folders gate",
+        "url": null
+      },
+      {
+        "text": "list one folder or a subtree of a bucket with `folderId` and `recursive`, report each file's folder and path (the upload status included), and find subfolders in search",
+        "url": null
+      },
+      {
+        "text": "require `members` on api-key create reserves, so the server no longer chooses their recipients",
+        "url": null
+      },
+      {
+        "text": "add the email updates opt-in prompt, Settings block and consent endpoints behind a gate",
+        "url": null
+      },
+      {
+        "text": "add routes to create, read, list, rename, move and delete subfolders, off by default behind the `nested_folders_enabled` gate",
+        "url": null
+      },
+      {
+        "text": "add the folders table and repositories for nested folders, with every bucket given a root folder (release A, no user-facing change)",
+        "url": null
+      },
+      {
+        "text": "show the connected harness on the keys table and a Used tick on the last Connect MCP step",
+        "url": null
+      },
+      {
+        "text": "a file update can move the file to another folder of its bucket with `folderId`, behind the `nested_folders_enabled` gate; a name taken there gets the ` (n)` suffix and the response says so in `renamed_from`",
+        "url": null
+      },
+      {
+        "text": "add the Settings Notifications tab with account email setup, locked required groups and the product updates toggle behind the email updates gate",
+        "url": null
+      },
+      {
+        "text": "a Revoke moves the key to `revoking` at once, so its slot frees while the unshares drain; the key list offers Resume revoke, and a sponsor 429 on execute resends the signed transaction",
+        "url": null
+      },
+      {
+        "text": "sync consenting addresses to the SendGrid list and withdraw consent on SendGrid unsubscribes, bounces and spam complaints",
+        "url": null
+      },
+      {
+        "text": "point the tag frame at walrustags.mystenlabs.com (still behind the off `ads_frame_enabled` gate)",
+        "url": null
+      },
+      {
+        "text": "behind the nested-folders gate, the upload \"Select folder\" becomes a folder tree (subfolders at any depth, new subfolder or folder named in place), and a folder lists its subfolders before its files with breadcrumbs, new subfolder, rename, description and delete",
+        "url": null
+      },
+      {
+        "text": "an upload can name its destination folder with `folderId`, behind the `nested_folders_enabled` gate; an upload whose folder is deleted mid-flight fails as `upload_folder_deleting`",
+        "url": null
+      },
+      {
+        "text": "the folder and Home file lists ask only for finished files (`status=active`, a new optional query param on both file list routes), so a finished upload shows while the rest of its batch is still uploading",
+        "url": null
+      },
+      {
+        "text": "deleting an account clears the onboarding completion flags, so the next account in the same browser sees the welcome screens, tour and tooltips again",
+        "url": null
+      },
+      {
+        "text": "set Console's page location, referrer, title, client id and user id on the Google tag so Google Analytics reports them instead of the frame's",
+        "url": null
+      },
+      {
+        "text": "refuse wallet-like campaign values in the browser, as the API does",
+        "url": null
+      },
+      {
+        "text": "a folder's size on Home updates when an upload into it finishes, instead of showing the size from before the upload",
+        "url": null
+      },
+      {
+        "text": "the rename folder modal validates the name with the same rules as folder creation and compares it in NFC form",
+        "url": null
+      },
+      {
+        "text": "leave buckets the service signer already left on chain out of the revocation plan",
+        "url": null
+      },
+      {
+        "text": "the upload dock stays open after a failed upload instead of closing itself before the reason is read",
+        "url": null
+      },
+      {
+        "text": "Security strengthening",
+        "url": null
+      }
+    ]
+  },
+  {
     "id": "walrus-testnet-v1.61.0",
     "date": "2026-11-18T20:01:19Z",
     "category": "walrus",
     "title": "Walrus v1.61.0",
-    "description": null,
+    "description": "This release fixes a race in storage node garbage collection. Previously, a blob registration or\ninvalidation that arrived while the node was deleting that blob's expired data could be dropped.\n\nIt also fixes a hang on shutdown or self-restart. A node no longer hangs when it shuts down or\nrestarts itself while the background consistency check is running. One example is a restart after a\nTLS certificate renewal. The consistency check now stops when the node shuts down.",
     "badge": "Testnet",
     "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.61.0",
     "changes": [

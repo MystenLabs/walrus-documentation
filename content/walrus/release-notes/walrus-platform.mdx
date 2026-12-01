@@ -14,6 +14,13 @@ answer: Release notes for the Walrus decentralized storage platform.
 
 `Testnet` | November 18, 2026 | [GitHub](https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.61.0)
 
+This release fixes a race in storage node garbage collection. Previously, a blob registration or
+invalidation that arrived while the node was deleting that blob's expired data could be dropped.
+
+It also fixes a hang on shutdown or self-restart. A node no longer hangs when it shuts down or
+restarts itself while the background consistency check is running. One example is a restart after a
+TLS certificate renewal. The consistency check now stops when the node shuts down.
+
 #### Changes
 
 - [Fixed a race in garbage collection that could drop a blob registration or invalidation arriving while the blob's expired data was being deleted.](https://github.com/MystenLabs/walrus/pull/3874)
