@@ -157,7 +157,7 @@ GetObject supports `If-Match` and `If-None-Match` for cache validation:
 - `If-Match: "<etag>"`: Return the object only if its ETag matches.
   Returns `412 PreconditionFailed` on mismatch.
 - `If-None-Match: "<etag>"`: Return the object only if its ETag
-  differs. Returns `304 NotModified` if the ETag matches (useful for
+  differs. Returns HTTP status `304` (an HTTP response status, not an S3 error code) if the ETag matches (useful for
   cache validation).
 
 ```bash
@@ -176,7 +176,7 @@ aws --profile oyster s3api get-object \
 | `NoSuchBucket` | Bucket doesn't exist |
 | `NoSuchKey` | Object key doesn't exist |
 | `PreconditionFailed` | `If-Match` condition not met |
-| `NotModified` | `If-None-Match` matched; object unchanged (304) |
+| HTTP status `304` (no S3 error code) | `If-None-Match` matched; object unchanged |
 
 ## HeadObject
 
@@ -211,7 +211,7 @@ headers as [GetObject](#getobject). Returns `412 PreconditionFailed` or
 | `NoSuchBucket` | Bucket doesn't exist |
 | `NoSuchKey` | Object key doesn't exist |
 | `PreconditionFailed` | `If-Match` condition not met |
-| `NotModified` | `If-None-Match` matched; object unchanged (304) |
+| HTTP status `304` (no S3 error code) | `If-None-Match` matched; object unchanged |
 
 ## DeleteObject
 
