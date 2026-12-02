@@ -128,10 +128,12 @@ Use the SDK when you want to run the copy yourself. `analyze` is for a Claude me
 
 On hosted Mainnet, requests per minute, requests per hour, and delegate-key requests per minute are deployment settings (`RATE_LIMIT_REQUESTS_PER_MINUTE`, `RATE_LIMIT_REQUESTS_PER_HOUR`, and `RATE_LIMIT_DELEGATE_KEY_PER_MINUTE`). This repo does not record the hosted values. A self-hosted relayer with those 3 variables unset uses the code defaults in `services/server/src/rate_limit.rs`: 60 per minute, 500 per hour, and 30 per minute per key.
 
+The following table lists the cost of each call in points. [What unit are call costs in?](#unit-of-call-costs) explains the unit.
+
 | Call | Cost |
 | --- | --- |
 | `rememberBulk` | 10 |
-| `analyze` | 5, plus 1 per extracted fact, so at most 25 per call (the cap is 20 facts) |
+| `analyze` | 5, plus 1 per extracted fact; `analyze` returns at most 20 facts per call, so the total is at most 25 per call |
 | Status poll | 1 |
 
 Send one chunk, wait until it settles, then send the next. On HTTP 429, wait for the `Retry-After` header before retrying the call the relayer refused. The hourly refusal asks for 300 seconds. The hourly account cap is what stops a long import.
