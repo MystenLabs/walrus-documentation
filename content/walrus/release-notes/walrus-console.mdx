@@ -9,6 +9,44 @@ questions:
 answer: Release notes for Walrus Console.
 ---
 
+### Walrus Console v0.3.0
+
+November 30, 2026
+
+#### Changes
+
+- store an account's campaign touches and return its first touch on /auth/me
+- ask for the account email as the last onboarding step and once for existing accounts, with a server-side Remind me later that brings it back up to three times, replacing the email updates prompt card
+- add the account email record and one-time code verification for a typed address behind the email updates gate
+- trace ordinary uploads from the request through the queue to each Oyster try, and observe the Console, Oyster and wait split per upload
+- Console tags (Google Analytics, ad pixels) run in a hidden frame on a separate domain
+- show each file's folder path in search results and the Home file list, and list matching subfolders in search, behind the nested-folders gate
+- Move to on the file and subfolder menus, with one folder tree shared by the move dialog and the upload destination, behind the nested-folders gate
+- list one folder or a subtree of a bucket with `folderId` and `recursive`, report each file's folder and path (the upload status included), and find subfolders in search
+- require `members` on api-key create reserves, so the server no longer chooses their recipients
+- add the email updates opt-in prompt, Settings block and consent endpoints behind a gate
+- add routes to create, read, list, rename, move and delete subfolders, off by default behind the `nested_folders_enabled` gate
+- add the folders table and repositories for nested folders, with every bucket given a root folder (release A, no user-facing change)
+- show the connected harness on the keys table and a Used tick on the last Connect MCP step
+- a file update can move the file to another folder of its bucket with `folderId`, behind the `nested_folders_enabled` gate; a name taken there gets the ` (n)` suffix and the response says so in `renamed_from`
+- add the Settings Notifications tab with account email setup, locked required groups and the product updates toggle behind the email updates gate
+- a Revoke moves the key to `revoking` at once, so its slot frees while the unshares drain; the key list offers Resume revoke, and a sponsor 429 on execute resends the signed transaction
+- sync consenting addresses to the SendGrid list and withdraw consent on SendGrid unsubscribes, bounces and spam complaints
+- point the tag frame at walrustags.mystenlabs.com (still behind the off `ads_frame_enabled` gate)
+- behind the nested-folders gate, the upload "Select folder" becomes a folder tree (subfolders at any depth, new subfolder or folder named in place), and a folder lists its subfolders before its files with breadcrumbs, new subfolder, rename, description and delete
+- an upload can name its destination folder with `folderId`, behind the `nested_folders_enabled` gate; an upload whose folder is deleted mid-flight fails as `upload_folder_deleting`
+- the folder and Home file lists ask only for finished files (`status=active`, a new optional query param on both file list routes), so a finished upload shows while the rest of its batch is still uploading
+- deleting an account clears the onboarding completion flags, so the next account in the same browser sees the welcome screens, tour and tooltips again
+- set Console's page location, referrer, title, client id and user id on the Google tag so Google Analytics reports them instead of the frame's
+- refuse wallet-like campaign values in the browser, as the API does
+- a folder's size on Home updates when an upload into it finishes, instead of showing the size from before the upload
+- the rename folder modal validates the name with the same rules as folder creation and compares it in NFC form
+- leave buckets the service signer already left on chain out of the revocation plan
+- the upload dock stays open after a failed upload instead of closing itself before the reason is read
+- Security strengthening
+
+---
+
 ### Walrus Console v0.2.4
 
 November 9, 2026
