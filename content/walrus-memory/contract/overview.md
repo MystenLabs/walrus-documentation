@@ -59,7 +59,7 @@ MEMWAL_REGISTRY_ID=0x8bf82c9e09e36b8d1c38298f68b7cb68e7b8762887e7592add9986d5e9c
 
 For relayer setup and environment variable usage, see [Self-Hosting](/walrus-memory/relayer/self-hosting) and [Environment Variables](/walrus-memory/reference/environment-variables).
 
-## What it manages
+## What does the contract manage?
 
 - **Ownership:** Who owns a Walrus Memory account
 - **Delegate keys:** Which Ed25519 keys are authorized to act through the relayer
@@ -68,6 +68,9 @@ For relayer setup and environment variable usage, see [Self-Hosting](/walrus-mem
 
 The contract does not store memory content. It only manages identity, permissions, and access control.
 
+## What are the key objects in the account model?
+
+The account model uses `AccountRegistry`, `MemWalAccount`, and `DelegateKey`.
 
 ### `AccountRegistry`
 
@@ -83,7 +86,7 @@ A shared object representing a single user's account. It stores:
 | `delegate_keys`     | `vector<DelegateKey>` | List of authorized Ed25519 delegate keys               |
 | `created_at`        | `u64`                 | Account creation timestamp (epoch ms)                  |
 | `active`            | `bool`                | Whether the account is active (false = frozen)         |
-| `admin_quarantined` | `bool`                | Whether AdminCap containment blocks owner reactivation |
+| `admin_quarantined` | `bool`                | Whether Admin quarantine through `admin_deactivate_account` (AdminCap only) blocks owner reactivation |
 
 ### `DelegateKey`
 
@@ -127,12 +130,12 @@ A struct stored inside `MemWalAccount.delegate_keys`:
 | 24   | `EAllowlistRepinAfterImport`    | Root and counts cannot change after any import            |
 | 100  | `ENoAccess`                     | Seal access denied, caller is neither owner nor delegate |
 
-## Entry functions
+## Which entry functions does the contract expose?
 
 | Function                                                         | Description                                                                                              |
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `create_account(registry, clock)`                                | Create a new MemWalAccount (one per address)                                                             |
-| `add_delegate_key(account, registry, public_key, label, clock)`  | Add a delegate key; the contract derives its Sui address from the public key (owner only)                |
+| `create_account(registry, clock)`                                | Create a new MemWalAccount (one per address); `clock` records the account creation timestamp             |
+| `add_delegate_key(account, registry, public_key, label, clock)`  | Add a delegate key; the contract derives its Sui address from the public key and uses `clock` to record the key addition timestamp (owner only) |
 | `remove_delegate_key(account, registry, public_key)`             | Remove a delegate key (owner only)                                                                       |
 | `deactivate_account(account, registry)`                          | Freeze the account, Seal access and new delegate keys denied; removals remain available (owner only)    |
 | `reactivate_account(account, registry)`                          | Unfreeze the account unless Admin quarantine is active (owner only)                                      |
