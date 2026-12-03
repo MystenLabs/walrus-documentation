@@ -4,7 +4,7 @@
     "date": "2026-11-30T12:23:46Z",
     "category": "walrus-console",
     "title": "Walrus Console v0.3.0",
-    "description": null,
+    "description": "API key create reserves now require `members`, so the server no longer chooses their recipients.\nRevoking a key moves it to `revoking` immediately, which frees its slot while unshares drain, and\nthe key list offers Resume revoke. Both file list routes accept an optional `status=active` query\nparameter. Console now asks for your account email as the last onboarding step and offers a Remind\nme later option.\n\nNested folders are available behind the `nested_folders_enabled` gate. This includes subfolder\nroutes, `folderId` for listing, uploading, and moving files, `recursive` subtree listing, a folder\ntree, and subfolder search. Fixes cover folder sizes after uploads, the upload dock closing early,\nand rename validation. This release also includes security strengthening.",
     "badge": null,
     "githubUrl": null,
     "changes": [
@@ -131,7 +131,7 @@
     "date": "2026-11-18T20:01:19Z",
     "category": "walrus",
     "title": "Walrus v1.61.0",
-    "description": null,
+    "description": "This release fixes a race in storage node garbage collection. Previously, a blob registration or\ninvalidation that arrived while the node was deleting that blob's expired data could be dropped.\n\nIt also fixes a hang on shutdown or self-restart. A node no longer hangs when it shuts down or\nrestarts itself while the background consistency check is running. One example is a restart after a\nTLS certificate renewal. The consistency check now stops when the node shuts down.",
     "badge": "Testnet",
     "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.61.0",
     "changes": [
