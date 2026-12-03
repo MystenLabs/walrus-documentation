@@ -130,7 +130,7 @@ const manual = MemWalManual.create({
 
 ## Config notes
 
-- `suiNetwork` defaults to `mainnet`
+- `suiNetwork` defaults to `mainnet`; set it explicitly to target another network, as the headless agent example below does with `suiNetwork: "testnet"`
 - `packageId` is the immutable first-published package used by Seal; after a
   compatible upgrade, set `sealPolicyPackageId` to the current policy package
 - `sealServerConfigs` lets the client configure independent or committee Seal servers; committee entries require `aggregatorUrl`
