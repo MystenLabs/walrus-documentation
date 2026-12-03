@@ -68,9 +68,9 @@ For relayer setup and environment variable usage, see [Self-Hosting](/walrus-mem
 
 The contract does not store memory content. It only manages identity, permissions, and access control.
 
-## What are the key objects in the account model?
+## What types make up the account model?
 
-The account model uses `AccountRegistry`, `MemWalAccount`, and `DelegateKey`.
+The account model uses the `AccountRegistry` and `MemWalAccount` objects and the `DelegateKey` struct.
 
 ### `AccountRegistry`
 
@@ -86,7 +86,7 @@ A shared object representing a single user's account. It stores:
 | `delegate_keys`     | `vector<DelegateKey>` | List of authorized Ed25519 delegate keys               |
 | `created_at`        | `u64`                 | Account creation timestamp (epoch ms)                  |
 | `active`            | `bool`                | Whether the account is active (false = frozen)         |
-| `admin_quarantined` | `bool`                | Whether Admin quarantine through `admin_deactivate_account` (AdminCap only) blocks owner reactivation |
+| `admin_quarantined` | `bool`                | Whether an AdminCap holder quarantined the account with `admin_deactivate_account`, which blocks owner reactivation |
 
 ### `DelegateKey`
 
