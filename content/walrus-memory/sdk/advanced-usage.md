@@ -12,7 +12,7 @@ keywords:
   - recallManual
   - withMemWal
 goal:
-  description: Call registerEntry() to store a pre-uploaded blob, use analyze() to extract and store structured facts from long content, and wire up withMemWal middleware for automatic recall in AI generation pipelines.
+  description: Call rememberManual() to store already-encrypted data with a precomputed vector, use analyze() to extract and store structured facts from long content, and wire up withMemWal middleware for automatic recall in AI generation pipelines.
   requires:
     - has_frontmatter:
         - title
