@@ -63,7 +63,7 @@ Before you extend or depend on a blob, check that it is still stored and see whe
 $ walrus blob-status --blob-id <BLOB_ID>
 ```
 
-This reports whether the blob is stored and its availability period. Read the current epoch with `walrus info`, then compare it against the blob's end epoch to see how much time remains. A blob expires at the beginning of its end epoch, so renew it before the current epoch reaches that value.
+This reports whether the blob is stored and its availability period. Read the current epoch with `walrus info`, then compare it against the blob's end epoch to see how much time remains. A blob expires at the beginning of its end epoch, so the last epoch in which the blob is available is the epoch before its end epoch. Renew the blob before the current epoch reaches the end epoch.
 
 To check programmatically, read the blob's `Blob` object from Sui and compare the current epoch against `storage.end_epoch`. See [Verify blob availability before acting](/docs/walrus-client/verifying-availability) for the object fields and a TypeScript check.
 
@@ -97,7 +97,7 @@ Delete a blob with the following command:
 $ walrus delete --blob-id <BLOB_ID>
 ```
 
-You can also invoke the delete command by specifying a `--file <PATH>` option to derive the blob ID from a file, or by using `--object-id <SUI_ID>`. Before deleting a blob, the `walrus delete` command asks for confirmation unless you specify the `--yes` option.
+You can also invoke the delete command by specifying a `--file <PATH>` option to derive the blob ID from a file, or by using `--object-id <SUI_ID>`, where `<SUI_ID>` is the blob object ID, that is, the ID of the Sui object that corresponds to the blob (`walrus delete` names this flag `--object-id`, while `walrus extend` and `walrus share` name the equivalent flag `--blob-obj-id`). Before deleting a blob, the `walrus delete` command asks for confirmation unless you specify the `--yes` option.
 
 The `delete` command reclaims the storage object associated with the deleted blob, which is reused to store new blobs automatically. The delete operation provides flexibility around managing [storage costs](/docs/system-overview/storage-costs) and reusing storage.
 
