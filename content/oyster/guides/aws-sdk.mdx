@@ -5,7 +5,9 @@ keywords: [ Oyster, S3-compatible API, AWS SDK, boto3, Python, JavaScript, TypeS
 ---
 
 These examples show complete workflows using AWS SDKs with Oyster's
-S3-compatible API. For initial SDK setup, see [S3 setup](../s3-api/setup.mdx).
+S3-compatible API. For initial SDK setup, see [S3 setup](../s3-api/setup.mdx). For iterating large buckets, see [Paginate through large listings](#paginate-through-large-listings).
+
+Every example uses `http://localhost:3000` as the Oyster endpoint. Replace it with your `$OYSTER_URL`. The S3-compatible API needs no separate port or endpoint.
 
 ## Python (boto3)
 
@@ -97,7 +99,7 @@ s3.delete_object(Bucket="my-bucket", Key="hello.txt")
 
 ### Delete a bucket
 
-Delete every object in the bucket first. Oyster rejects `delete_bucket` while the bucket still holds objects.
+Delete every object in the bucket first. Oyster rejects `delete_bucket` while the bucket still holds objects. To remove objects, see [Delete an object](#delete-an-object). The [Full workflow](#full-workflow) example deletes each object before it deletes the bucket.
 
 ```python
 s3.delete_bucket(Bucket="my-bucket")
