@@ -66,7 +66,7 @@ for (const memory of result.results) {
 
 ## Worked example: a versioned agent dataset
 
-This agent revises a dataset over time and keeps an auditable lineage. Each revision is written as a new immutable blob, and the agent records a small lineage entry that links the new version to its parent. The agent writes dataset content to the `dataset` namespace and lineage records to the `dataset-lineage` namespace, so you can query the history on its own.
+This agent revises a dataset over time and keeps an auditable lineage. Each revision is written as a new immutable blob, and the agent records a small lineage entry that links the new version to its parent. The agent writes dataset content to the `dataset` namespace and lineage records to the `dataset-lineage` namespace, so you can query the history on its own by calling `recall` with `namespace: "dataset-lineage"`.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/sdk/versioned-datasets.md" target="_blank" className="code-source-link">Source: sdk/versioned-datasets.md</a>
 

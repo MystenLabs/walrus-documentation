@@ -45,7 +45,7 @@ Advanced Walrus Memory features include manual registration (`rememberManual()` 
 
 Use:
 
-- `rememberManual()` when you already have encrypted payload plus vector
+- `rememberManual({ encryptedData, vector, namespace? })` when you already have encrypted payload plus vector; the result contains `id`, `blob_id`, `owner`, and `namespace`
 - `recallManual()` when you already have a query vector
 
 ## How does `analyze()` extract facts?
