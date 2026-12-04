@@ -14,6 +14,16 @@ answer: 'Release notes for Walrus Memory, MCP, TypeScript SDK, Python SDK, and O
 
 <TabItem value="mcp" label="MCP" default>
 
+### Walrus Memory MCP v0.2.1
+
+December 3, 2026 | [GitHub](https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/memwal-mcp%400.2.1)
+
+#### Changes
+
+- [Improve remote-host, container, and headless-bot login diagnostics in `memwal_login` prompts and `url_not_ready` fallbacks, generating environment-aware copy-credentials instructions (`--dev`, `--local`, `--relayer`, `--web-url`) so users do not open unreachable loopback links from another device.](https://github.com/MystenLabs/MemWal/pull/989)
+
+---
+
 ### Walrus Memory MCP v0.2.0
 
 November 9, 2026 | [GitHub](https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/memwal-mcp%400.2.0)
@@ -319,6 +329,16 @@ tools. Includes memory tools for remember, recall, analyze, and restore.
 </TabItem>
 
 <TabItem value="sdk" label="TypeScript SDK">
+
+### Walrus Memory TypeScript SDK v0.1.15
+
+December 3, 2026 | [GitHub](https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/memwal%400.1.15)
+
+#### Changes
+
+- [Bound `SessionKey.create` during SEAL session construction to `preflightTimeoutMs` with classified `MemWalRequestTimeout` (504, phase: `"preflight SessionKey.create"`), applying the deadline per transport candidate so a stalled preferred gRPC client falls back to network-derived GraphQL within the remaining budget while retaining any advertised `suiRpcUrl` JSON-RPC endpoint for explicit `suiTransport: "jsonrpc"`, networks without a public GraphQL host (localnet/devnet), and final fallback after GraphQL.](https://github.com/MystenLabs/MemWal/pull/1367)
+
+---
 
 ### Walrus Memory TypeScript SDK v0.1.14
 
@@ -642,6 +662,14 @@ ephemeral SEAL sessions. SDK versions that do not include a nonce are rejected w
 
 <TabItem value="python" label="Python SDK">
 
+### Walrus Memory Python SDK v0.2.4
+
+December 3, 2026 | [GitHub](https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.2.4)
+
+Release memwal Python SDK v0.2.4
+
+---
+
 ### Walrus Memory Python SDK v0.2.3
 
 November 9, 2026 | [GitHub](https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.2.3)
@@ -795,6 +823,17 @@ Initial release of the Walrus Memory Python SDK.
 </TabItem>
 
 <TabItem value="openclaw" label="OpenClaw">
+
+### Walrus Memory OpenClaw v0.0.10
+
+December 3, 2026 | [GitHub](https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/oc-memwal%400.0.10)
+
+#### Changes
+
+- [Skip automatic capture for conversational opt-out directives (`do not remember`, `don't save`, `off the record`, `forget this`, `[no-save]`, `#nosave`) and suppress trailing assistant replies on opted-out or secret-bearing user turns (including across intermediate non-text `tool_result` user blocks) until the next normal user turn. Phrase matching is best-effort; use `[no-save]` / `#nosave` when you need a reliable marker. Suppression does not carry across later turns that restate a secret without matching secret patterns.](https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/oc-memwal%400.0.10)
+- [Exclude turns containing inline credentials, vendor API keys, PEM private keys, labelled 64-hex keys, seed phrases, and `key=value` or `key: value` secret assignments from automatic capture while keeping ordinary developer prose (`We never log request bodies in production`, `Our api_key is configured via Railway`) capturable.](https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/oc-memwal%400.0.10)
+
+---
 
 ### Walrus Memory OpenClaw v0.0.9
 
