@@ -10,7 +10,7 @@ keywords:
   - key management
   - Walrus Memory
 goal:
-  description: Initialize MemWalManual for browser wallet signing or headless agents, call registerEntry() with a pre-uploaded blob and pre-computed embedding, and use search() to run a vector query without storage.
+  description: Initialize MemWalManual for browser wallet signing or headless agents, call rememberManual() to embed and encrypt a memory on the client and store it through the relayer, and call recallManual() to search for matching memories and decrypt them locally.
   requires:
     - has_frontmatter:
         - title

@@ -59,7 +59,7 @@ These pieces work together to publish, resolve, and serve a site. For a descript
 
 When you run [`site-builder deploy`](/docs/sites/getting-started/using-the-site-builder#deploy), the CLI tool performs 2 operations in sequence:
 
-1. **Upload the files.** It uploads your site's files to Walrus by batching all files into a single storage unit called a [Walrus quilt](/docs/system-overview/quilt). Each file inside the quilt is a quilt patch, and Walrus returns a `QuiltPatchID` for each one.
+1. **Upload the files.** It uploads your site's files to Walrus by batching all files into a single storage unit called a [Walrus quilt](/docs/system-overview/quilt). Each file inside the quilt is a quilt patch, and Walrus returns a `QuiltPatchId` for each one.
 2. **Write the site object.** It writes a site object to Sui. This object acts as an onchain index: it records the URL path of every resource in your site alongside the Walrus identifier needed to retrieve it. The wallet that signs this transaction becomes the owner of the site object and is the only wallet that can update or destroy it.
 
 After publishing, your site exists entirely onchain and in Walrus storage. Your site does not need a server to stay available.
