@@ -91,7 +91,7 @@ What you do differs per client. Pick your row:
 |---|:-:|---|
 | [Claude Code](/walrus-memory/mcp/claude-code) | ✓ Plugin | Code tab: use the [Claude Code plugin setup](/walrus-memory/mcp/claude-code) with the explicit HTTPS marketplace URL; regular Claude Desktop or web chat: use the [OAuth connector](/walrus-memory/mcp/claude-connector) |
 | [Codex](/walrus-memory/mcp/codex) | ✓ Plugin | `codex plugin marketplace add MystenLabs/MemWal`, then `codex plugin add memwal@memwal-plugins`, then trust the hooks through `/hooks` |
-| [Antigravity](/walrus-memory/mcp/antigravity) | ✓ Plugin | `npx degit MystenLabs/MemWal/packages/mcp/plugin ~/.gemini/config/plugins/memwal` |
+| [Antigravity](/walrus-memory/mcp/antigravity) | ✓ Plugin | `npx -y degit MystenLabs/MemWal/packages/mcp/plugin ~/.gemini/config/plugins/memwal` |
 | [Cursor](/walrus-memory/mcp/cursor) | ✓ Plugin | `npx -y degit MystenLabs/MemWal/packages/mcp/plugin ~/.cursor/plugins/local/memwal` |
 | [Claude Desktop](/walrus-memory/mcp/claude-desktop) | ✗ MCP-only | Regular chat: use the [OAuth connector](/walrus-memory/mcp/claude-connector); local MCP is optional. The Code tab uses [Claude Code](/walrus-memory/mcp/claude-code). |
 | [OpenCode](/walrus-memory/mcp/opencode) | ✗ MCP-only | Edit the OpenCode MCP config |
