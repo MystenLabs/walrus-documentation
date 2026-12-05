@@ -25,7 +25,7 @@ Walrus Testnet is a free, non-durable network for development and testing. Read 
 
 :::danger Testnet is not durable
 
-Testnet provides no availability or persistence guarantees, and its state can be wiped at any time without warning. Testnet WAL and SUI have no value. Do not use Testnet for production. When a wipe happens, follow [Recover after a Testnet reset](#recover-after-a-testnet-reset).
+Testnet provides no availability or persistence guarantees, and its state can be wiped at any time without warning. Testnet WAL and SUI have no value. Do not use Testnet for production. When a wipe happens, follow [How to recover after a Testnet reset](#how-to-recover-after-a-testnet-reset).
 
 :::
 
@@ -44,7 +44,7 @@ Confirm you are connected to Testnet by running `walrus info` and checking for `
 
 Planning to move to production? See [Testnet compared with Mainnet](/docs/network-reference#how-testnet-compares-with-mainnet) for what changes, including the public publisher that Mainnet does not provide.
 
-## Endpoints
+## What are the Testnet endpoints?
 
 The Mysten Labs reference endpoints for Testnet are:
 
@@ -74,12 +74,12 @@ Testnet object and package IDs are volatile: package IDs change whenever the Tes
 
 These values are also pre-filled in the client configuration file, which is the authoritative source if anything differs.
 
-## Tokens and faucets
+## How to get Testnet SUI and WAL
 
 Testnet uses free test tokens. You need SUI for gas and WAL for storage.
 
 1. Get Testnet SUI from the [Sui faucet](https://faucet.sui.io/). Select Testnet and paste your address from `sui client active-address`. The faucet is rate limited; see [Sui faucet alternatives](https://docs.sui.io/guides/developer/getting-started/get-coins).
-2. Exchange SUI for WAL at a 1:1 rate by running `walrus get-wal --context testnet`. You can also exchange through the [Walrus staking app](https://stake-wal.wal.app) with **Get WAL**.
+2. Exchange SUI for WAL at a 1:1 rate by running `walrus get-wal --context testnet`. The command spends SUI from your active address, so it fails until step 1 funds that address. Check the SUI balance with `sui client balance` before you run it. You can also exchange through the [Walrus staking app](https://stake-wal.wal.app) with **Get WAL**.
 
 3. Confirm your balances:
 
@@ -103,7 +103,7 @@ $ curl --create-dirs https://docs.wal.app/setup/client_config.yaml -o ~/.config/
 
 A Testnet-only version is available at `https://docs.wal.app/setup/client_config_testnet.yaml`. Because Testnet is the default context, you do not need to pass `--context testnet` on every command, though this reference includes it to be explicit. For the full configuration reference and snippets, see [Configuration snippets](/docs/network-reference#configuration-snippets).
 
-## Recover after a Testnet reset
+## How to recover after a Testnet reset
 
 When Testnet is wiped or your client stops connecting, the cause is almost always an outdated configuration or a client pointed at the wrong network. Work through these steps:
 
@@ -117,7 +117,7 @@ When Testnet is wiped or your client stops connecting, the cause is almost alway
 
 3. **Verify connectivity.** Run `walrus info` and confirm `Epoch duration: 1day`.
 
-4. **Re-fund if balances were reset.** After a wipe, re-run the [faucet and exchange steps](#tokens-and-faucets).
+4. **Re-fund if a wipe reset your balances.** Get Testnet SUI from the [Sui faucet](https://faucet.sui.io/), run `walrus get-wal --context testnet` to exchange SUI for WAL, and confirm with `sui client balance`. For details, see [How to get Testnet SUI and WAL](#how-to-get-testnet-sui-and-wal).
 
 5. **Re-upload your data.** Testnet does not persist blobs across a wipe. Blobs stored before a reset are gone and must be stored again.
 
