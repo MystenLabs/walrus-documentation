@@ -117,7 +117,7 @@ When Testnet is wiped or your client stops connecting, the cause is almost alway
 
 3. **Verify connectivity.** Run `walrus info` and confirm `Epoch duration: 1day`.
 
-4. **Re-fund if a wipe reset your balances.** Get Testnet SUI from the [Sui faucet](https://faucet.sui.io/), run `walrus get-wal --context testnet` to exchange SUI for WAL, and confirm with `sui client balance`. For details, see [How to get Testnet SUI and WAL](#how-to-get-testnet-sui-and-wal).
+4. **Re-fund if a wipe reset your balances.** Get Testnet SUI from the [Sui faucet](https://faucet.sui.io/), run `sui client gas` to confirm you hold a SUI coin object, run `walrus get-wal --context testnet` to exchange SUI for WAL, and confirm with `sui client balance`. If `sui client gas` lists no coins, see [How to fix insufficient funds errors](/docs/troubleshooting/network-errors#how-to-fix-insufficient-funds-errors). For details, see [How to get Testnet SUI and WAL](#how-to-get-testnet-sui-and-wal).
 
 5. **Re-upload your data.** Testnet does not persist blobs across a wipe. Blobs stored before a reset are gone and must be stored again.
 
