@@ -44,7 +44,7 @@ Confirm you are connected to Testnet by running `walrus info` and checking for `
 
 Planning to move to production? See [Testnet compared with Mainnet](/docs/network-reference#how-testnet-compares-with-mainnet) for what changes, including the public publisher that Mainnet does not provide.
 
-## What are the Testnet endpoints?
+## Endpoints
 
 The Mysten Labs reference endpoints for Testnet are:
 
@@ -79,7 +79,7 @@ These values are also pre-filled in the client configuration file, which is the 
 Testnet uses free test tokens. You need SUI for gas and WAL for storage.
 
 1. Get Testnet SUI from the [Sui faucet](https://faucet.sui.io/). Select Testnet and paste your address from `sui client active-address`. The faucet is rate limited; see [Sui faucet alternatives](https://docs.sui.io/guides/developer/getting-started/get-coins).
-2. Exchange SUI for WAL at a 1:1 rate by running `walrus get-wal --context testnet`. The command spends SUI from your active address, so it fails until step 1 funds that address. Check the SUI balance with `sui client balance` before you run it. You can also exchange through the [Walrus staking app](https://stake-wal.wal.app) with **Get WAL**.
+2. Exchange SUI for WAL at a 1:1 rate by running `walrus get-wal --context testnet`. The command spends SUI coin objects from your active address. If the SUI is only an address balance, `sui client balance` shows it but `sui client gas` lists no coins, and `walrus get-wal` fails with `could not find SUI coins with sufficient balance`. Run `sui client gas` before you run it. If it lists no coins, see [How to fix insufficient funds errors](/docs/troubleshooting/network-errors#how-to-fix-insufficient-funds-errors). You can also exchange through the [Walrus staking app](https://stake-wal.wal.app) with **Get WAL**.
 
 3. Confirm your balances:
 
