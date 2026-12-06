@@ -124,10 +124,10 @@ The contract doesn't store memory content, it only manages identity and permissi
 
 ## What does the indexer do?
 
-The indexer keeps the backend in sync with onchain state so the relayer doesn't need to query the blockchain on every request.
+The indexer keeps the backend in sync with onchain state so the relayer doesn't need to query the blockchain on every request. It runs asynchronously, outside the request path that the sequence diagram shows. The relayer does not call the indexer. Instead, the indexer continuously syncs contract events into the indexed database, as the `Indexer syncs contract events → DB` note in the diagram indicates.
 
 **Responsibilities:**
-- Listens for Walrus Memory contract events (account creation, delegate changes)
+- Listens for Walrus Memory contract events (account creation, delegate changes), tracking its position with an event polling cursor stored in `indexer_state`
 - Syncs account and delegate data into the indexed database
 - Enables fast lookups for the relayer during request verification
 
