@@ -231,3 +231,26 @@ Delegate keys are lightweight Ed25519 keys that are registered onchain in a `Mem
 ## Configure the auto-capture message count
 
 To change how many recent messages auto-capture analyzes, set `captureMaxMessages` in the `config` block of the `memory-memwal` entry under `plugins.entries` in `~/.openclaw/openclaw.json`. The default is `10`. To turn off auto-capture, set `autoCapture` to `false`.
+
+## Allow memory tools in an agent profile
+
+To let the LLM call the memory tools, add a `tools.allow` array that lists them to your OpenClaw agent profile:
+
+```json
+{
+  "tools": {
+    "allow": ["memory_search", "memory_store"]
+  }
+}
+```
+
+Hooks keep working without this setting. The tools are an opt-in addition.
+
+## Auto-recall prompt length limit
+
+The 10-character limit is a fixed constant in the plugin source, not a configuration setting. The auto-recall hook skips any prompt shorter than `MIN_PROMPT_LENGTH`:
+
+```ts
+/** Prompts shorter than this skip the recall round-trip entirely. */
+export const MIN_PROMPT_LENGTH = 10;
+```
