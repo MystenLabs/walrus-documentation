@@ -31,7 +31,8 @@ questions:
 answer: >-
   The indexer syncs account data into PostgreSQL so the relayer can resolve ownership
   without hitting the blockchain. Key tables include vector_entries (stores embeddings
-  linked to encrypted Walrus blobs), delegate_key_cache, accounts, and indexer_state.
+  linked to encrypted Walrus blobs), delegate_key_cache, accounts, and the indexer's
+  watermarks.
   Recall queries use pgvector's HNSW cosine distance index for fast similarity search.
 ---
 
@@ -84,19 +85,21 @@ Populated by the indexer, maps owner addresses to their MemWalAccount object IDs
 | `owner` | `TEXT` (unique) | Owner's Sui address |
 | `created_at` | `TIMESTAMPTZ` | When this row was indexed |
 
-### `indexer_state`
+### `watermarks`
 
-A legacy table from the event-polling indexer, which stored its position in this table as an event cursor. The relayer's initial migration still creates it, but the current indexer does not write to it. Instead, the current indexer processes Sui checkpoints through the Sui checkpoint-ingestion framework and records its progress as a checkpoint watermark: a marker of the last checkpoint it processed, so it resumes from that point after a restart.
+The indexer runs on `sui-indexer-alt-framework`, which creates and owns this table. The table holds 1 row per indexer pipeline. The indexer has 2 pipelines, `accounts_v1` and `account_owner_deactivations_v1`.
 
 | Column | Type | Description |
 |--------|------|-------------|
-| `key` | `TEXT` (PK) | State key (for example, `"event_cursor"`) |
-| `value` | `TEXT` | JSON-serialized cursor (`txDigest` + `eventSeq`) |
+| `pipeline` | `TEXT` (PK) | Pipeline name (`accounts_v1` or `account_owner_deactivations_v1`) |
+| `checkpoint_hi_inclusive` | `BIGINT` | Highest checkpoint whose rows are all committed. The pipeline resumes at the next checkpoint. |
+
+The relayer's first migration also creates an `indexer_state` table. It belongs to the earlier event-polling indexer, and nothing reads or writes it now.
 
 ## Why does the indexer sync data to PostgreSQL?
 
 - **Constant-time account lookup**, the relayer checks `delegate_key_cache` and `accounts` instead of scanning the onchain registry
-- **Resumable ingestion**, the indexer records its checkpoint watermark, so it picks up where it left off after restarts without re-processing old checkpoints
+- **Resumable ingestion**, the indexer keeps its position in `watermarks`, in the same database, so it picks up where it left off after a restart or a database restore
 - **Reactive cleanup**, when Walrus returns 404 for an expired blob during recall, the relayer deletes the corresponding `vector_entries` rows automatically
 
 ## How does similarity search work?

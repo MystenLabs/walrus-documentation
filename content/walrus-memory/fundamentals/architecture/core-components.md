@@ -128,7 +128,7 @@ The indexer keeps the backend in sync with onchain state so the relayer doesn't 
 
 **Responsibilities:**
 - Reads Walrus Memory contract events from Sui checkpoints (account creation, owner deactivation), tracking its position in the `watermarks` table
-- Syncs account and delegate data into the indexed database
+- Writes new accounts to the `accounts` table and owner deactivations to the `account_owner_deactivations` table in the indexed database
 - Enables fast lookups for the relayer during request verification
 
 ## What does Walrus store?
