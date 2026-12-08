@@ -141,3 +141,7 @@ The same split applies to the [stdio client](/walrus-memory/mcp/overview): `memw
 - **The consent screen rejects the link**: the session ID never arrived, or the relayer already expired it. Consent sessions last 15 minutes by default. Start the connector flow again from Claude.
 - **The consent screen asks you to create an account**: the connected wallet owns no Walrus Memory account. Follow the setup link, create the account, and the app returns you to the connector flow.
 - **Claude connects but the tools never appear**: restart the client. MCP clients load their tool list at startup.
+
+## How the relayer checks redirect URIs
+
+The relayer applies this check at `POST /oauth/register`, the dynamic client registration endpoint. A loopback redirect URI must use `http` and a callback path that the relayer recognizes for Claude Code. Any other redirect URI must use `https` and a host from the `allowed_registration_redirect_hosts` list in the relayer's OAuth configuration. The relayer does not reject its own domains automatically. A self-hosted relayer stays safe only when its operator limits that list to Anthropic's callback domain.
