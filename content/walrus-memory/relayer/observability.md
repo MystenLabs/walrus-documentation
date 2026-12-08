@@ -179,3 +179,11 @@ The relayer runs the upload queue saturation check itself, not a Prometheus aler
 The relayer sends the Slack notification only when you configure Slack alerting for it. Without a Slack client, it skips the notification, and the log warning is the only signal. The relayer sends at most one saturation notification per Sui network per dedup window. If the backlog is still there after the window elapses, it sends another.
 
 The notification advises you to check for a bulk-write burst or to add wallets to `SERVER_SUI_PRIVATE_KEYS`, because upload throughput scales linearly with pool size.
+
+## Metrics endpoint port
+
+The relayer serves `/metrics` on its HTTP port, which the `PORT` environment variable sets. The default is `8000`. If the relayer is not behind a proxy on a standard port, include this port in each scrape target.
+
+## What Seal does in the relayer
+
+Seal is the encryption service that protects memory content. When the relayer stores a memory, it encrypts the content with Seal before uploading the blob to Walrus. During recall, it downloads the matching encrypted blobs from Walrus and decrypts each one with Seal using the delegate key. The Rust relayer makes these calls through its Node.js sidecar, which is why Seal latency appears as the `sidecar / seal_encrypt` and `sidecar / seal_decrypt_batch` operations.
