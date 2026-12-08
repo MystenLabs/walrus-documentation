@@ -116,3 +116,13 @@ A self-hosted relayer moves cost and operations to you:
 - **Availability:** You control uptime instead of relying on a shared service without an SLA.
 
 Start with the managed relayer if you want to integrate without running infrastructure. Self-host when you need your own instance, trust boundary, or availability guarantees.
+
+## Managed relayer usage limits
+
+The relayer applies the following limits:
+
+- **Per account:** 60 points / minute (burst) and 500 points / hour (sustained), keyed on the user's Sui address.
+- **Per delegate key:** 30 points / minute for each delegate key, so a compromised key has a limited effect.
+- **Storage quota:** 1 GB of Walrus blob storage per account.
+
+On a self-hosted relayer, you set these values yourself through environment variables such as `RATE_LIMIT_REQUESTS_PER_MINUTE`, `RATE_LIMIT_REQUESTS_PER_HOUR`, `RATE_LIMIT_DELEGATE_KEY_PER_MINUTE`, and `RATE_LIMIT_STORAGE_BYTES`. See [Self-Hosting](/walrus-memory/relayer/self-hosting).
