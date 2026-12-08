@@ -89,15 +89,7 @@ When you use a relay, your client does not encode the blob into slivers. The cli
 
 ## Blob upload request format
 
-Register the blob on Sui first. Then send the unencoded blob bytes as the body of a POST request to `/v1/blob-upload-relay`, with content type `application/octet-stream`. Pass these parameters in the query string:
-
-- `blob_id`: Required. The blob ID of the blob to store.
-- `tx_id`: Required if the relay requires a tip. The Base58-encoded ID of the transaction that transferred the tip.
-- `nonce`: Required if the relay requires a tip. The preimage of the hash added to the transaction inputs, as a Base64 URL-encoded string without padding.
-- `deletable_blob_object`: Required if you registered the blob as deletable. The object ID of the blob as a hex string. Omit it for permanent blobs.
-- `encoding_type`: Optional. The default, and currently only, value is `RS2`.
-
-On success, the relay returns status 200 with a JSON body that contains `blob_id` and `confirmation_certificate`. The relay serves its OpenAPI docs at `/v1/api`.
+Register the blob on Sui first. Then send the unencoded blob bytes as the body of a POST request to `/v1/blob-upload-relay` with content type `application/octet-stream`, and pass `blob_id` (plus `tx_id` and `nonce` when the relay requires a tip) in the query string. On success, the relay returns status 200 with a JSON body that contains `blob_id` and `confirmation_certificate`. For every query parameter, see [How to send data to the upload relay](/docs/operator-guide/upload-relay#how-to-send-data-to-the-upload-relay). The relay serves its OpenAPI docs at `/v1/api`.
 
 ## How does the relay batch uploads?
 
