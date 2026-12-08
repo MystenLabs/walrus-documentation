@@ -127,7 +127,7 @@ The contract doesn't store memory content, it only manages identity and permissi
 The indexer keeps the backend in sync with onchain state so the relayer doesn't need to query the blockchain on every request. It runs asynchronously, outside the request path that the sequence diagram shows. The relayer does not call the indexer. Instead, the indexer continuously syncs contract events into the indexed database, as the `Indexer syncs contract events → DB` note in the diagram indicates.
 
 **Responsibilities:**
-- Listens for Walrus Memory contract events (account creation, delegate changes), tracking its position with an event polling cursor stored in `indexer_state`
+- Reads Walrus Memory contract events from Sui checkpoints (account creation, owner deactivation), tracking its position in the `watermarks` table
 - Syncs account and delegate data into the indexed database
 - Enables fast lookups for the relayer during request verification
 
@@ -150,7 +150,7 @@ PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension s
 - `vector_entries`, stores 1536-dimensional embeddings linked to Walrus blob IDs, with an HNSW index for fast cosine similarity search
 - `delegate_key_cache`, caches delegate key → account mappings for fast auth
 - `accounts`, synced by the indexer for account lookups
-- `indexer_state`, tracks the indexer's event polling cursor
+- `watermarks`, tracks each indexer pipeline's checkpoint position
 
 **Responsibilities:**
 - Stores vector embeddings for semantic search during recall
