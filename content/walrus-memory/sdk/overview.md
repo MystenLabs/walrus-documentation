@@ -133,3 +133,35 @@ The TypeScript and Python SDKs normalize the key the same way. `generateDelegate
 ## What are local Seal operations?
 
 With `MemWal`, the relayer performs the Seal encryption and you do not manage keys. With `MemWalManual`, your client performs Seal encryption locally, so plaintext never leaves your process and the relayer never sees it. In exchange, your agent holds its own key material, and if you lose the delegate key, you cannot recover the encrypted memories. For what Seal is, see [What is Seal encryption?](/walrus-memory/fundamentals/concepts/memory-space#what-is-seal-encryption).
+
+## What does `withMemWal` do?
+
+`withMemWal(model, options)` wraps any AI SDK language model with automatic memory management. The wrapped model recalls relevant memories and injects them as context before generation. After generation, it can save new facts automatically. It accepts both `LanguageModelV2` (AI SDK v4 and v5) and `LanguageModelV3` (AI SDK v6 and later) models.
+
+The `options` argument accepts all `MemWalConfig` fields plus these optional fields:
+
+- `maxMemories`: Default `5`.
+- `autoSave`: Default `true`.
+- `minRelevance`: Default `0.3`.
+- `debug`: Default `false`.
+
+## Create a `MemWalManual` client
+
+Create the client with `MemWalManual.create`. Besides the delegate `key`, `accountId`, `serverUrl`, and `namespace`, the client-managed flow passes `packageId`, `registryId`, a `suiPrivateKey` that signs Seal and Walrus operations without a wallet popup, an `embeddingApiKey` for local embeddings, and `suiNetwork`:
+
+```ts
+const manual = MemWalManual.create({
+  key: requireEnv("MEMWAL_KEY"),
+  accountId: requireEnv("MEMWAL_ACCOUNT_ID"),
+  packageId: requireEnv("MEMWAL_PACKAGE_ID"),
+  registryId: requireEnv("MEMWAL_REGISTRY_ID"),
+  serverUrl: "https://relayer.dev.memwal.ai",
+  // The agent signs SEAL and Walrus operations with its own Sui key, no wallet popup.
+  suiPrivateKey: requireEnv("SUI_PRIVATE_KEY"),
+  embeddingApiKey: requireEnv("OPENAI_API_KEY"),
+  suiNetwork: "testnet",
+  namespace: "agent-state",
+});
+```
+
+The manual entry point requires the `@mysten/seal` and `@mysten/sui` packages.
