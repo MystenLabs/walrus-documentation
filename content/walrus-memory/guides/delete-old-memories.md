@@ -110,3 +110,16 @@ memories**. The deleted memories now show the `deleted` state.
 
 Check the **Deleted** count in the count line at the top of the panel. It includes the
 memories you removed. Each removed memory also shows `deleted` in its **State** column.
+
+## Dashboard address by network
+
+The dashboard address depends on the network:
+
+- **Mainnet:** [memory.walrus.xyz/dashboard](https://memory.walrus.xyz/dashboard)
+- **Testnet:** [dev.memwal.ai](https://dev.memwal.ai)
+
+Connect the wallet on the network where you stored the memories.
+
+## What are pre-migration memories?
+
+The Walrus Memory security migration moved the service from its v1 deployment to a new package. Pre-migration memories are memories that Walrus Memory encrypted with Seal under the package that existed before that cutover. The panel keeps reading them through the legacy package so that you can still preview them. The delete card shows the date the migration completed, so any memory you stored before that date belongs to the pre-migration set.
