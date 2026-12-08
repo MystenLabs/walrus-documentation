@@ -14,6 +14,9 @@ keywords:
   - TypeScript
   - Rust
   - force_path_style
+  - aws-sdk-s3
+  - SigV4
+  - named profile
 ---
 
 To use Oyster's S3-compatible API, you create S3 access keys, configure the AWS CLI or an AWS SDK with a custom endpoint and path-style addressing, and verify connectivity.
@@ -70,6 +73,8 @@ haven't created any yet):
     "Buckets": []
 }
 ```
+
+If the command fails instead, check that `endpoint_url` matches your Oyster instance's endpoint URL and that the credentials in the `oyster` profile are the `access_key_id` and `secret_access_key` returned in Step 1. Because Oyster shows the secret only once, create a new access key if you did not save it.
 
 ## Quick test
 
