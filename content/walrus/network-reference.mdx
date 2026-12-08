@@ -332,3 +332,7 @@ The publisher's blob store request takes only optional query parameters:
 - `deletable`: Deprecated since 1.35.0 and has no effect.
 
 The publisher rejects unknown query parameters.
+
+## Default blob mutability for new uploads
+
+Walrus creates new blobs as deletable by default, so you can remove them before their expiration time. To store a permanent blob that nobody can remove before it expires, pass `permanent=true` to the publisher or `--permanent` to the CLI. Permanent blobs suit integrations that need strong availability guarantees. The `deletable` publisher query parameter is deprecated and has no effect, so you do not need to set it.
