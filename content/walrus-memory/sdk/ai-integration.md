@@ -94,3 +94,13 @@ const result = streamText({
   messages: [{ role: "user", content: "What do you remember about me?" }],
 });
 ```
+
+## Default option values
+
+The `autoSave` option defaults to `true`. If you omit it, the middleware still analyzes the last user message after each generation and saves the extracted facts asynchronously. Set `autoSave` only when you want to change this default.
+
+The other optional settings also have defaults:
+
+- `maxMemories`: `5`
+- `minRelevance`: `0.3`
+- `debug`: `false`
