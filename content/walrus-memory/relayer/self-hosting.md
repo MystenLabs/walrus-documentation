@@ -271,3 +271,34 @@ The indexer also reads these environment variables:
 
 - `DATABASE_URL` (required): PostgreSQL connection string.
 - `MEMWAL_PACKAGE_ID` (required): Walrus Memory contract package ID to filter events.
+
+## How does the relayer weight requests?
+
+The rate limits count weighted requests, not raw requests. The relayer's rate limiting middleware covers the authenticated write-path routes (`/api/*`) and charges each endpoint a fixed cost against all 3 limits (per delegate key, per-account burst, and per-account sustained):
+
+- `remember/bulk`: 10
+- `analyze`: 5, plus 1 for each fact
+- `remember`: 5
+- `remember/manual`: 3
+- `restore`: 3
+- `ask`: 2
+- `embed`: 2
+- `recall`: 1
+
+The relayer normalizes a trailing slash in the path before it looks up the weight. The owner-scoped read API (`/v1/owners/{owner}/{namespaces,memories,agents}`) does not spend this budget, because it has its own dedicated rate limit. When a request exceeds any limit, the relayer returns `429 Too Many Requests` with a JSON body and a `Retry-After` header.
+
+## Indexer checkpoint store URLs
+
+Pass the checkpoint store for your network to `--remote-store-url`:
+
+- Mainnet: `https://checkpoints.mainnet.sui.io`
+- Testnet: `https://checkpoints.testnet.sui.io`
+
+Set `--first-checkpoint` to a checkpoint before you published the package. The flag only seeds a pipeline that has no watermark row; after that, the indexer resumes from its stored watermark and ignores the flag. For example, on Testnet:
+
+```bash
+cd services/indexer
+cargo run -- --remote-store-url https://checkpoints.testnet.sui.io --first-checkpoint 360074900 --db-connection-pool-size 10
+```
+
+Run exactly 1 indexer per database.
