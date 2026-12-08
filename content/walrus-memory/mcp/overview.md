@@ -191,3 +191,11 @@ You should see the `memwal_*` tools. Then ask the agent to remember a durable fa
 ## Quick recovery
 
 If `memwal_recall` returns nothing although you saved before (a new machine, a fresh relayer, or after switching servers), run `memwal_restore <namespace>` to rebuild the search index from the durable Walrus blobs, then recall again.
+
+## Which namespace does `memwal_restore` use?
+
+`memwal_restore` rebuilds the search index for one namespace, and its tool schema lists `namespace` as required. A namespace is a label that groups memories inside your account, not your account ID. The delegate key can read and write every namespace under the account.
+
+Use the namespace that your client config sets with `--namespace` or `MEMWAL_NAMESPACE`. When the agent calls `memwal_restore` without a namespace, the package fills in that configured default. If you set neither, the relayer applies its own `"default"` namespace.
+
+To see which namespaces hold memories, call `memwal_namespaces`. It lists each populated namespace with its `memory_count`. A mistyped namespace reads as empty, and when `memwal_recall` or `memwal_restore` sees 0 memories, it suggests close matches.
