@@ -104,3 +104,22 @@ The relayer verifies every request against the onchain contract before executing
 Freezing stops `seal_approve` from approving any new key request, for owners and delegates alike. It does not revoke keys that a caller already fetched. Seal keys are reusable, and a holder decrypts with them without calling `seal_approve` again. A key fetched before the freeze keeps decrypting memories written under the counter it covers.
 
 Freezing also bumps `access_counter_version`. Encryption never calls `seal_approve`, so a frozen account can still accumulate ciphertext. That ciphertext uses the new counter, which no one holds a key for, and no one can obtain that key until the owner reactivates the account. To cut off access to memories written before the freeze, re-encrypt them.
+
+## What is an Admin quarantine?
+
+An Admin quarantine is emergency containment for a compromised or incorrectly imported account. Only an `AdminCap` holder can apply it, by calling `admin_deactivate_account`. The call marks the account as quarantined, rotates `access_counter_version` even when the account is already inactive, and freezes the account if it is active.
+
+Owner-initiated deactivation and Admin quarantine differ in who can lift them:
+
+- **Owner deactivation:** The owner calls `reactivate_account` to unfreeze the account.
+- **Admin quarantine:** The owner cannot reactivate the account. `reactivate_account` fails with `EAccountQuarantined` (code 20) until an `AdminCap` holder calls `admin_clear_quarantine`. Clearing the quarantine does not reactivate the account, so the owner then reactivates it.
+
+## How the relayer verifies a delegate key
+
+A delegate authenticates each relayer request with an Ed25519 signature. The client signs this canonical message with the delegate private key:
+
+```text
+{timestamp}.{method}.{path_and_query}.{body_sha256}.{nonce}.{account_id}
+```
+
+The client sends the hex-encoded result in the `x-public-key`, `x-signature`, `x-timestamp`, `x-nonce`, and `x-account-id` headers. The relayer verifies the Ed25519 signature against the provided public key. It rejects timestamps outside a 5-minute window and records each `x-nonce` UUID in Redis for replay protection. It then fetches the onchain account, confirms the public key appears in `delegate_keys`, and scopes all operations to the resolved owner address. `delegate_keys` stores the raw 32-byte Ed25519 public key, not the derived Sui address.
