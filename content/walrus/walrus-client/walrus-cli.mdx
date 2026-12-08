@@ -83,7 +83,14 @@ You can place the file anywhere and name it anything you like. In that case, use
 
 ### Specify a wallet
 
-Use the `--wallet <WALLET>` argument to specify a non-standard Sui wallet configuration file. The wallet configuration is taken from the path specified in the Walrus configuration, `./sui_config.yaml`, or `~/.sui/sui_config/client.yaml`.
+Use the `--wallet <WALLET>` argument to specify a non-standard Sui wallet configuration file. The client looks for the wallet configuration in this order:
+
+1. The path you pass with `--wallet`.
+2. The path in the Walrus configuration, if set.
+3. `./sui_config.yaml` in the current working directory.
+4. `~/.sui/sui_config/client.yaml`, the standard Sui location.
+
+If `--wallet` or the Walrus configuration points to a file that does not exist, the command returns an error instead of trying the next location. If none of the locations has a file, it fails with `could not find a valid wallet config file`.
 
 ### Set a gas budget
 
@@ -165,14 +172,3 @@ $ RUST_LOG=walrus=trace walrus info
 ```
 
 By default, `info` level logs are enabled. The `debug` and `trace` levels can give a more in-depth understanding of what a command does or how it fails.
-
-## Wallet configuration lookup order
-
-The client resolves the Sui wallet configuration in this order:
-
-1. The path you pass with `--wallet`.
-2. The path in the Walrus configuration, if set.
-3. `./sui_config.yaml`, a file in the current working directory.
-4. `~/.sui/sui_config/client.yaml`, the standard Sui location.
-
-If `--wallet` or the Walrus configuration points to an invalid path, the command returns an error instead of trying the next location.
