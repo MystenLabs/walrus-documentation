@@ -71,3 +71,7 @@ A plain `<video src>` or `<audio src>` element loads media cross-origin without 
 - [Reading Blobs with the HTTP API](/docs/http-api/reading-blobs)
 - [Managing blobs](/docs/walrus-client/managing-blobs)
 - [Network Reference](/docs/network-reference)
+
+## Byte-range bounds checks
+
+The bounds check applies to the end of the range, not only to `start`. A request whose `start` falls inside the blob but whose range ends past the last byte fails in the same way as a request whose `start` is past the end. The aggregator never returns a shorter body than `length`. To read through to the end of a blob, compute `length` from the blob size so that `start + length` equals the size exactly.
