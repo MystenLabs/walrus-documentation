@@ -90,3 +90,23 @@ For the full ownership and access model, see [Ownership and Delegates](/walrus-m
 To revoke a key you lost, open [memory.walrus.xyz](https://memory.walrus.xyz), find the delegate that matches the key's address in the **Delegate keys** panel, and remove it. Until you remove it, that delegate keeps its onchain authorization on your account. Only the account owner can add or remove delegate keys, so connect the owner wallet.
 
 Removing a delegate rotates the account's encryption identity for future writes. It does not take back plaintext the delegate already read, or decryption keys it already obtained. Logging out of a client, such as with `memwal_logout`, only deletes local credentials and does not revoke the onchain delegate.
+
+## How restore reports incomplete results
+
+A `truncated: false` result does not rule out a capped view. The relayer's sidecar fetches candidate blobs owner-wide, across all your namespaces, and caps that fetch at `min(limit*5, 100)`. Check `source_capped` alongside `truncated`:
+
+- When `source_capped=true` and `truncated=false`, restore cannot see blobs past the owner-wide candidate cap, and retrying does not reach them.
+- Raising `limit` only lets restore see more blobs when `source_capped=true` and `limit < 20`.
+- A page that mixes results with transient download, decrypt, or embed errors also returns `truncated=false`. Restore does not count those transient blobs, so `restored + skipped + failed` falls short of `total`.
+
+When relayers omit either field, the SDKs default both `truncated` and `source_capped` to `false`.
+
+## Restore parameters
+
+`restore` takes the namespace and an optional second argument, `limit`, which defaults to `10`:
+
+```ts
+    async restore(namespace: string, limit: number = 10): Promise<RestoreResult> {
+```
+
+The relayer clamps `limit` to `[1, 100]`, so a single call never inspects more than 100 missing blobs. `limit` caps the number of missing blobs the relayer selects from the candidates it sees, in unspecified order. It does not cap `restored` directly.
