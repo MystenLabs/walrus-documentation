@@ -187,6 +187,6 @@ When you set `RUST_LOG=info`, the `walrus` CLI prints the path to the configurat
 
 ## Handle a blob that does not exist
 
-When `walrus blob-status` returns the status `Nonexistent`, the blob does not exist within Walrus. It either never existed or no longer exists, so this status alone does not tell an expired blob apart from one that was never stored. An `Invalid` status means the network marked the blob ID as invalid, and storing the same data again does not help.
+When `walrus blob-status` prints `Blob ID BLOB_ID is not stored on Walrus.` (status `nonexistent` in `--json` output), the blob does not exist within Walrus. It either never existed or no longer exists, so this status alone does not tell an expired blob apart from one that was never stored. If it prints `Blob ID BLOB_ID is invalid.`, the network marked the blob ID as invalid, and storing the same data again does not help.
 
 To store the data again, run `walrus store`. Unless you pass the `--force` flag, the store operation first checks the status of the blob ID. It stops if the blob is already certified for the requested number of epochs. Otherwise, it reuses a blob that your wallet registered but did not certify, then a suitable storage resource, and only buys new storage as a last resort. This makes re-running an upload after a timeout safe.
