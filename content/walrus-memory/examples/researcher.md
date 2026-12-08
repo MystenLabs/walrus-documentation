@@ -11,11 +11,6 @@ keywords:
   - long-form memory
   - pgvector
   - sprint report
-  - waitForRememberJob
-  - recallFromMemWal
-  - recall query generation
-  - relevance score
-  - deduplication
 ---
 
 The researcher example (`apps/researcher`) is a research assistant that works in sprints. It shows long-form memory and session rehydration: each sprint's findings persist as a structured report, and a fresh session pulls back the relevant history before it starts.
@@ -38,7 +33,7 @@ await memwal.waitForRememberJob(job.job_id);
 const { results } = await memwal.recall({ query, limit: 5 });
 ```
 
-In the snippet, `query` is one of the recall queries that Researcher generates from sprint metadata. The app runs recall when a fresh session starts, to rebuild context from earlier sprints. [How Researcher generates recall queries](#how-researcher-generates-recall-queries) describes how the app builds these queries.
+The app runs this recall when a fresh session starts. [How Researcher generates recall queries](#how-researcher-generates-recall-queries) describes how it builds each `query`.
 
 The structured report format matters: because the whole sprint lives in one memory, recall returns complete findings with their references and sources attached, and the assistant can cite where earlier conclusions came from.
 
