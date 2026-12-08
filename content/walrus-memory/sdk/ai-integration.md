@@ -86,7 +86,7 @@ Use direct SDK methods when your app needs precise control over:
 
 ## Stream responses with `streamText`
 
-The wrapped model also works with `streamText`. Pass it as the `model` the same way you do for `generateText`. Unlike the `generateText` example, the `streamText` call does not use `await`: the returned `result` is the stream handle you consume.
+The wrapped model also works with `streamText`. Pass it as the `model` the same way you do for `generateText`. In the following example, the `streamText` call does not use `await`, because the returned `result` is the stream handle you consume.
 
 ```ts
 const result = streamText({
