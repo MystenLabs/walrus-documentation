@@ -1,7 +1,7 @@
 ---
 title: "Content Addressing"
 description: Oyster identifies blobs by a hash of their contents, which enables deduplication, integrity verification, and content-based retrieval.
-keywords: [ content addressing, blob ID, BLAKE2s-256, deduplication, reference counting, Oyster ]
+keywords: [ content addressing, blob ID, BLAKE2s-256, deduplication, reference counting, Oyster, certified_epoch, by-blob-id, public endpoint ]
 ---
 
 Oyster uses **content addressing** to identify blobs. A blob's
@@ -12,7 +12,7 @@ enables deduplication, integrity verification, and content-based retrieval.
 
 When you upload data to Oyster, the server computes a **BLAKE2s-256 hash**
 of the raw bytes. This produces a 64-character hex string called the
-**blob ID**:
+**blob ID**. The following value is illustrative only. It shows the format of a blob ID, not the BLAKE2s-256 hash of a specific input:
 
 ```
 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
@@ -22,7 +22,7 @@ The server returns this blob ID in the upload response and stores it alongside t
 object metadata. The same data always produces the same blob ID, regardless
 of which bucket or key holds it.
 
-## Deduplication
+## How does Oyster deduplicate blobs?
 
 If you upload the same file to two different keys or two different buckets,
 Oyster recognizes that the content is identical and stores the data **only
@@ -52,7 +52,7 @@ uncertified one gets its sliver upload and certify finished first
 (`oyster_dedup_certify_verify_total{certified="already"|"completed"}`).
 Either way Oyster stamps the row, so the chain read happens once per row.
 
-## Reference counting
+## How does reference counting work?
 
 Each key-to-blob mapping is a **reference**. Oyster tracks how many
 references point to each blob ID:
@@ -80,13 +80,13 @@ curl -s -X DELETE -H "Authorization: Bearer $API_KEY" \
 This means deleting a key in one bucket never affects the same content
 stored under a different key or bucket.
 
-## Reading by blob ID
+## How to read a blob by its blob ID
 
 You can retrieve any blob by its content-addressed ID, without knowing
 which bucket or key it belongs to:
 
 ```bash
-curl -s "$OYSTER_URL/api/v1/blobs/by-blob-id/2cf24dba5fb0a30e..."
+curl -s "$OYSTER_URL/api/v1/blobs/by-blob-id/2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
 ```
 
 This is a **public endpoint** with no authentication required. It always
