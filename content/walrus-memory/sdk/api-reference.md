@@ -557,3 +557,9 @@ For the signer, pass `walletSigner` for browser wallet signing or `suiPrivateKey
 The delegate private key stays on the client for this request.
 
 On `MemWal`, `recallManual` returns `RecallManualHitResult`, which holds a blob ID and distance for each hit and no text. `MemWalManual.recallManual` returns `RecallManualMemoryResult`, which holds decrypted text. `RecallManualResult` is a deprecated alias of those two types.
+
+## Wait for a batch of remember jobs
+
+`waitForRememberJobs(jobIds, namespaces?, opts?)` polls a batch of accepted remember jobs until each one is terminal and returns `Promise<RememberBulkResult>`. `opts` is a `RememberBulkOptions` with `pollIntervalMs` (default `1500`) and `timeoutMs` (default `120_000`). Each entry in `namespaces` applies to the job at the same index. When you omit it, the wait uses the namespace that bulk status reports for that job.
+
+Each item in `results` carries `id`, `blob_id`, `status`, `namespace`, and `error`. An item that does not settle before the deadline keeps the `timeout` status. The result also reports `total`, `succeeded`, and `failed`. `failed` counts every item that is not `done`, including `timeout` items.
