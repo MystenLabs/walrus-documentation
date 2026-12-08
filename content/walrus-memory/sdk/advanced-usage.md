@@ -73,3 +73,31 @@ Both manual methods take an options object:
 - `recallManual({ vector, limit?, namespace? })`: `vector` is your precomputed query embedding (`number[]`). `limit` must be a positive integer (default 10, relayer caps at 100). You can also pass optional `scoringWeights`. Each hit contains only `blob_id` and `distance`, with no decrypted text.
 
 Both methods reject an empty or non-finite `vector` before signing. `rememberManual` rejects a missing or blank `encryptedData` string with `TypeError`.
+
+## Tune manual recall order with `scoringWeights`
+
+`scoringWeights` holds optional composite-scoring weights that the relayer applies to the hits before it returns them. The relayer request body names the weights `semantic`, `recency`, `recency_half_life_days`, and `importance`. Omit `scoringWeights` to keep the plain cosine-distance order. The default weights (`recency=0`) leave the input order unchanged.
+
+The SDK rejects a non-finite weight (`NaN` or `Infinity`) before signing, with the error `scoringWeights.<name> must be a finite number`.
+
+## Configure the `withMemWal` middleware
+
+Call `withMemWal(model, options)` with any AI SDK model. The `options` object accepts all `MemWalConfig` fields plus these optional fields:
+
+- `maxMemories`: default `5`
+- `autoSave`: default `true`
+- `minRelevance`: default `0.3`
+- `debug`: default `false`
+
+The following call wraps an OpenAI model with a namespace, a memory cap, and auto-save:
+
+```ts
+const model = withMemWal(openai("gpt-4o"), {
+  key: process.env.MEMWAL_PRIVATE_KEY!,
+  accountId: process.env.MEMWAL_ACCOUNT_ID!,
+  serverUrl: process.env.MEMWAL_SERVER_URL,
+  namespace: "chatbot-prod",
+  maxMemories: 5,
+  autoSave: true,
+});
+```
