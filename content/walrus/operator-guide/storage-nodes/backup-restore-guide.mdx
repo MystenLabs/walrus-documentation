@@ -236,3 +236,11 @@ The storage node begins downloading and replaying events. This process can take 
 ## Why listing backups does not use the admin socket
 
 Listing backups is a top-level `walrus-node` subcommand, not a `local-admin` operation. It reads the checkpoint directory directly and does not connect to a running node, so it does not use the administration socket. You can run it while the storage node is stopped, for example before a restore.
+
+## Restore a manual backup
+
+Without `--path`, `checkpoint create` writes the backup to the checkpoint directory in your `checkpoint_config`. With `--path`, the backup goes to the directory you specify. To list or restore a manual backup, pass that directory to the listing command and as the checkpoint path of the restore command. The restore command does not fall back to the checkpoint directory in your configuration file, so always give the directory that holds the backup you want.
+
+## What a backup contains
+
+Backups contain only the Walrus main database. They do not include the events database or the event blob writer data, so a restore does not bring them back. You do not restore them separately. The storage node starts with these databases missing and rebuilds its event state by downloading event blobs during startup. This is the event download and replay that runs before the node reaches the `Active` state.
