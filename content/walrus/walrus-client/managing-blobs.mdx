@@ -53,7 +53,7 @@ answer: >-
 
 Use the Walrus client to manage blobs and their metadata.
 
-Some commands take a blob ID and others take a blob object ID. The blob ID identifies the blob data in Walrus, and you can derive it from a file. The blob object ID is the ID of the Sui object that corresponds to the blob.
+Some commands take a blob ID and others take a blob object ID. The blob ID identifies the blob data in Walrus, and you can derive it from a file. The blob object ID is the ID of the Sui object that corresponds to the blob. The flag name for the blob object ID differs per command: `walrus extend` and `walrus share` take it through `--blob-obj-id`, while `walrus delete` takes it through `--object-id`.
 
 ## How to check a blob's status and expiry
 
