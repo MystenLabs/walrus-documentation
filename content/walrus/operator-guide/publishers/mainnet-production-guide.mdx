@@ -103,3 +103,7 @@ If your application depends on a publisher, plan how uploads behave when it is u
 - Monitor failed writes and insufficient-balance errors.
 - Decide whether clients can fall back to another private publisher, an upload relay, or a direct SDK path.
 - Document the expected retry behavior for your application.
+
+## Resume unfinished uploads after a publisher failure
+
+When you retry an upload after a publisher failure, set the `reuse_resources` query parameter to `true` on the `PUT /v1/blobs` request. The publisher then attempts to reuse existing onchain resources, such as storage and blob objects. It resumes the unfinished upload pipeline instead of starting over. The parameter defaults to `false`, so a retry without it starts a new upload.
