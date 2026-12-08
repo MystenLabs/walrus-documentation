@@ -55,7 +55,7 @@ The indexer is a standalone Rust service (`services/indexer`) that:
 When the relayer receives a signed request, it resolves the delegate key's account in this order:
 
 1. **PostgreSQL cache** (`delegate_key_cache`), populated after a successful resolution
-2. **Signed `x-account-id`**, or **`MEMWAL_ACCOUNT_ID`** when the header is absent, one account object, not a registry walk
+2. **Signed `x-account-id`**, or **`MEMWAL_ACCOUNT_ID`** when the header is absent. The relayer checks that single account object directly; it does not walk `AccountRegistry`.
 3. Otherwise **`401`**. A cold key with no account id is not looked up onchain
 
 After a successful resolution, the mapping is cached in `delegate_key_cache`. The indexed `accounts` table is not part of this chain; the indexer fills it for the existence check and owner-token lookup instead.
