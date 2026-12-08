@@ -163,3 +163,15 @@ Both `with_memwal_langchain` and `with_memwal_openai` resolve the relayer in thi
 - If you pass neither, the wrapper uses the default `server_url`, `https://relayer.memory.walrus.xyz`.
 
 An unknown `env` preset raises `ValueError`.
+
+## Which `env` presets are available?
+
+The `env` parameter accepts the following presets:
+
+| `env` | Relayer URL |
+| --- | --- |
+| `prod` | `https://relayer.memory.walrus.xyz` |
+| `dev` | `https://relayer.dev.memwal.ai` |
+| `staging` | `https://relayer.dev.memwal.ai` |
+
+`dev` and `staging` select the same relayer. Any other value raises `ValueError`.
