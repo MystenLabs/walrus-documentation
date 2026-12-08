@@ -170,3 +170,7 @@ When the publisher finds a certified blob with the same blob ID and a sufficient
 ```
 
 The `event` field returns the [Sui event ID](/docs/system-overview/core-concepts) that you can use to find the object creation transaction through [Suiscan](https://suiscan.xyz/) or a [Sui SDK](https://docs.sui.io/references/sui-sdks).
+
+## Who owns the stored blob object
+
+If you omit `send_object_to`, the publisher keeps the created `Blob` object in its own main wallet, not yours. An operator can start the publisher with the `--burn-after-store` flag, and then the publisher burns created `Blob` objects immediately. This flag does not affect requests that set `send_object_to`. The publisher still sends the object to that address.
