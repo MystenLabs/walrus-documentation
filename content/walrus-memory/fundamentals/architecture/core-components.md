@@ -154,7 +154,7 @@ PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension s
 
 **Responsibilities:**
 - Stores vector embeddings for semantic search during recall
-- Caches account and delegate data synced by the indexer
+- Stores the accounts that the indexer syncs, and caches the delegate key to account mappings that the relayer resolves during authentication
 - Scopes all queries to `owner + namespace` (package ID provides cross-deployment isolation through Seal)
 
 This is an operational component, it makes recall fast and keeps onchain lookups efficient, but the encrypted source of truth always lives on Walrus. If the database is lost, the [restore flow](/walrus-memory/sdk/usage/memwal) can rebuild it from Walrus.
