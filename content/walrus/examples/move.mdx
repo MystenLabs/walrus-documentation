@@ -127,3 +127,12 @@ public fun register_blob(
 ```
 
 The `size` argument is the unencoded blob size. The reserved space in `storage` must be at least the size of the encoded blob. Registration still takes a `Coin<WAL>` for the write payment, even when you supply your own storage resource.
+
+## What can you do with a returned storage resource
+
+Besides registering a new blob, you can use a `Storage` resource in these ways:
+
+- Pass it to `extend_blob_with_resource` in `walrus::system` to extend another blob. The resource must be the same size as the blob's storage and last longer.
+- Pass it to `create_storage_pool_with_storage` in `walrus::system` to create a `StoragePool` backed by that reservation.
+- Call `split_by_epoch` to split it into 2 resources at a given epoch, or `split_by_size` to split off part of its size.
+- Call `destroy` to delete the `Storage` object when you no longer need it.
