@@ -113,7 +113,7 @@ The ones worth alerting on:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `POOL_EXTEND_LOOKAHEAD_EPOCHS` | `7` | Claim any pool expiring within `current_epoch + this`. Leave default unless your network's epoch length is unusual. |
+| `POOL_EXTEND_LOOKAHEAD_EPOCHS` | `7` | Claim any pool whose `pool_end_epoch` is less than `current_epoch + this`. Set it to at least `2`. The worker treats a pool whose end epoch is at or before the current epoch as expired, so a value of `1` claims only expired pools and never extends a live one. Leave default unless your network's epoch length is unusual. |
 | `POOL_EXTEND_EPOCHS` | `5` | Walrus epochs each `extend_storage_pool` PTB extends by. Tune per network: Testnet ≈ 1 day/epoch → `30`; Mainnet ≈ 14 days/epoch → `4`. |
 | `EXTENSION_IDLE_SLEEP_SECS` | `30` | Sleep when a cycle finds zero work. Leave default unless tuning latency vs. RPC load. |
 | `EXTENSION_BUSY_SLEEP_MS` | `250` | Sleep between cycles while there's still work to drain. Leave default. |
@@ -272,17 +272,6 @@ to a given `blob_id` from the account (see
 
 Pearl is the custodial wallet service that derives each account's Sui wallet. To find the address to fund with WAL and SUI, call `GET /api/v1/account/wallet`. See [What is Pearl?](../json-api/wallet.mdx#what-is-pearl) for how Pearl derives and protects the keys.
 
-## Recommended extension settings per network
-
-`POOL_EXTEND_LOOKAHEAD_EPOCHS` and `POOL_EXTEND_EPOCHS` count raw Walrus epochs, so pick both values for the epoch duration of the network you deploy to. The recommended values per network are:
-
-| Network | Epoch length | `POOL_EXTEND_LOOKAHEAD_EPOCHS` | `POOL_EXTEND_EPOCHS` |
-|---------|--------------|--------------------------------|----------------------|
-| Testnet | ≈ 1 day | 7 | 30 |
-| Mainnet | ≈ 14 days | 1 | 4 |
-
-On Mainnet, set `POOL_EXTEND_LOOKAHEAD_EPOCHS` to 1 instead of keeping the default of 7.
-
-## What happens when a pool expires
+## What happens when a pool expires? {#pool-expiry}
 
 Walrus cannot extend storage after its end epoch passes. When the worker claims a pool whose `pool_end_epoch` is already in the past, it reconciles the row against the chain. If an extension landed outside Oyster, the worker repairs the stale `pool_end_epoch` from the onchain value. If the chain confirms expiry, Oyster resets the account for lazy re-create. It clears the pool columns, deletes the blob rows (their data is unrecoverable), and records an `account.pool_expired` audit event. The `oyster_extension_pools_expired_reset_total` counter tracks these resets. Keep the Pearl-derived wallet funded so the pool never reaches this state.
