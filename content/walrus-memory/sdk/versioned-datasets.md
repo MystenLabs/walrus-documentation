@@ -35,7 +35,7 @@ When an agent stores a dataset, a model artifact, or a snapshot of its own state
 
 ## How content-addressing gives versioning for free
 
-Every write to Walrus produces a **blob ID derived from the stored bytes**. Two properties follow directly:
+Every write to Walrus produces a **blob ID derived from the stored bytes**, which for Walrus Memory are the Seal ciphertext rather than the plaintext (see [Is the blob ID deterministic?](#is-the-blob-id-deterministic)). Two properties follow directly:
 
 - **Blobs are immutable.** You never overwrite a blob in place. Storing a changed version creates a new blob with a new ID, and the previous blob keeps its own ID and its own bytes. Nothing is lost on update, so the full version history is retained automatically.
 - **The blob ID is a verifiable handle.** Because the ID is derived from the content, it pins down exactly those bytes. A blob ID that resolves is proof the bytes were not altered after the fact, which is what makes the lineage tamper-evident.

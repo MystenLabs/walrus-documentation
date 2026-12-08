@@ -38,7 +38,7 @@ Advanced Walrus Memory features include manual registration (`rememberManual()` 
 ## When to use advanced features
 
 - you already have a vector or encrypted payload
-- you want fact extraction with `analyze()`
+- you want LLM-based fact extraction from longer text with `analyze()`, which has the relayer extract structured facts and store them as memories
 - you want memory inside an AI SDK pipeline
 
 ## How to use manual registration and recall

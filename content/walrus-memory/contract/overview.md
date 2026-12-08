@@ -146,7 +146,7 @@ A struct stored inside `MemWalAccount.delegate_keys`:
 | `legacy_import_account(cap, registry, ...)`                      | Import one manifest-proven V1 account without an owner signature                                         |
 | `legacy_import_delegate_key(cap, registry, account, ...)`        | Hydrate one manifest-proven V1 delegate; duplicate imports are no-ops                                    |
 | `finalize_migration(admin, registry, clock, digest, expiry)`     | Permanently close imports after exact totals and fresh completion evidence                               |
-| `seal_approve(id, registry, account)`                            | Seal policy, authorizes owner or delegate key holder to decrypt                                         |
+| `seal_approve(id, registry, account)`                            | Seal policy, authorizes the account owner or a delegate key holder to decrypt; Seal access is denied while the account is frozen                                         |
 
 ## View functions
 
