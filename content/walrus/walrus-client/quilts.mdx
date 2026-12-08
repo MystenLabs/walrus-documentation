@@ -106,4 +106,4 @@ Each `read-quilt` command uses exactly 1 selection method. You cannot combine `-
 
 ## Output files from `read-quilt`
 
-When you pass `--out`, `read-quilt` writes each retrieved blob to that directory as a separate file. Each file takes the blob's identifier as its name. The command also prints the identifiers and tags of the retrieved blobs to stdout. If you omit `--out`, the command prints the raw blob data to stdout and does not print the identifiers or tags.
+When you pass `--out`, `read-quilt` writes each retrieved blob to that directory as a separate file. Each file takes the blob's identifier as its name. The command also prints the identifiers and tags of the retrieved blobs to stdout. If you omit `--out`, the command prints the raw blob data to stdout and does not print the identifiers or tags. The command does not create directories: `--out` must point to an existing directory, and an identifier that contains `/` fails unless the matching subdirectory already exists. If 2 retrieved blobs share an identifier, the command adds a counter before the extension, for example `photo_2.png`.
