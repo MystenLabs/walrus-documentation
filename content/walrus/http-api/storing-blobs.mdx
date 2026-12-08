@@ -109,6 +109,8 @@ Specify an address to which the resulting `Blob` object is sent using the `send_
 $ curl -X PUT "$PUBLISHER/v1/blobs?send_object_to=$ADDRESS" --upload-file "some/file"
 ```
 
+If you omit `send_object_to`, the publisher keeps the created `Blob` object in its own main wallet, not yours. A publisher started with `--burn-after-store` burns the object instead, but it still sends the object to the `send_object_to` address when a request sets one. See [Operate a Publisher](/docs/operator-guide/publishers/operating-publisher).
+
 ## What does a store request return?
 
 The store HTTP API endpoints return information about stored blobs in JSON format.
@@ -170,7 +172,3 @@ When the publisher finds a certified blob with the same blob ID and a sufficient
 ```
 
 The `event` field returns the [Sui event ID](/docs/system-overview/core-concepts) that you can use to find the object creation transaction through [Suiscan](https://suiscan.xyz/) or a [Sui SDK](https://docs.sui.io/references/sui-sdks).
-
-## Who owns the stored blob object
-
-If you omit `send_object_to`, the publisher keeps the created `Blob` object in its own main wallet, not yours. An operator can start the publisher with the `--burn-after-store` flag, and then the publisher burns created `Blob` objects immediately. This flag does not affect requests that set `send_object_to`. The publisher still sends the object to that address.
