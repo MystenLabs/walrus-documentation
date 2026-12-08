@@ -201,3 +201,13 @@ The example sets `namespace` to `demo`. Recall is scoped per account and namespa
 
 - [Usage](/walrus-memory/sdk/usage), all three clients in detail, namespace rules, and restore
 - [API Reference](/walrus-memory/sdk/api-reference), full method signatures and config fields
+
+## Delegate key format
+
+The `key` value is the delegate private key as a 64-character hex string that encodes the 32-byte Ed25519 seed. The dashboard shows it once, when you create a delegate key. Do not substitute these other values:
+
+- **Delegate public key (Agent ID):** Also a 64-character hex string (32 bytes, no `0x` prefix). The SDK derives it from your key and returns it from `memwal.getPublicKeyHex()`.
+- **Account ID:** `0x` followed by 64 hex characters, the Sui object ID passed as `accountId`.
+- **Wallet or derived Sui address:** Not a private key.
+
+Always copy `accountId` and `key` from the dashboard.
