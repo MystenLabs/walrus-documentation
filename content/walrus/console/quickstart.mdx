@@ -324,7 +324,7 @@ Console combines your signature with the gas-sponsor signature and broadcasts th
 { "bucket_id": "…", "seal_policy_id": "…", "provisioning_state": "active" }
 ```
 
-`seal_policy_id` is the onchain bucket-policy object ID that Seal uses for access checks. You can now use the folder.
+`seal_policy_id` is the onchain bucket-policy object ID that Seal uses for access checks. You can now use the folder. If finalize fails, for example because the signature is not from the service private key bound to this API key, the folder stays in `pending_policy` and the file endpoints keep returning `404` for it until finalize succeeds: sign the reserved `bytes` again as in step 3 with the `suiprivkey1…` service key and repeat this finalize call.
 
 ### Step 5: Encrypt the file with Seal
 
