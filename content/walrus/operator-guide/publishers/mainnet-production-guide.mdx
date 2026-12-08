@@ -104,6 +104,10 @@ If your application depends on a publisher, plan how uploads behave when it is u
 - Decide whether clients can fall back to another private publisher, an upload relay, or a direct SDK path.
 - Document the expected retry behavior for your application.
 
-## Resume unfinished uploads after a publisher failure
+## How to retry uploads after a publisher failure
 
-When you retry an upload after a publisher failure, set the `reuse_resources` query parameter to `true` on the `PUT /v1/blobs` request. The publisher then attempts to reuse existing onchain resources, such as storage and blob objects. It resumes the unfinished upload pipeline instead of starting over. The parameter defaults to `false`, so a retry without it starts a new upload.
+A failed upload can leave a registered but uncertified `Blob` object, or unused storage, in the publisher's wallet. A retry with `reuse_resources=true` on `PUT /v1/blobs` lets the publisher reuse a matching storage resource or registered `Blob` object that the wallet handling the retry already owns, instead of buying new storage. It doesn't resume a partly sent upload. The publisher spreads requests across its sub-wallets, so a retry can land on a sub-wallet that doesn't own the earlier objects, and a retry sent to a fallback publisher can't reuse anything from the failed upload.
+
+On a publisher that serves concurrent uploads, reuse lets in-flight uploads contend for the same owned objects, which can leave a blob registered but never certified. Keep `reuse_resources` at its default of `false` on such a publisher. See [Keep resource reuse disabled when a wallet is shared](/docs/sponsored-uploads#keep-resource-reuse-disabled-when-a-wallet-is-shared).
+
+Unless a request sets `force=true`, the publisher checks the blob's status before storing it. A retry of a blob that Walrus already certified for a sufficient validity period returns `alreadyCertified` instead of storing the blob again.
