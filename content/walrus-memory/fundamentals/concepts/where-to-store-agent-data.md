@@ -91,3 +91,14 @@ console.log(`restored=${result.restored} skipped=${result.skipped} total=${resul
 In the result, `restored` counts the missing blobs that restore re-indexed, `skipped` counts the blobs the relayer already indexed, and `failed` counts blobs that permanently failed to decrypt. A non-zero `skipped` count is normal and does not indicate a problem. When `truncated` is `true`, the restore is known to be incomplete, so run it again.
 
 Restore excludes blobs the relayer already indexed, then selects up to `limit` (default 10) of the remaining missing blobs, in unspecified order. It has no pagination cursor. Because each run excludes the blobs that earlier runs restored, rerunning restore makes progress through a large namespace, and a larger `limit` restores more blobs per call. Candidate discovery also has a per-owner cap shared across namespaces, so a `restored` count that stops increasing is not proof that restore covered every blob. Restore skips blobs the relayer already indexed, so you can run it more than once safely. For the full flow, see [How Storage Works](/walrus-memory/fundamentals/architecture/how-storage-works).
+
+## How do you know restore has finished?
+
+Restore results also include `source_capped`, which is `true` when the sidecar's owner-wide candidate fetch hits its cap (`min(limit*5, 100)`). It is independent of `truncated`, so read both fields together:
+
+- When `truncated=true`, call restore again. It skips blobs it already restored.
+- When `source_capped=true` and `limit < 20`, raising `limit` lets restore see more blobs.
+- When `source_capped=true` and `truncated=false`, blobs past the owner-wide candidate cap stay out of reach, and retrying cannot surface them.
+- When both fields are `false`, the restore page is finished.
+
+`total` counts only blobs inside the candidate fetch for that call. When you need an exact, unbounded count, query the chain directly for the `Blob` objects the address owns.
