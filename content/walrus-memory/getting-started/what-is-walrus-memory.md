@@ -238,3 +238,16 @@ Before you adopt Walrus Memory, check its supported runtimes and fixed design co
 - **Server-side processing:** With the default client, the relayer performs encryption, embedding, and Walrus storage, so it sees your plaintext. To keep plaintext on your side, use the `MemWalManual` client instead of the default client, or self-host the [relayer](/walrus-memory/relayer/self-hosting) in a [trusted execution environment (TEE)](/walrus-memory/relayer/nautilus-tee).
 - **Sui-only ownership:** Ownership records live on Sui. Walrus Memory never mirrors a memory onto another chain, and an Ethereum address cannot own a memory account.
 - **Storage costs:** Walrus charges storage in WAL. Your agent neither holds nor spends WAL when a relayer fronts that cost.
+
+## Which AI SDK versions does the middleware support?
+
+The `withMemWal` middleware accepts models built on either of two AI SDK model interfaces:
+
+- `LanguageModelV2`: AI SDK v4 and v5 share this interface.
+- `LanguageModelV3`: AI SDK v6 and later use this interface.
+
+You do not need to configure the version. `wrapLanguageModel` from the `ai` package detects it internally.
+
+## Who pays for storage with the managed relayer?
+
+The managed relayer pays WAL storage fees and SUI gas through its server wallets and configured gas sponsor. You do not pay gas or WAL for writes that go through it, and account ownership does not determine which wallet pays for an upload. Instead, the shared service applies usage limits. With a [self-hosted relayer](/walrus-memory/relayer/self-hosting), you fund the relayer deployment yourself.
