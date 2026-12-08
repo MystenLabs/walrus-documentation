@@ -111,3 +111,7 @@ $ pnpm build:sdk
 ```
 
 For the full setup and troubleshooting steps, see [Run the Repo Locally](https://github.com/MystenLabs/MemWal/blob/dev/docs/contributing/run-repo-locally.md).
+
+## When do you need Rust?
+
+The TypeScript apps talk to a managed relayer by default, so you don't need Rust to run the Playground, Chatbot, Noter, or Researcher. You need Rust (latest stable) only when you work on the backend services: the Rust relayer in `services/server` or the indexer in `services/indexer`. Running the relayer locally also requires PostgreSQL with the `pgvector` extension, Sui RPC access, Walrus endpoints, and embedding provider credentials. You start it with `cargo run`.
