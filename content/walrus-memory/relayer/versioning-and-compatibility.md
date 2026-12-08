@@ -156,3 +156,11 @@ Signed headers authenticate the caller, but they do not decrypt data. The routes
 - **Server fallback:** A relayer configured with `SERVER_SUI_PRIVATE_KEY` decrypts with its own key, so the client sends neither header.
 
 Manual-mode requests send only the signed headers and omit decrypt credentials. Writes through `/api/remember` do not need a Seal credential.
+
+## What is MCP?
+
+MCP stands for Model Context Protocol. The [MemWal MCP server](/mcp/overview) exposes your Walrus Memory as Model Context Protocol tools, so an AI agent can decide when to save and recall memories. The relayer proxies MCP traffic to its Node sidecar: `/api/mcp` serves the Streamable HTTP transport, and `GET /api/mcp/sse` plus `POST /api/mcp/messages` serve the legacy SSE transport. These routes use bearer authentication instead of signed headers. For transport details and client configuration, see the [MCP reference](/mcp/reference).
+
+## Compatibility errors in the SDKs
+
+In the TypeScript and Python SDKs, protected calls fetch and validate the compatibility contract from `/version` before signing the first request. When the SDK and relayer pair is unsupported, the SDK raises `MemWalCompatibilityError`. Because the check runs before signing, the SDK does not send the protected request, so you can distinguish this error from relayer authentication failures such as a 401 response.
