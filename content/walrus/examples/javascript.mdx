@@ -110,16 +110,18 @@ An upload relay helps a client distribute the slivers of a blob to storage nodes
 3. The relay encodes the blob, sends the slivers to the storage nodes, and returns a storage confirmation certificate.
 4. Your client uses the certificate to certify the blob on Sui.
 
-To run your own relay, use the `mysten/walrus-upload-relay` image on Docker Hub, download a pre-built binary from the [Walrus releases](https://github.com/MystenLabs/walrus/releases), or build it from the `crates/walrus-upload-relay` directory of the Walrus repository. The relay needs a relay configuration and a Walrus client configuration. See [configure relay-specific settings](/docs/operator-guide/upload-relay#configure-relay-specific-settings).
+A relay doesn't replace the publisher calls on this page: your client must encode the blob and register it on Sui, so use the relay through the TypeScript SDK's `uploadRelay` option. See [Browser and mobile uploads](/docs/examples/browser-and-mobile). Mysten Labs runs a relay on Mainnet at `https://upload-relay.mainnet.walrus.space` and on Testnet at `https://upload-relay.testnet.walrus.space`. To run your own, see [Operate an upload relay](/docs/operator-guide/upload-relay).
 
 ## Handling failed store requests
 
 A store request returns one of the following HTTP status codes:
 
 - `200`: The publisher stored the blob, and the body holds the JSON store response.
-- `400`: The request is malformed.
-- `413`: The blob is too large for the publisher.
+- `400`: The request is malformed, for example `deletable=true` together with `permanent=true`.
+- `413`: The blob is larger than the publisher accepts.
 - `429`: The publisher is receiving too many requests. Retry later.
-- `500`: The publisher hit another error. The body is a text message with the error details.
+- `451`: The blob ID is blocked.
+- `500`: The publisher hit an internal error.
+- `504`: The publisher timed out waiting for storage node confirmations. Retry the request.
 
-Read error bodies with `response.text()` rather than `response.json()`, because only a successful store returns JSON.
+Most error responses carry a JSON body with an `error` object that holds `code`, `status`, `message`, and a `details` list whose `ErrorInfo` entry has a machine-readable `reason`, such as `INSUFFICIENT_CONFIRMATIONS`. The `413` and `429` responses, and a `500` from the request middleware, carry plain text instead. Read the body with `response.text()`, then parse it as JSON only if it starts with `{`.
