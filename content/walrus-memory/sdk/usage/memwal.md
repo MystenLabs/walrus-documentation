@@ -121,3 +121,24 @@ for (const memory of result.results) {
 ## Restore limit and pagination
 
 The `limit` argument must be a positive integer. Otherwise, `restore()` throws a `TypeError`. Restore inspects your onchain blobs newest-first and has no pagination cursor. If you repeat a call at the same limit, it re-inspects the same newest blobs and returns nothing new. To rebuild a large namespace, set `limit` high enough to cover every blob in the namespace in a single call. A `restored` count that stops increasing across reruns is not proof that every blob is covered. You can safely run restore more than once, because it skips blobs the relayer already indexed.
+
+## Where the app ID comes from
+
+`MemWal.create()` takes no app ID parameter. The app ID is the Walrus Memory package ID (`MEMWAL_PACKAGE_ID`), and each relayer deployment has its own, so the relayer at `serverUrl` determines it. Of the identifiers you see when working with Walrus Memory, you pass only `accountId` and the delegate private `key` to `MemWal.create()`. The owner address, namespace, and app ID together form the memory space boundary, so the same namespace on 2 different relayer deployments is 2 separate memory spaces.
+
+## What is `accountId`?
+
+`accountId` is the object ID of your onchain `MemWalAccount`, formatted as `0x` followed by 64 hex characters. The account records the owner address and its authorized delegate keys. It is not your wallet address: the relayer resolves the owner address from the account you select. Generate your own `accountId` and delegate key at [memory.walrus.xyz](https://memory.walrus.xyz). Do not reuse an account ID copied from docs or another project, because recall is scoped per account and namespace, and a shared account ID puts your memories in a space that everyone using it can read.
+
+## Restore result fields
+
+The `restore()` result contains these fields:
+
+- `restored`: blobs that completed download, decrypt, embed, and database insert in this call.
+- `skipped`: onchain blobs the relayer already indexed.
+- `failed`: permanent decrypt or UTF-8 failures. Transient errors are not counted here.
+- `total`: onchain blobs the relayer saw for the owner and namespace before it applied the limit.
+- `truncated`: when true, call `restore()` again.
+- `source_capped`: the owner-wide candidate fetch hit its cap (`min(limit * 5, 100)`).
+
+If an older relayer omits `truncated`, `failed`, or `source_capped`, the SDK sets them to `false`, `0`, and `false`.
