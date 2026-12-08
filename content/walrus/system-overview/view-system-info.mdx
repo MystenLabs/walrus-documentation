@@ -143,3 +143,7 @@ With `--detail`, `walrus health` reports the following for each node:
 - Owned shard status: counts of Ready, In transfer, In recovery, and Unknown shards
 
 A healthy node reports the `Active` status and the current epoch. A node with any other status responds to health checks but is not fully operational. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
+
+## What is the active set of storage nodes?
+
+The `--active-set` option selects the storage nodes in the active set. The staking contracts maintain this set onchain, and it holds up to 1000 nodes together with their staked WAL. A node needs at least a minimum threshold stake to enter the active set. When the set is full, a new node enters only if it has more stake than the node with the smallest stake, which it then replaces. The active set also tracks the total staked WAL, which the contracts use to calculate rewards and voting power.
