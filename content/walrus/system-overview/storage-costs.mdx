@@ -312,6 +312,6 @@ If you no longer need lifecycle operations (extending lifetime, deleting, or add
 - **Encoding type:** The encoding the client uses for the blob.
 - **Unencoded size:** The size of your original file.
 - **Encoded size (including replicated metadata):** The size that storage costs are based on. This single figure already combines the erasure-coding overhead and the per-blob metadata.
-- **Cost to store as new blob (excluding gas):** The storage cost for a new blob over the requested number of epochs.
+- **Cost to store as new blob (excluding gas):** The WAL cost to buy new storage for the requested number of epochs plus the one-time upload fee, both computed from the encoded size. A real store can cost less if it reuses storage resources that your wallet already owns.
 
-The dry run does not estimate SUI gas, and it does not split the encoded size into coding overhead and metadata.
+The dry run does not estimate SUI gas. It reports the storage fee and the upload fee as one figure, and it does not split the encoded size into coding overhead and metadata.
