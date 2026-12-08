@@ -56,7 +56,7 @@ These steps assume you run the node (and optionally an aggregator and publisher)
 
 </div>
 
-## First transfer
+## How to run the first transfer
 
 To reduce downtime, start by transferring all data while the old host is still running.
 
@@ -77,7 +77,7 @@ OLD_USER=  # SSH user on the old host
 rsync -avz --progress $OLD_USER@$OLD_HOST:/opt/walrus/ /opt/walrus
 ```
 
-## Second transfer and migration
+## How to run the second transfer and migrate
 
 ##### Step 1: Stop all services on the old host
 
