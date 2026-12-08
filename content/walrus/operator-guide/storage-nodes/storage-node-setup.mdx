@@ -455,7 +455,7 @@ You can use the [Sui Testnet faucet](https://faucet.sui.io) to obtain test SUI. 
 
 </div>
 
-A wallet can hold SUI as an address balance without any SUI coin object. If a Walrus command cannot find SUI coins with sufficient balance in that case, split a coin object off the address balance with a programmable transaction block, then run the Walrus command again. Later Walrus releases pay from address balances directly; see the [release notes](/docs/release-notes).
+The Walrus client pays only from SUI coin objects. If the wallet holds SUI only as an address balance, `walrus-node` commands fail with `could not find SUI coins with sufficient balance`. To fix it, see [How to fix insufficient funds errors](/docs/troubleshooting/network-errors#how-to-fix-insufficient-funds-errors).
 
 ##### Step 2: Register the node
 
