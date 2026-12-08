@@ -135,8 +135,8 @@ The publisher supports replay suppression to prevent the malicious reuse of JWT 
 
 Replay suppression supports the following configuration parameters:
 
-- `--jwt-cache-size`: The maximum size of the JWT cache of the publisher, where the `jti` JWT IDs of used JWTs are kept until their expiration. This is a hard upper bound on the number of entries in the cache, after which additional requests to store are rejected. This hard bound prevents denial-of-service (DoS) attacks on the publisher through the cache.
-- `--jwt-cache-refresh-interval`: The interval (in seconds) after which the cache is refreshed and expired JWTs are removed (possibly creating space for additional JWTs).
+- `--jwt-cache-size`: The maximum size of the JWT cache of the publisher, where the `jti` JWT IDs of used JWTs are kept until their expiration. This is a hard upper bound on the number of entries in the cache, after which additional requests to store are rejected. This hard bound prevents denial-of-service (DoS) attacks on the publisher through the cache. The default is 10,000 entries.
+- `--jwt-cache-refresh-interval`: The interval after which the cache is refreshed and expired JWTs are removed, as a duration such as `5s` or `1m`. The default is `5s`.
 
 ## Work with JWTs
 
@@ -195,12 +195,4 @@ let jwt = encode(&Header::default(), &claim, &encode_key).expect("a valid claim 
 
 ## Expiration duration check
 
-The configured expiration duration is a whole number of seconds. The publisher compares it with the difference between the `exp` and `iat` claims using an exact integer comparison, without tolerance or rounding. If the difference is off by even 1 second, the publisher logs an error and rejects the token. Set `iat` and `exp` from the same clock reading when you issue a token, and add exactly the configured number of seconds to compute `exp`.
-
-## Diagnose expiration mismatches
-
-When `exp - iat` does not equal the `--jwt-expiring-sec` value, the publisher logs an error with the message `expiring_sec does not match the difference between exp and iat`. The log entry includes the `exp`, `iat`, and `expiring_sec` fields, so you can compare the token values with the publisher configuration. If the token has no `iat` claim, the publisher treats `iat` as 0 and the log shows `iat` as 0.
-
-## Default replay suppression settings
-
-By default, the replay suppression cache holds at most `10_000` entries (`--jwt-cache-size`) and checks for expired entries every `5s` (`--jwt-cache-refresh-interval`). The refresh interval accepts a duration string, for example `5s`.
+The configured expiration duration is a whole number of seconds. The publisher compares it with the difference between the `exp` and `iat` claims using an exact integer comparison, without tolerance or rounding. If the difference is off by even 1 second, the publisher logs an error and rejects the token. Set `iat` and `exp` from the same clock reading when you issue a token, and add exactly the configured number of seconds to compute `exp`. The publisher rejects the request with HTTP 400 and the error reason `INVALID_EXPIRATION`, and logs `expiring_sec does not match the difference between exp and iat` with the `exp`, `iat`, and `expiring_sec` values. A token without an `iat` claim is checked as if `iat` were 0. The check runs only when `--jwt-expiring-sec` is set to a nonzero value.
