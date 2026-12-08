@@ -50,3 +50,32 @@ The app runs on [localhost:3002](http://localhost:3002).
 Noter signs users in through Enoki zkLogin, which runs client-side in `app/components/enoki-login-card.tsx` and `sui-providers.tsx`. The Enoki wallet only gives the app a Sui address. To prove control of that address, the client signs a server-issued, single-use challenge with its zkLogin key, and the server verifies the signature against the address. Noter stores each challenge in Redis and removes it at verification, so nobody can replay a captured signature. On success, the app registers or looks up the user by Sui address and creates a session in the `wallet_sessions` table with `walletType = "enoki"`.
 
 The auth tRPC router (`package/feature/auth/api/route.ts`) also supports sign-in with a Sui wallet (`connectWallet`) and manual login with a delegate private key and account ID (`connectDelegateKey`).
+
+## Per-request Walrus Memory clients
+
+Noter does not reuse one process-wide client. It creates a new Walrus Memory client for each request, using the delegate key and account ID bound to the authenticated session. It never builds a client from `MEMWAL_PRIVATE_KEY` or `MEMWAL_ACCOUNT_ID` in the server environment. `getMemWalClient` throws `[Walrus Memory] Session has no delegate key` or `[Walrus Memory] Session has no account ID` when either credential is missing, so pass both values from the session on every call.
+
+## Where `getMemWalClient` comes from
+
+`getMemWalClient` comes from the `@/feature/note/lib/pdw-client` module. After it checks both credentials, it calls `createMemWalClient`, which passes the key, the account ID, and a server URL from `MEMWAL_SERVER_URL` to `MemWal.create`. When `MEMWAL_SERVER_URL` is unset, the URL defaults to `http://localhost:8000`.
+
+```ts
+export function createMemWalClient(key: string, accountId: string): MemWal {
+  return MemWal.create({
+    key,
+    accountId,
+    serverUrl: process.env.MEMWAL_SERVER_URL || "http://localhost:8000",
+  });
+}
+```
+
+## zkLogin environment variables
+
+Noter reads its Enoki zkLogin configuration from these variables:
+
+- `NEXT_PUBLIC_ENOKI_API_KEY`
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
+- `NEXT_PUBLIC_SUI_NETWORK`, which defaults to `testnet`
+- `NEXT_PUBLIC_MEMWAL_PACKAGE_ID`
+- `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`
+- `NEXT_PUBLIC_MEMWAL_SERVER_URL`, which defaults to `http://localhost:9000`
