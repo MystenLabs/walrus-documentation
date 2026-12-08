@@ -159,3 +159,16 @@ When you pass a `limit` greater than the maximum, the server clamps it to 100 it
 ## What is the Pearl-derived wallet?
 
 Pearl is the custodial wallet service that derives each Oyster account's Sui wallet and signs the transactions Oyster submits. See [What is Pearl?](wallet.mdx#what-is-pearl) for how Pearl derives and protects the keys.
+
+## WAL and SUI amount units
+
+The `funding_required` amounts use base token units:
+
+- `wal_frost`: required WAL in FROST units (1 WAL = 1e9 FROST)
+- `sui_mist`: required SUI in MIST units (1 SUI = 1e9 MIST)
+
+Oyster sends both values as decimal strings, not JSON numbers, so `u64` values above 2^53 keep their precision. Parse them as strings or big integers in your client.
+
+## What happens when you pass an invalid cursor?
+
+The server decodes the `cursor` value before it runs the list query. When the value is not valid base64url, does not decode to UTF-8 text, or does not contain the expected position separator, the request fails with `400` and the error message `invalid cursor`. To recover, restart from the first page without a `cursor` parameter. Always pass `next_cursor` exactly as the server returned it.
