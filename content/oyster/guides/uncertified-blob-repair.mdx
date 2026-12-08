@@ -134,3 +134,7 @@ writing anything.
 ## Repair output format
 
 In the `oysterd blobs repair` output, a tab separates each column. The `REFERENCES` column lists every `bucket/key` pair for the blob, joined by a comma with no space. The tool writes bucket names and keys as stored, without quoting or escaping. A key that contains a comma or a tab therefore makes that line ambiguous when you split it automatically. Because the column order is fixed, parse such lines positionally instead: take `ACCOUNT`, `BLOB_ID`, and `POOLED_BLOB` as the first three tab-separated fields and `OUTCOME` as the last field, and treat everything between them as `REFERENCES`. To act on one of those blobs, identify it by its `POOLED_BLOB` object ID, which `oysterd blobs repair --ids-file` accepts as a list of `PooledBlob` object IDs, rather than by its `bucket/key` text.
+
+## What do repair transactions cost?
+
+Pearl signs both the certify transactions and the delete transactions that `oysterd blobs repair` submits, using each account's own key. The account's wallet pays for every one of these transactions in SUI gas only. Neither the `certified` outcome nor the `deleted` outcome spends WAL from the wallet. Before a real run, confirm that each affected account's wallet holds enough SUI for gas.
