@@ -144,3 +144,11 @@ To validate a re-uploaded blob with the Walrus CLI:
 3. Read the blob back with the `read` command and write it to a file with the `out` option. Compare the output with your original file. For a stricter check, enable the strict consistency check on the read.
 
 For quilts, use `walrus read-quilt` to fetch the patches into a directory and compare them with your source files. For more on quilts and patches, see [Walrus Quilt](/docs/system-overview/quilt).
+
+## Walrus CLI commands and flags for validation
+
+The CLI command that checks blob status is `blob-status`. It accepts either the filename or the blob ID of the blob, so you can check a local file directly. Its status requests to storage nodes time out after `1s` by default.
+
+When you read a blob without the `out` option, the CLI prints the blob to stdout instead of writing a file.
+
+To enable the strict consistency check on a read, add the `--strict-consistency-check` flag. The strict check fully re-encodes the blob and checks the blob ID. It was the default before `v1.37`. The current default check is more performant and sufficient for the majority of cases.
