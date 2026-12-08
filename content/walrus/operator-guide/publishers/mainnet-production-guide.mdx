@@ -88,11 +88,11 @@ For additional controls, consider:
 - Separate publishers or wallets for staging and production.
 - Logs and [daemon metrics](/docs/operator-guide/limitations#how-to-view-daemon-metrics) for accepted, rejected, and failed uploads.
 
-## When should you enable CORS?
+## How should you handle CORS?
 
-Only enable cross-origin resource sharing (CORS) for browser clients that must call the publisher directly. If uploads come through your backend, keep the publisher private and avoid exposing it to browsers.
+The publisher answers every request with cross-origin resource sharing (CORS) headers that allow any origin, method, and header, and it has no flag to change them. If uploads come through your backend, keep the publisher private and avoid exposing it to browsers.
 
-When browser access is required, restrict allowed origins to your application domains and test preflight requests before production launch.
+When browser clients must call the publisher directly, restrict origins at a reverse proxy in front of the publisher. Configure the proxy to replace the publisher's CORS headers with ones that allow only your application domains, and test preflight requests through the proxy before production launch.
 
 ## How to plan for failover
 
