@@ -130,3 +130,12 @@ This is useful as an emergency kill switch if a key is compromised.
 ## How quickly does delegate key removal take effect?
 
 The relayer caches each successful delegate key verification for up to 30 seconds, keyed by account and public key. After you remove a key onchain, that key can keep authenticating at the relayer for at most 30 seconds, until its cached verification expires. While the relayer cannot read the chain, it keeps serving a cached verification for up to 10 minutes past that window, so a removed key can authenticate for up to about 10.5 minutes during an outage. Removal also does not take back plaintext the delegate already read or decryption keys it already obtained.
+
+## How Seal controls decryption access
+
+[Seal](/fundamentals/architecture/data-flow-security-model) controls who can decrypt memories. The contract's `seal_approve` function is the Seal policy. It releases decryption keys only when the caller meets both of these conditions:
+
+- The caller is the account owner, or the caller's Sui address is in the account's `delegate_keys` list.
+- The account is active. If you deactivate the account, the policy denies all Seal access.
+
+Delegate authorization is account-wide. A namespace changes the Seal identity, but it does not stop another delegate on the same account from requesting that key.
