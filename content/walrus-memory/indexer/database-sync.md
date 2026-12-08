@@ -122,3 +122,18 @@ The relayer fills `$4` from the request `limit`. The limit defaults to `10`, and
 ## Where migrations live
 
 No migrations table and no manual `sqlx migrate` step exist. The SQL files live in `services/server/migrations`. `VectorDb::new()` in `services/server/src/storage/db.rs` lists each file explicitly and embeds it through `include_str!`. Every listed file re-runs in order on every server boot against `DATABASE_URL`, so restarting the server reapplies them. Because each statement is idempotent and uses `IF NOT EXISTS`, `IF EXISTS`, or a guard query, reapplying a file leaves existing data unchanged. Any new migration file must follow the same pattern, because no migrations table records that a file already ran and the server reapplies the file on every boot. When a file fails, the server reports `Failed to run migration` with the file name.
+
+## Where the indexer stores its checkpoint watermark
+
+The indexer stores its checkpoint watermark in the `watermarks` table, in the same PostgreSQL database as the relayer. `sui-indexer-alt-framework` creates this table with its own migrations, tracked in `__diesel_schema_migrations`, so the relayer's migrations do not create it. The table holds 1 row per pipeline, `accounts_v1` and `account_owner_deactivations_v1`, keyed by the `pipeline` column. `checkpoint_hi_inclusive` holds the highest checkpoint whose rows the indexer has fully committed, and the indexer resumes at the next one. Each pipeline moves on its own, so the 2 rows can differ. Because `watermarks` lives in the same database, a whole-database `pg_dump` carries the indexer's position along with its rows.
+
+## How reactive cleanup deletes rows
+
+Reactive cleanup calls `delete_by_blob_id` in `services/server/src/storage/db.rs`. The delete matches `blob_id`, `owner`, and `namespace` together:
+
+```sql
+                DELETE FROM vector_entries
+                WHERE blob_id = $1 AND owner = $2 AND namespace = $3
+```
+
+It removes every row for that blob within the caller's owner and namespace, and never touches rows in another namespace, even when the owner and `blob_id` are identical. The same statement inserts each removed row into `memory_tombstones`. Cleanup is best-effort: the relayer logs errors, including the `blob_id`, `owner`, and `namespace`, and does not return them to the caller.
