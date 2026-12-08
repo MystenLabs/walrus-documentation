@@ -476,3 +476,9 @@ If your context already has an app with an `admin_key`, you can mint an account 
 ```bash
 $ oyster app account create --name alice --activate
 ```
+
+## Install oyster-cli
+
+Install `oyster-cli` from the Oyster source repository with Cargo. From the repository root, run `cargo install --path crates/oyster-cli`. The package builds a binary named `oyster`.
+
+`oysterd` is the Oyster server binary. It runs the service itself and provides the `oysterd app` subcommands for managing apps and admin keys. Oyster operators run `oysterd`. To work with a deployment, you only need `oyster`.
