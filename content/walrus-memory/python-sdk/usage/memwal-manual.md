@@ -113,3 +113,12 @@ All four manual entry points exist on both `MemWal` (async) and `MemWalSync` (sy
 ## Fields in the remember_manual result
 
 In the result, `id` is a UUID that the relayer assigns to the stored memory record. `blob_id` is the Walrus blob ID of the uploaded ciphertext, `owner` is the owner address, and `namespace` is the namespace the relayer used.
+
+## Fields in the `recall_manual` result
+
+Each hit in `hits.results` carries only two fields:
+
+- `blob_id`: The Walrus blob ID of the stored ciphertext. Download and decrypt the blob yourself.
+- `distance`: The vector distance between the query and the stored memory.
+
+The relayer's `/api/recall/manual` endpoint returns the hits in `results` together with a `total` count.
