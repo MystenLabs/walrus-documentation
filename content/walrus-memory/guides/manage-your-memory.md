@@ -116,3 +116,7 @@ console.log(`restored=${result.restored} skipped=${result.skipped} total=${resul
 ```
 
 Restore inspects your onchain blobs newest-first, up to `limit` (default 10), so `total` is the number of blobs it inspected in that call, not a full count of the namespace. Restore has no pagination cursor, so repeating a call at the same limit re-inspects the same newest blobs and returns nothing new. To rebuild a large namespace, rerun restore with a progressively higher `limit` until `restored` stops increasing. Restore is safe to run more than once, because it skips blobs the relayer already indexed. For the full restore flow, see [How Storage Works](/walrus-memory/fundamentals/architecture/how-storage-works).
+
+## How long is a Walrus epoch?
+
+The epoch lengths for Mainnet and Testnet are approximate. The authoritative schedule lives onchain, in the Walrus staking pool's state object, as the `epoch_duration_ms` and `first_epoch_start_ms` fields. Together they convert a blob's expiry epoch (`Blob.storage.end_epoch`) into a wall-clock time. The Walrus epoch runs on its own clock, separate from the Sui ledger epoch, and the two diverge on a long-running network. Compare a memory's expiry epoch against the current Walrus epoch, not the Sui epoch.
