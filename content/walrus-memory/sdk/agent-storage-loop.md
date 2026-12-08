@@ -265,3 +265,14 @@ main().catch((err) => {
 `waitForRememberJobs` and `rememberBulkAndWait` retry transient polling failures, including rate limits, within their timeout budget. The first poll is immediate, and the delay grows toward 5 s. The default budget is 120 s, which you can change through `timeoutMs`. An item still unsettled at the deadline comes back with status `timeout` and an `error` message. A timeout does not cancel the write or prove it failed, so keep the job ID and check it again rather than resubmitting.
 
 If every status read for the batch is rate-limited, the call throws `MemWalRateLimitedError`. The SDK retries polling only, not submissions. To retry a submission yourself, resend the unchanged batch: `rememberBulkAsync` sends an idempotency key derived from the batch, so a retry inside that window returns the same jobs instead of storing the batch again.
+
+## Bulk write result shape
+
+`rememberBulkAndWait` resolves to a `RememberBulkResult`, the same shape that `waitForRememberJobs` returns. The object has these fields:
+
+- `results`: One entry per item, in input order.
+- `total`: The number of jobs.
+- `succeeded`: The number of jobs that reached `done`.
+- `failed`: The number of jobs that did not reach `done`.
+
+Each entry in `results` carries `id` (the job ID), `blob_id`, `status`, `namespace`, and an `error` message when the job fails. Read `blob_id` only from entries whose `status` is `done`.
