@@ -548,3 +548,7 @@ Set `MEMWAL_MCP_DEBUG=1` in the client's MCP server config `env` block (or in yo
 A current sidecar also advertises `memwal_remember_status`. By default, `memwal_remember` returns at accept with a `job_id` before the Walrus write finishes, so an empty recall right after accept is expected. Pass that `job_id`, or several as `job_ids`, to `memwal_remember_status`. The tool requires one of the two and returns an error if you omit both. Optional `waitMs` sets how long the call waits, and its ceiling stays under the 60s MCP client request deadline.
 
 While the job is queued or uploading, the reply starts with `STILL UPLOADING`, includes the `job_id` and the job state, and asks you to call the tool again with the same `job_id`. Do not re-send the fact with `memwal_remember`, because that queues a duplicate. Treat a fact as saved only after the job returns a `blob_id`. A failed, timed-out, or unknown job returns an error that names the condition.
+
+## Remember wait budget limits
+
+`MEMWAL_MCP_REMEMBER_WAIT_MS` takes a wait budget in milliseconds. Its cap, `MAX_REMEMBER_WAIT_MS`, is `90_000` (90 seconds). The server clamps a larger value to `90_000` and logs `remember.wait_budget_clamped`. For a negative or non-numeric value, the server falls back to the default of `0` (return at accept) and logs `remember.wait_budget_invalid`. Set `MEMWAL_MCP_REMEMBER_WAIT_MS=90000` to wait for `blob_id`. This works only on a client that raises the 60s `tools/call` ceiling.
