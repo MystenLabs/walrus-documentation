@@ -520,7 +520,7 @@ Error: Out of memory
 Error: Failed to allocate encoding buffer
 ```
 
-**Cause:** The blob is too large for available memory. The encoding needs at least 4.5x the blob size if the blob is to be stored. If the blob is only encoded to compute the metadata or blob ID, it's only ~1.5x.
+**Cause:** The blob is too large for available memory. Encoding needs memory several times the blob size. Encoding a blob to store it needs more memory than encoding it only to compute the metadata or blob ID.
 
 **Solution:** Run the CLI on a machine with sufficient RAM. Split large blobs into smaller chunks in your application before uploading. If you are using a publisher, use one with more available memory.
 
