@@ -123,4 +123,4 @@ To isolate agents cryptographically, give each agent its own MemWal account ID a
 2. Store each agent's account ID and delegate key as secrets.
 3. Load them from the environment at startup and pass them to `MemWal.create`. The `accountId` field is the MemWalAccount object ID on Sui, and `key` is the Ed25519 delegate private key in hex.
 
-Never hardcode an account ID copied from docs or another project. Recall is scoped per account plus namespace, so a shared ID puts an agent's memories in a space other readers can see.
+Never hardcode an account ID copied from docs or another project. The relayer rejects a request unless its delegate key is registered in the account that `accountId` names.
