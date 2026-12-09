@@ -180,3 +180,9 @@ Create the account and a delegate key once on the [Walrus Memory dashboard](http
 - A delegate private key in hex, which you set as `MEMWAL_PRIVATE_KEY`
 
 The account owner registers the delegate public key onchain in the `MemWalAccount`. A delegate key that you do not register on the same account and network fails authentication. Use a delegate key, never the owner wallet key, and keep `MEMWAL_PRIVATE_KEY` server-side. See [Delegate Key Management](/walrus-memory/contract/delegate-key-management) for the full lifecycle.
+
+## What does a patched Python runtime mean?
+
+In this context, patched refers to the security patch level of the interpreter. Use a supported runtime at 3.11.17, 3.12.15, 3.13.17, or 3.14.9, or a newer patch in the same release line. Package version ranges describe API compatibility. They do not make older patch releases safe, so an interpreter that meets the 3.11+ range can still fall below the baseline.
+
+Update pip to 26.2.2+ and certifi to 2026.10.19+ in every virtual environment that uses the SDK.
