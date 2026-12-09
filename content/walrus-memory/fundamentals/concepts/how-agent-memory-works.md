@@ -101,3 +101,7 @@ To build this in practice, follow the [Agent Storage Loop](/walrus-memory/sdk/ag
 ## How do you delete stored memories?
 
 Stored memories have a lifecycle that you manage. You can renew memories before they expire and delete the ones you no longer want, from the dashboard or through the SDK. On the dashboard, the **Delete memories** panel lists each memory with its blob ID, onchain object ID, creation date, and state. Choose **Delete selected (n)** to delete the memories you check, or **Delete all (n)** to delete every memory on the list. Deletion is permanent, and you cannot recover deleted memories, so preview them first. Deleting a memory does not touch any separate Walrus blob you uploaded through another tool, because they are different objects with different owners and lifecycles.
+
+## What happens when a memory expires?
+
+A memory lives only for the epochs you pay for. An epoch is about 2 weeks on Mainnet and about 1 day on Testnet. If a memory reaches its expiry epoch and you do not renew it, the network drops the underlying blob and no one can recover its content. To keep a memory, extend it before it expires, and track each memory's expiry epoch so you can act in time. The memory read API reports a memory's `status` as `"expired"` once its `expires_at` time is in the past, and `"active"` otherwise.
