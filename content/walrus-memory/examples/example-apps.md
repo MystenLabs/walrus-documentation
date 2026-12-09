@@ -5,12 +5,13 @@ description: >-
   including the Playground, Chatbot, Noter, and Researcher integration patterns.
 keywords:
   - Walrus Memory
-  - Walrus Memory
   - example apps
   - demo
   - Playground
   - Chatbot
   - integration patterns
+  - Noter
+  - Researcher
 goal:
   description: Identify which example app matches your integration pattern, clone and run it locally, and use it as a starting point for your own Walrus Memory integration.
   requires:
