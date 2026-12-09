@@ -326,7 +326,7 @@ Console combines your signature with the gas-sponsor signature and broadcasts th
 
 `seal_policy_id` is the onchain bucket-policy object ID that Seal uses for access checks. You can now use the folder.
 
-The gas-sponsor signature on the reserved `bytes` expires quickly, so run reserve, sign, and finalize back to back. If finalize fails, the folder stays in `pending_policy` and the file endpoints keep returning `404` for it. If the signature is not from the `suiprivkey1…` service key bound to this API key, sign the same `bytes` again with that key as in step 3 and repeat this finalize call. If finalize returns the code `digest_expired`, the sponsor signature has expired, so reserve the folder again to get fresh `bytes`. Folder names are unique per space, so either reserve with a new name or first delete the stranded folder with `DELETE /api/v1/buckets/{bucketId}?confirm=true`.
+The gas-sponsor signature on the reserved `bytes` expires quickly, so run reserve, sign, and finalize back to back. If finalize returns `410` with the code `digest_expired`, the signing window has closed: call `POST /api/v1/buckets/{bucketId}/resume` to get fresh `bytes`, sign them as in step 3, and finalize again. If finalize returns `503`, the folder may still be created, so retry finalize with the same `bucketId` and signature after a short wait. If finalize returns `502` with the code `enoki_execute_failed`, for example because the `bytes` were not signed with the `suiprivkey1…` service key bound to this API key, nothing was created and the folder's name is released, so reserve the folder again.
 
 ### Step 5: Encrypt the file with Seal
 
