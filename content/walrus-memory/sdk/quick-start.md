@@ -197,11 +197,6 @@ The `serverUrl` value `https://your-relayer-url.com` is a placeholder. To use th
 
 The example sets `namespace` to `demo`. Recall is scoped per account and namespace, so `recall()` searches only the memories stored under that namespace. If you omit `namespace`, the client uses `"default"`. For namespace rules, see [Usage](/walrus-memory/sdk/usage).
 
-## Next steps
-
-- [Usage](/walrus-memory/sdk/usage), all three clients in detail, namespace rules, and restore
-- [API Reference](/walrus-memory/sdk/api-reference), full method signatures and config fields
-
 ## Delegate key format
 
 The `key` value is the delegate private key: the 32-byte Ed25519 seed as a 64-character hex string. The SDK also accepts the same hex with a `0x` prefix, or a Sui private key that starts with `suiprivkey1`. Do not substitute these other values:
@@ -211,3 +206,8 @@ The `key` value is the delegate private key: the 32-byte Ed25519 seed as a 64-ch
 - **Wallet or derived Sui address:** Not a private key.
 
 Always copy `accountId` and `key` from the dashboard.
+
+## Next steps
+
+- [Usage](/walrus-memory/sdk/usage), all three clients in detail, namespace rules, and restore
+- [API Reference](/walrus-memory/sdk/api-reference), full method signatures and config fields
