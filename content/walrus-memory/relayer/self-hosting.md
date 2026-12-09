@@ -294,11 +294,11 @@ Pass the checkpoint store for your network to `--remote-store-url`:
 - Mainnet: `https://checkpoints.mainnet.sui.io`
 - Testnet: `https://checkpoints.testnet.sui.io`
 
-Set `--first-checkpoint` to a checkpoint before you published the package. The flag only seeds a pipeline that has no watermark row; after that, the indexer resumes from its stored watermark and ignores the flag. For example, on Testnet:
+The `--first-checkpoint` flag only seeds a pipeline that has no watermark row; after that, the indexer resumes from its stored watermark and ignores the flag. For example, on Testnet:
 
 ```bash
-cd services/indexer
-cargo run -- --remote-store-url https://checkpoints.testnet.sui.io --first-checkpoint 360074900 --db-connection-pool-size 10
+$ cd services/indexer
+$ cargo run --release -- --remote-store-url https://checkpoints.testnet.sui.io --first-checkpoint 360074900 --db-connection-pool-size 10
 ```
 
 Run exactly 1 indexer per database.
