@@ -145,7 +145,7 @@ The `options` argument accepts all `MemWalConfig` fields plus these optional fie
 - `minRelevance`: Default `0.3`.
 - `debug`: Default `false`.
 
-## Create a `MemWalManual` client
+## How do you create a `MemWalManual` client?
 
 Create the client with `MemWalManual.create`. Besides the delegate `key`, `accountId`, `serverUrl`, and `namespace`, the client-managed flow passes `packageId`, `registryId`, a `suiPrivateKey` that signs Seal and Walrus operations without a wallet popup, an `embeddingApiKey` for local embeddings, and `suiNetwork`:
 
@@ -155,11 +155,11 @@ const manual = MemWalManual.create({
   accountId: requireEnv("MEMWAL_ACCOUNT_ID"),
   packageId: requireEnv("MEMWAL_PACKAGE_ID"),
   registryId: requireEnv("MEMWAL_REGISTRY_ID"),
-  serverUrl: "https://relayer.dev.memwal.ai",
+  serverUrl: "https://relayer.memory.walrus.xyz",
   // The agent signs Seal and Walrus operations with its own Sui key, no wallet popup.
   suiPrivateKey: requireEnv("SUI_PRIVATE_KEY"),
   embeddingApiKey: requireEnv("OPENAI_API_KEY"),
-  suiNetwork: "testnet",
+  suiNetwork: "mainnet",
   namespace: "agent-state",
 });
 ```
