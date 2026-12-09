@@ -288,3 +288,9 @@ Each problem has a list of checks to run.
 - Plugin tools require explicit allowlisting through `tools.allow`
 - Add `["memory_search", "memory_store"]` to your agent profile
 - Hooks work without this, tools are an opt-in feature
+
+## Legacy namespaces
+
+The plugin builds a sub-agent's namespace by converting the agent name in the session key to lowercase and trimming whitespace. For example, `agent:Researcher:uuid-1` and `agent:researcher:uuid-2` both resolve to the namespace `researcher`.
+
+When the original agent name differs from that canonical form, the plugin keeps the original name as the agent's legacy namespace. For `agent:Researcher:uuid-1`, the legacy namespace is `Researcher`. This lets the agent still read memories stored under the original, differently cased name. Writes with an omitted namespace go to the canonical lowercase namespace. An agent whose name is already lowercase and trimmed has no legacy namespace. The main agent always uses `defaultNamespace` verbatim.
