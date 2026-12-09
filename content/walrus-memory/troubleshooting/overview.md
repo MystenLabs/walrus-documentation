@@ -65,6 +65,14 @@ A version mismatch is rarely the cause here. The relayer reports its minimum sup
 
 **Fix:** Retry. This is not a sign-in failure. Current relayers keep the cached mapping when Sui cannot be consulted, or return HTTP 503 `upstream unavailable` on a cache miss. A 503 from the SDK means retry; it does not mean call `memwal_login`. If every call 401s, including after a few minutes, then follow the `AUTH_REJECTED` checks above.
 
+### Delegate key limit reached
+
+**Symptom:** Registering a new delegate key fails with `This Walrus Memory account already has the maximum number of delegate keys (20). Go to /dashboard and revoke an unused key, then try again.` The `/sponsor` endpoint returns HTTP 409 with code `max_delegate_keys`.
+
+**Cause:** The account already holds 20 delegate keys. `account::add_delegate_key` aborts with `ETooManyDelegateKeys` (abort code 2) when you try to add another.
+
+**Fix:** On the dashboard, remove an unused delegate key with **Remove delegate key**, then register the new key again.
+
 ## MCP connection issues
 
 Some problems appear before the memory tools work.
@@ -188,11 +196,3 @@ Run `memwal_health`. It does not require authentication, so it separates the que
 When the variable is unset or empty, the server uses the default. When the value is not a number or is negative, the server logs `remember.wait_budget_invalid` and uses `0`. When the value exceeds the server's maximum, the server logs `remember.wait_budget_clamped` and uses the maximum instead.
 
 Set `90000` to wait for `blob_id`. Do not choose a value between `0` and the real completion time, because the call pays the wait and still returns pending.
-
-## Delegate key limit reached
-
-**Symptom:** Registering a new delegate key fails with `This Walrus Memory account already has the maximum number of delegate keys (20). Go to /dashboard and revoke an unused key, then try again.` The `/sponsor` endpoint returns HTTP 409 with code `max_delegate_keys`.
-
-**Cause:** The account already holds 20 delegate keys. `account::add_delegate_key` aborts with `ETooManyDelegateKeys` (abort code 2) when you try to add another.
-
-**Fix:** On the dashboard, remove an unused delegate key with **Remove delegate key**, then register the new key again.
