@@ -183,6 +183,6 @@ The account owner registers the delegate public key onchain in the `MemWalAccoun
 
 ## What does a patched Python runtime mean?
 
-In this context, patched refers to the security patch level of the interpreter. Use a supported runtime with the October 2026 security patches (3.11.17, 3.12.15, 3.13.17, or 3.14.9) or newer patches in the same release line. Package version ranges describe API compatibility. They do not make older patch releases safe, so an interpreter that meets the 3.11+ range can still fall below the baseline.
+In this context, patched refers to the security patch level of the interpreter. Use a supported runtime at 3.11.17, 3.12.15, 3.13.17, or 3.14.9, or a newer patch in the same release line. Package version ranges describe API compatibility. They do not make older patch releases safe, so an interpreter that meets the 3.11+ range can still fall below the baseline.
 
-Updating system Python does not change existing virtual environments. Recreate each virtual environment on the patched interpreter, then update pip to 26.2.2+ and certifi to 2026.10.19+ inside it. For the full baseline and the checksum-verified pip bootstrap, see [Security updates](/contributing/security-updates).
+Update pip to 26.2.2+ and certifi to 2026.10.19+ in every virtual environment that uses the SDK.
