@@ -635,6 +635,6 @@ Oyster uses the Walrus blob ID. It erasure-encodes the uploaded bytes and derive
 
 A `StoragePool` is a Sui object that Oyster creates for your account on the first blob write. Each account has one pool. When Oyster stores a blob on Walrus, it registers a `PooledBlob` under the pool. Every `PooledBlob` reserves capacity from the pool and shares its expiration epoch.
 
-Walrus storage is epoch-scoped, not time-scoped. The pool's `end_epoch` defines the lifetime of every blob it holds, and the account exposes it as `pool_end_epoch`. A new pool starts with `POOL_INITIAL_EPOCHS_AHEAD` of runway (default `5`). To check remaining runway, compare `pool_end_epoch` against the network's current epoch.
+Walrus storage is epoch-scoped, not time-scoped. The pool's `end_epoch` defines the lifetime of every blob it holds, and Oyster records it as the account's `pool_end_epoch`. A new pool starts with `POOL_INITIAL_EPOCHS_AHEAD` of runway (default `5`).
 
 The background extension worker (`oysterd extend`) keeps each pool ahead of expiration. Your blobs persist as long as the worker runs and the account's Pearl-derived wallet has WAL and SUI to spend.
