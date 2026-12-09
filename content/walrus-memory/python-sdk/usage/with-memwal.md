@@ -173,5 +173,6 @@ The `env` parameter accepts the following presets:
 | `prod` | `https://relayer.memory.walrus.xyz` |
 | `dev` | `https://relayer.dev.memwal.ai` |
 | `staging` | `https://relayer.dev.memwal.ai` |
+| `local` | `http://127.0.0.1:8000` |
 
 `dev` and `staging` select the same relayer. Any other value raises `ValueError`.
