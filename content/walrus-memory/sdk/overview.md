@@ -156,7 +156,7 @@ const manual = MemWalManual.create({
   packageId: requireEnv("MEMWAL_PACKAGE_ID"),
   registryId: requireEnv("MEMWAL_REGISTRY_ID"),
   serverUrl: "https://relayer.dev.memwal.ai",
-  // The agent signs SEAL and Walrus operations with its own Sui key, no wallet popup.
+  // The agent signs Seal and Walrus operations with its own Sui key, no wallet popup.
   suiPrivateKey: requireEnv("SUI_PRIVATE_KEY"),
   embeddingApiKey: requireEnv("OPENAI_API_KEY"),
   suiNetwork: "testnet",
