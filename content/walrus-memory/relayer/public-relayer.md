@@ -77,10 +77,10 @@ To keep plaintext on the client, use `MemWalManual` from `@mysten-incubation/mem
 
 ## Managed relayer usage limits
 
-The relayer counts requests as weighted points. By default, it applies these limits:
+The relayer counts requests as weighted points. The relayer code ships with these default limits; a deployment, including the managed relayer, can set different values:
 
-- **Per account (`auth.owner`):** 60 points per minute (burst) and 500 points per hour (sustained).
-- **Per delegate key:** 30 points per minute. Each key has its own limit, separate from the account limit.
-- **Storage quota:** 1 GB of Walrus blob storage per account.
+- **Per account:** 60 points per minute (burst) and 500 points per hour (sustained).
+- **Per delegate key:** 30 points per minute. Requests made with a delegate key also count toward the account limits.
+- **Storage quota:** 1 GB of storage per account.
 
 A [self-hosted relayer](/walrus-memory/relayer/self-hosting) lets you set each of these limits through environment variables.
