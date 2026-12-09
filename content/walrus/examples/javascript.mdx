@@ -124,4 +124,4 @@ A store request to a publisher that doesn't require JWT authentication returns o
 - `500`: The publisher hit an internal error.
 - `504`: The publisher timed out waiting for storage node confirmations. Retry the request.
 
-Most error responses carry a JSON body with an `error` object that holds `code`, `status`, `message`, and a `details` list whose `ErrorInfo` entry has a machine-readable `reason`, such as `INSUFFICIENT_CONFIRMATIONS`. The `413` and `429` responses, and a `500` from the request middleware, carry plain text instead. Read the body with `response.text()`, then parse it as JSON only if it starts with `{`.
+Most error responses carry a JSON body with an `error` object that holds `code`, `status`, `message`, and a `details` list whose `ErrorInfo` entry has a machine-readable `reason`, such as `INSUFFICIENT_CONFIRMATIONS`. The `413` and `429` responses, a `400` for a query parameter that can't be parsed, and a `500` from the request middleware carry plain text instead. Read the body with `response.text()`, then parse it as JSON only if it starts with `{`.
