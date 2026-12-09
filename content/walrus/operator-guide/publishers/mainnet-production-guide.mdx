@@ -70,6 +70,7 @@ A publisher performs onchain actions and pays storage costs. Treat its wallet as
 
 - Use a [dedicated publisher wallet](/docs/operator-guide/publishers/operating-publisher#fund-publisher), separate from storage node wallets and personal wallets.
 - Fund the wallet only with the SUI and WAL required for expected usage.
+- Hold the wallet's SUI as coin objects. The Walrus client pays SUI and WAL from coin objects, not from an address balance, so a wallet that holds SUI only as an address balance fails with `could not find SUI coins with sufficient balance`. Split a coin object off the address balance before you start the publisher. See [How to fix insufficient funds errors](/docs/troubleshooting/network-errors#how-to-fix-insufficient-funds-errors).
 - Monitor SUI and WAL balances and alert before they run low. See [Create and fund the publisher wallet](/docs/operator-guide/publishers/operating-publisher#fund-publisher).
 - Restrict access to the host, configuration files, and sub-wallet directory.
 - Review [sub-wallet behavior](/docs/operator-guide/publishers/operating-publisher#sub-wallets-concurrency) and [sub-wallet refills](/docs/operator-guide/publishers/operating-publisher#manage-sub-wallets).
