@@ -133,7 +133,7 @@ The relayer caches each successful delegate key verification for up to 30 second
 
 ## How Seal controls decryption access
 
-[Seal](/fundamentals/architecture/data-flow-security-model) controls who can decrypt memories. The contract's `seal_approve` function is the Seal policy. It releases decryption keys only when the caller meets both of these conditions:
+[Seal](/walrus-memory/fundamentals/architecture/data-flow-security-model) controls who can decrypt memories. The contract's `seal_approve` function is the Seal policy. It releases decryption keys only when the caller meets both of these conditions:
 
 - The caller is the account owner, or the caller's Sui address is in the account's `delegate_keys` list.
 - The account is active. If you deactivate the account, the policy denies all Seal access.
