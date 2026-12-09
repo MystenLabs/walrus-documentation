@@ -254,3 +254,11 @@ The 10-character limit is a fixed constant in the plugin source, not a configura
 /** Prompts shorter than this skip the recall round-trip entirely. */
 export const MIN_PROMPT_LENGTH = 10;
 ```
+
+## What is an agent's legacy namespace?
+
+The plugin normalizes the agent name in the session key to a canonical lowercase namespace. For example, `agent:Researcher:uuid-1`, `agent:researcher:uuid-2`, and `agent: researcher :uuid-3` all resolve to `researcher`.
+
+When the agent name as written differs from the canonical form because of uppercase letters or surrounding whitespace, the plugin keeps the original name as the agent's legacy namespace. For `agent:Researcher:uuid-1`, the legacy namespace is `Researcher`. An agent name that is already canonical has no legacy namespace.
+
+The legacy namespace lets recall still read memories that the agent stored under its original name. A tool call can pass the legacy namespace explicitly, while a `memory_store` call that omits the namespace writes to the canonical namespace. A sub-agent's legacy namespace never equals `defaultNamespace`.
