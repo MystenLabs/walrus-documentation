@@ -56,4 +56,4 @@ For SDK setup, see [S3 setup](../s3-api/setup.mdx).
 
 ## What happens when you reach the key limit?
 
-When an account already has 3 active access keys, a create request fails with status `409` (Conflict). The JSON response body contains an `error` field with a message that starts with `access key limit reached`. To create a new key, first revoke one of the active keys through the [Admin API](admin.mdx#revoke-access-key).
+When an account already has 3 active access keys, a create request fails with status `409` (Conflict). The JSON response body contains an `error` field with the message `conflict: access key limit reached (3)`. To create a new key, first revoke one of the active keys through the [Admin API](admin.mdx#revoke-access-key).
