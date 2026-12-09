@@ -39,7 +39,7 @@ The indexer syncs account data into PostgreSQL so the relayer can resolve owners
 
 ## What database tables does the indexer use?
 
-Both the relayer and the indexer connect to the same PostgreSQL instance (with the `pgvector` extension enabled). Migrations run automatically on boot.
+Both the relayer and the indexer connect to the same PostgreSQL instance (with the `pgvector` extension enabled). Migrations run automatically on boot. The relayer re-runs its migrations in order on every boot, but because each statement is idempotent, reapplying them leaves existing data unchanged.
 
 
 ### `vector_entries`
