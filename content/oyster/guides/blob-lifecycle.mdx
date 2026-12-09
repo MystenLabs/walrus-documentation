@@ -275,3 +275,7 @@ Pearl is the custodial wallet service that derives each account's Sui wallet. To
 ## What happens when a pool expires? {#pool-expiry}
 
 Walrus cannot extend storage after its end epoch passes. When the worker claims a pool whose `pool_end_epoch` is already in the past, it reconciles the row against the chain. If an extension landed outside Oyster, the worker repairs the stale `pool_end_epoch` from the onchain value. If the chain confirms expiry, Oyster resets the account for lazy re-create. It clears the pool columns, deletes the blob rows (their data is unrecoverable), and records an `account.pool_expired` audit event. The `oyster_extension_pools_expired_reset_total` counter tracks these resets. Keep the Pearl-derived wallet funded so the pool never reaches this state.
+
+## Extension worker metrics endpoint
+
+`OYSTER_EXTENSION_METRICS_BIND_ADDR` defaults to `0.0.0.0:50053`. Set it to change the address where the extension worker serves its Prometheus metrics. The worker's endpoint is separate from the HTTP API's listen address (`BIND_ADDR`, default `0.0.0.0:3000`), so point your Prometheus scrape configuration at the worker's address.
