@@ -97,7 +97,7 @@ A `truncated: false` result does not rule out a capped view. The relayer's sidec
 
 - When `source_capped=true` and `truncated=false`, restore cannot see blobs past the owner-wide candidate cap, and retrying does not reach them.
 - Raising `limit` only lets restore see more blobs when `source_capped=true` and `limit < 20`.
-- A page that mixes results with transient download, decrypt, or embed errors also returns `truncated=false`. Restore does not count those transient blobs, so `restored + skipped + failed` falls short of `total`.
+- A page that mixes results with transient download, decrypt, or embed errors does not set `truncated=true` on its own, so it can return `truncated=false`. Restore does not count those transient blobs, so `restored + skipped + failed` falls short of `total`.
 
 When relayers omit either field, the SDKs default both `truncated` and `source_capped` to `false`.
 
