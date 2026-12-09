@@ -159,7 +159,7 @@ Manual-mode requests send only the signed headers and omit decrypt credentials. 
 
 ## What is MCP?
 
-MCP stands for Model Context Protocol. The [MemWal MCP server](/mcp/overview) exposes your Walrus Memory as Model Context Protocol tools, so an AI agent can decide when to save and recall memories. The relayer proxies MCP traffic to its Node sidecar: `/api/mcp` serves the Streamable HTTP transport, and `GET /api/mcp/sse` plus `POST /api/mcp/messages` serve the legacy SSE transport. These routes use bearer authentication instead of signed headers. For transport details and client configuration, see the [MCP reference](/mcp/reference).
+MCP stands for Model Context Protocol. The [MemWal MCP server](/walrus-memory/mcp/overview) exposes your Walrus Memory as Model Context Protocol tools, so an AI agent can decide when to save and recall memories. The relayer proxies MCP traffic to its Node sidecar: `/api/mcp` serves the Streamable HTTP transport, and `GET /api/mcp/sse` plus `POST /api/mcp/messages` serve the legacy SSE transport. These routes use bearer authentication instead of signed headers. For transport details and client configuration, see the [MCP reference](/walrus-memory/mcp/reference).
 
 ## Compatibility errors in the SDKs
 
