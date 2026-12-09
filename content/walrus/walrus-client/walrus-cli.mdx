@@ -111,7 +111,7 @@ Run `walrus get-wal` to exchange Testnet SUI for Testnet WAL at a 1:1 rate:
 $ walrus get-wal --context testnet
 ```
 
-In releases that spend SUI coin objects, if your address holds SUI only as an address balance and has no SUI coin object, `walrus get-wal` finds no SUI to exchange. Split a coin object off the address balance with a programmable transaction block, then run `walrus get-wal` again. Later Walrus releases pay from address balances directly; see the [release notes](/docs/release-notes).
+If your address holds SUI only as an address balance and has no SUI coin object, `walrus get-wal` fails with `could not find SUI coins with sufficient balance`, because the Walrus client pays from coin objects. Split a coin object off the address balance with a programmable transaction block, then run `walrus get-wal` again. See [How to fix insufficient funds errors](/docs/troubleshooting/network-errors#how-to-fix-insufficient-funds-errors).
 
 The command exchanges 500,000,000 MIST (0.5 SUI) by default. These options change that behavior:
 
