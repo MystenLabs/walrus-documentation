@@ -195,4 +195,4 @@ Set `90000` to wait for `blob_id`. Do not choose a value between `0` and the rea
 
 **Cause:** The account already holds 20 delegate keys. `account::add_delegate_key` aborts with `ETooManyDelegateKeys` (abort code 2) when you try to add another.
 
-**Fix:** Revoke an unused delegate key in the dashboard, then register the new key again.
+**Fix:** On the dashboard, remove an unused delegate key with **Remove delegate key**, then register the new key again.
