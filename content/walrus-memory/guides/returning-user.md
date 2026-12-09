@@ -106,7 +106,7 @@ When relayers omit either field, the SDKs default both `truncated` and `source_c
 `restore` takes the namespace and an optional second argument, `limit`, which defaults to `10`:
 
 ```ts
-    async restore(namespace: string, limit: number = 10): Promise<RestoreResult> {
+async restore(namespace: string, limit: number = 10): Promise<RestoreResult>
 ```
 
 The relayer clamps `limit` to `[1, 100]`, so a single call never inspects more than 100 missing blobs. `limit` caps the number of missing blobs the relayer selects from the candidates it sees, in unspecified order. It does not cap `restored` directly.
