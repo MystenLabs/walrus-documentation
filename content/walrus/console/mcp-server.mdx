@@ -196,7 +196,7 @@ Given a permission and an optional label, the tool generates a child keypair loc
 
 The Key-Admin credential determines the space. You pass `spaceId` so the tool can check, after the mint, that the key landed where you expected. When a step after the mint fails, the result is `ok: false` with a `stage` of `space-check`, `grant`, `activation`, or `persist`, and it usually still carries the credential file. The key already exists at that point, so do not call the tool again to retry. A second call mints a second key and orphans the first, and only the Console web app can revoke it.
 
-The mint-time grant covers the private folders that already exist in the space. A folder the server creates later includes a child key only when that key is still active and is already a member of one of the access groups the server recorded. Keys the server had to leave off appear in `roster.droppedCandidates` of the `create_bucket` result. Repair them with a Key-Admin grant, not a new mint.
+The mint-time grant covers the private folders that already exist in the space. A folder the server creates later includes a child key only when that key is still active, and the server might leave some keys off. Keys the server had to leave off appear in `roster.droppedCandidates` of the `create_bucket` result. Repair them with a Key-Admin grant, not a new mint.
 
 Calling `generate_api_key` with only a working key configured returns an error and makes no network call.
 
