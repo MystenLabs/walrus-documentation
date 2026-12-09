@@ -155,7 +155,7 @@ The `key_rotation_e2e` test in `crates/oyster-e2e-tests` runs exactly
 this sequence against an account created under version 1 on an
 in-process Sui + Walrus cluster.
 
-## Does rotation isolate per-user keys?
+## Per-user key isolation
 
 All accounts derive from one seed per version, so a seed leak exposes
 every wallet of that version at once. True isolation would give each
