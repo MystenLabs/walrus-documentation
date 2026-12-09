@@ -63,7 +63,7 @@ For relayer setup and environment variable usage, see [Self-Hosting](/walrus-mem
 
 - **Ownership:** Who owns a Walrus Memory account
 - **Delegate keys:** Which Ed25519 keys are authorized to act through the relayer
-- **Seal access control:** Who can decrypt encrypted memories through `seal_approve`, which approves only when the caller is the account owner or the holder of an authorized delegate key; the contract denies any other caller with `ENoAccess` (error code 100)
+- **Seal access control:** Who can decrypt encrypted memories through `seal_approve`, which approves only the account owner or the holder of an authorized delegate key and denies any other caller with `ENoAccess` (error code 100)
 - **Account lifecycle:** Activation and deactivation (freeze and unfreeze)
 
 The contract does not store memory content. It only manages identity, permissions, and access control.
