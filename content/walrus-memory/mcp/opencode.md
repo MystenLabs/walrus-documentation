@@ -117,16 +117,16 @@ Confirm the agent saves the fact with `memwal_remember`.
 - **Not signed in**: ask the agent to run `memwal_login`, approve in the browser, then retry.
 - **`memwal_recall` returns nothing although you saved before**: ask the agent to run the `memwal_restore` tool for your namespace to rebuild the search index from Walrus.
 
-## Environment variables in opencode.json
+## How to set environment variables in opencode.json
 
-Set environment variables for the `memwal` server in the `environment` object of its entry in `opencode.json`. The MCP package's own OpenCode example uses the same key and pins the version and client label:
+Set environment variables for the `memwal` server in the `environment` object of its entry in `opencode.json`. The MCP package's own OpenCode example uses the same key and sets the client label:
 
 ```json
 {
   "mcp": {
     "memwal": {
       "type": "local",
-      "command": ["npx", "-y", "@mysten-incubation/memwal-mcp@0.2.1", "--label", "OpenCode"],
+      "command": ["npx", "-y", "@mysten-incubation/memwal-mcp", "--label", "OpenCode"],
       "environment": {
         "MEMWAL_NAMESPACE": "work"
       },
