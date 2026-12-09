@@ -142,3 +142,15 @@ The `restore()` result contains these fields:
 - `source_capped`: the owner-wide candidate fetch hit its cap (`min(limit * 5, 100)`).
 
 If an older relayer omits `truncated`, `failed`, or `source_capped`, the SDK sets them to `false`, `0`, and `false`.
+
+## Wait for a remember job
+
+`waitForRememberJob()` polls the status of the job until the relayer finishes it, then resolves with the completed job, including the final `blob_id`. You can tune the wait with the `timeoutMs` and `pollIntervalMs` options. A single poll that times out does not end the wait, because the SDK retries it.
+
+If the job does not complete, `waitForRememberJob()` throws one of these exported error classes:
+
+- `MemWalRememberJobNotFoundError`: the relayer has no status for the job, or returns a status body that is null or not an object
+- `MemWalRememberJobFailedError`: the job failed
+- `MemWalRememberJobTimeoutError`: the job did not finish before the timeout
+
+Each error carries `status` and `jobId`, and you can identify it with an `instanceof` check.
