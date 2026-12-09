@@ -81,7 +81,7 @@ print(result.id, result.blob_id, result.owner, result.namespace)
 
 ## `recall_manual`
 
-Search with a pre-computed query vector. Returns `{blob_id, distance}` hits only, no decrypted text (you fetch/decrypt the blobs yourself).
+Search with a pre-computed query vector. Returns raw hits with no decrypted text. You fetch and decrypt the blobs yourself. For the fields in each hit, see [Fields in the recall_manual result](#fields-in-the-recall_manual-result).
 
 This example reuses the `memwal` client from the [`embed`](#embed) example.
 
