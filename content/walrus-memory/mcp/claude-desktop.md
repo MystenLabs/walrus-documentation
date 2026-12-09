@@ -109,7 +109,7 @@ Use Walrus Memory as my memory.
 | Tool | Description |
 |------|-------------|
 | `memwal_remember` | Save a durable fact (preference, decision, constraint, identity). |
-| `memwal_remember_bulk` | Save several distinct facts in one call. See [Reference](/walrus-memory/mcp/reference) for the full parameters of this tool. |
+| `memwal_remember_bulk` | Save several distinct facts in one call. |
 | `memwal_recall` | Semantic search across stored memories for relevant context. |
 | `memwal_analyze` | Extract and save multiple facts from a passage of text. |
 | `memwal_restore` | Rebuild the search index from Walrus (recovery). |
