@@ -114,7 +114,7 @@ response = await smart_client.chat.completions.create(
 )
 ```
 
-> The JS-style alias `withMemWal` is exported as a shortcut for `with_memwal_langchain`.
+For the `withMemWal` alias, which maps to `with_memwal_langchain` and so wraps LangChain chat models, see [What is the `withMemWal` alias?](#what-is-the-withmemwal-alias).
 
 ## What it does
 
