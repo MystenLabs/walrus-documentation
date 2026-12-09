@@ -47,7 +47,7 @@ Not all errors are equal. Some are safe to retry, some require you to check onch
 | Blob too large for memory | No | No | Split the blob into smaller chunks |
 | Transaction timeout | Conditional | Yes (critical) | Verify the transaction succeeded before retrying |
 | Invalid blob ID | No | No | Fix the blob ID format |
-| Blob not found | No | Yes | Verify the blob exists and has not expired |
+| Blob not found | No | Yes | Run `walrus blob-status --blob-id BLOB_ID` to confirm whether the blob exists and has not expired |
 
 :::caution
 
