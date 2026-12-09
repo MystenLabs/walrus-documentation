@@ -171,4 +171,4 @@ Oyster sends both values as decimal strings, not JSON numbers, so `u64` values a
 
 ## What happens when you pass an invalid cursor?
 
-The server decodes the `cursor` value before it runs the list query. When the value is not valid base64url, does not decode to UTF-8 text, or does not contain the expected position separator, the request fails with `400` and the error message `invalid cursor`. To recover, restart from the first page without a `cursor` parameter. Always pass `next_cursor` exactly as the server returned it.
+The server decodes the `cursor` value before it runs the list query. When the value is not valid base64url, does not decode to UTF-8 text, or does not contain the expected position separator, the request fails with `400` and the error message `bad request: invalid cursor`. To recover, restart from the first page without a `cursor` parameter. Always pass `next_cursor` exactly as the server returned it.
