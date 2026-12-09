@@ -496,9 +496,8 @@ $ oyster app account create --name alice --activate
 - `oysterd serve` (default): starts the HTTP API.
 - `oysterd extend`: runs the blob extension background worker.
 - `oysterd app`: manages apps and their admin keys, for example `oysterd app issue-admin-key <APP_ID>`.
+- `oysterd signup`: lists, approves, and rejects self-serve signup requests.
+- `oysterd keys`: reports on and migrates accounts between Pearl master-seed key versions.
+- `oysterd blobs`: repairs blobs that are registered on chain but never certified.
 
-Install the `oyster` client from the repository:
-
-```
-cargo install --path crates/oyster-cli
-```
+To install the `oyster` client, see [How to install oyster-cli](#install).
