@@ -249,7 +249,7 @@ The faucet credits the SUI to your address balance and does not create a coin ob
 $ sui client ptb --split-coins gas "[600000000]" --assign coin --transfer-objects "[coin]" @$(sui client active-address) --gas-budget 20000000
 ```
 
-This creates a `Coin<SUI>` object worth 0.6 SUI, enough for the default exchange of 0.5 SUI and its gas. Run `sui client gas` to confirm the coin is listed, then continue.
+This creates a `Coin<SUI>` object worth 0.6 SUI. The coin must hold enough SUI for the exchange amount and its gas. Run `sui client gas` to confirm the coin is listed, then continue.
 
 Convert some of those SUI tokens into WAL with the following command:
 
