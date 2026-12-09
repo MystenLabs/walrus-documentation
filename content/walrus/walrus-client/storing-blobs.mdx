@@ -159,11 +159,11 @@ When the upload relay requires a tip, the CLI prints the total tip on top of the
 
 ## What happens when the upload relay fails?
 
-When the upload relay is unreachable or misbehaves, the store fails with `upload relay error:` followed by one of these messages:
+When the upload relay is unreachable or misbehaves, the store fails with one of these messages:
 
-- `failed to fetch tip configuration from upload relay`: the client cannot fetch the relay's tip configuration.
-- `failed to pay tip to relay`: the tip payment transaction fails.
-- `upload relay request failed`: the client cannot reach the relay, or the relay returns a response that is not a valid upload result. The client retries connection failures with a delay between attempts and returns this error after the final attempt fails. An error response from the relay is not retried; it usually appears as `upload relay request failed: error decoding response body`.
-- `blob ID mismatch in update relay response`: the relay responds for a different blob ID than the one you stored.
+- `failed to fetch tip configuration from upload relay`: the client cannot fetch the relay's tip configuration. The CLI reports this error before it uploads anything, and the message has no `upload relay error:` prefix.
+- `upload relay error: failed to pay tip to relay`: the tip payment transaction fails.
+- `upload relay error: upload relay request failed`: the client cannot reach the relay, or the relay returns a response that is not a valid upload result. The client retries connection failures with a delay between attempts and returns this error after the final attempt fails. The client does not retry an error response from the relay. That case usually appears as `upload relay error: upload relay request failed: error decoding response body`.
+- `upload relay error: blob ID mismatch in update relay response`: the relay responds for a different blob ID than the one you stored.
 
-Each error message ends with the underlying cause reported by the HTTP client or the Sui client.
+The tip configuration, tip payment, and request errors end with the underlying cause reported by the HTTP client or the Sui client. The blob ID mismatch error ends with the expected and the returned blob IDs.
