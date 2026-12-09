@@ -37,8 +37,8 @@ Because `analyze` stores each extracted fact as its own memory, later recall ret
 Noter ships without an `.env.example`, so create `apps/noter/.env` yourself with the variables the [noter README](https://github.com/MystenLabs/MemWal/tree/main/apps/noter) lists:
 
 - `DATABASE_URL` for PostgreSQL
-- Google OAuth credentials: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
-- The zkLogin endpoints
+- The Enoki zkLogin variables listed in [zkLogin environment variables](#zklogin-environment-variables)
+- `REDIS_URL` for the single-use sign-in challenge store
 - `OPENROUTER_API_KEY`
 - `NEXT_PUBLIC_APP_URL`
 - The Walrus Memory server URL: `MEMWAL_SERVER_URL`
