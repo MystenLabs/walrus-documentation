@@ -8,16 +8,26 @@ The noter example (`apps/noter`) is a note-taking app with zkLogin sign-in, so u
 
 ## How it uses Walrus memory
 
-Noter keeps a shared server-side Walrus Memory client and uses `analyze` to turn note content into discrete facts, which the relayer stores as separate memories, and returns the text of each extracted fact:
+Noter creates a Walrus Memory client for each request and uses `analyze` to turn note content into discrete facts, which the relayer stores as separate memories, and returns the text of each extracted fact:
 
-<a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/examples/noter.md" target="_blank" className="code-source-link">Source: examples/noter.md</a>
+<a href="https://github.com/MystenLabs/MemWal/blob/dev/apps/noter/package/feature/note/lib/pdw-client.ts" target="_blank" className="code-source-link">Source: apps/noter/package/feature/note/lib/pdw-client.ts</a>
 
 ```ts
-export const extractMemories = async (text: string): Promise<string[]> => {
-  const memwal = getMemWalClient();
-  const result = await memwal.analyze(text);
-  return (result.facts ?? []).map((f) => f.text);
-};
+export async function extractMemories(
+  _userId: string,
+  text: string,
+  key?: string | null,
+  accountId?: string | null,
+): Promise<string[]> {
+  try {
+    const memwal = getMemWalClient(key, accountId);
+    const result = await memwal.analyze(text);
+    return (result.facts ?? []).map((f) => f.text);
+  } catch (error) {
+    console.error("[extractMemories] Error:", error);
+    return [];
+  }
+}
 ```
 
 Because `analyze` stores each extracted fact as its own memory, later recall returns the specific fact that matches a query instead of a whole note. The user configures the delegate key and account at runtime.
@@ -31,7 +41,7 @@ Noter ships without an `.env.example`, so create `apps/noter/.env` yourself with
 - The zkLogin endpoints
 - `OPENROUTER_API_KEY`
 - `NEXT_PUBLIC_APP_URL`
-- The Walrus Memory values from the dashboard: `MEMWAL_PRIVATE_KEY`, `MEMWAL_ACCOUNT_ID`, and `MEMWAL_SERVER_URL`
+- The Walrus Memory server URL: `MEMWAL_SERVER_URL`
 
 With the environment configured, create the database tables and start the app from the repo root:
 
