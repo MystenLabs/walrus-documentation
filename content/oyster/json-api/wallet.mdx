@@ -64,6 +64,6 @@ Pearl derives each wallet key with HKDF-SHA256 from these inputs:
 
 - **Input key material:** a Pearl master seed. Pearl can hold several versioned seeds, and each account records its seed version in `accounts.key_version`.
 - **Salt:** `pearl-key-derivation-v1`.
-- **Info:** the account ID.
+- **Info:** the account ID as its raw 16-byte UUID, not the hyphenated string form.
 
 Pearl expands the output to 32 bytes, uses those bytes as an Ed25519 seed, and computes the Sui address from the resulting public key. The same seed and account ID always produce the same address, so you need the master seed to reproduce it. Oyster does not cache the address. The endpoint derives it on each request, so after an operator rotates the seed version for your account, the endpoint returns the new address.
