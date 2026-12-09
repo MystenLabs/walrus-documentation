@@ -97,11 +97,11 @@ To choose exactly which text the app stores or how it filters recall results, ca
 
 ## Debug logging
 
-- `debug`: when `true`, the middleware logs its activity, including every recall, through `console.warn` with a `[Walrus Memory]` prefix. The default is `false`. Turn it on in development and keep it off in production.
+When `debug` is `true`, the middleware logs through `console.warn` with a `[Walrus Memory]` prefix: the number of relevant memories when a recall finds any, and each failed auto-save. The default is `false`. Recall failures are logged whether or not `debug` is on.
 
 ## Direct SDK methods
 
-The middleware builds on 2 SDK methods that you can call yourself: `recall()` to fetch memories before generation, and `analyze()` to extract and save facts from text you choose. For the manual methods and `analyze()`, see [Advanced Usage](/sdk/advanced-usage).
+The middleware builds on 2 SDK methods that you can call yourself: `recall()` to fetch memories before generation, and `analyze()` to extract and save facts from text you choose. For the manual methods and `analyze()`, see [Advanced Usage](/walrus-memory/sdk/advanced-usage).
 
 ## `MemWalConfig` fields accepted by `withMemWal`
 
@@ -113,4 +113,4 @@ The middleware builds on 2 SDK methods that you can call yourself: `recall()` to
 - `namespace`: default namespace for memory isolation. The default is `"default"`.
 - `requestTimeoutMs`: deadline in milliseconds for a single relayer request. The default is `30000`. `analyze` and `restore` use their own larger deadline instead.
 - `recallTimeoutMs`: deadline in milliseconds for the `/api/recall` request. The default is `15000`.
-- `preflightTimeoutMs`: deadline in milliseconds for each preflight fetch and SEAL session build. The default is `5000`.
+- `preflightTimeoutMs`: deadline in milliseconds for each preflight fetch and Seal session build. The default is `5000`.
