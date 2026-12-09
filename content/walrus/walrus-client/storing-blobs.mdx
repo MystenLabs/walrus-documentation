@@ -58,7 +58,7 @@ Store blobs on Walrus with the following command:
 $ walrus store <FILES> --epochs <EPOCHS>
 ```
 
-Replace `<EPOCHS>` with the number of epochs to store the blob for. For other ways to set the lifetime, see [How do I set a blob lifetime?](#how-do-i-set-a-blob-lifetime).
+Replace `<EPOCHS>` with the number of epochs to store the blob for. An epoch is a fixed period of time that Walrus uses to measure blob lifetimes. You can store a blob for at most 53 epochs, which is about 2 years on Mainnet. For other ways to set the lifetime, see [How do I set a blob lifetime?](#how-do-i-set-a-blob-lifetime).
 
 <ImportContent source="blob-object-id" mode="snippet" />
 
