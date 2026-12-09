@@ -239,12 +239,9 @@ Before you adopt Walrus Memory, check its supported runtimes and fixed design co
 - **Sui-only ownership:** Ownership records live on Sui. Walrus Memory never mirrors a memory onto another chain, and an Ethereum address cannot own a memory account.
 - **Storage costs:** Walrus charges storage in WAL. Your agent neither holds nor spends WAL when a relayer fronts that cost.
 
-## Which AI SDK versions does the middleware support?
+## Which AI SDK model interfaces does the middleware support?
 
-The `withMemWal` middleware accepts models built on either of two AI SDK model interfaces:
-
-- `LanguageModelV2`: AI SDK v4 and v5 share this interface.
-- `LanguageModelV3`: AI SDK v6 and later use this interface.
+The `withMemWal` middleware accepts models that implement either the `LanguageModelV2` or the `LanguageModelV3` interface from the AI SDK.
 
 You do not need to configure the version. `wrapLanguageModel` from the `ai` package detects it internally.
 
