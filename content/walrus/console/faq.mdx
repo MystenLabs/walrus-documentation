@@ -70,7 +70,7 @@ Programmatic access, agent clients, and what a team shares today.
 
 ### What is the API key for?
 
-Everything programmatic. Both the MCP server and any application you write against the API authenticate with it. You mint keys under **Integrations** in Walrus Console, choose a `read_write` or `read_only` role for each, and revoke a key whenever you want. Pick a plain **API key** for the MCP server and for your own applications; a **Management API key** reaches only the API-key endpoints and the Seal sponsor endpoints, and every data-plane endpoint returns `403` for it, so it cannot upload, download, or manage assets. Console shows the full key once, at creation, so store it like a cloud secret access key. You can also rotate a key from **Integrations**. See [API keys and roles](./overview#api-keys-and-roles).
+Everything programmatic. Both the MCP server and any application you write against the API authenticate with it. You mint keys under **Integrations** in Walrus Console, choose a `read_write` or `read_only` role for each, and revoke a key whenever you want. Pick a plain **API key** for the MCP server and for your own applications; a **Management API key** mints further keys programmatically: it reaches only the API-key endpoints and the Seal sponsor endpoints, and every data-plane endpoint returns `403` for it, so it cannot upload, download, or manage assets. Console shows the full key once, at creation, so store it like a cloud secret access key. You can also rotate a key from **Integrations**. See [API keys and roles](./overview#api-keys-and-roles).
 
 ### What happens when you rotate an API key?
 
