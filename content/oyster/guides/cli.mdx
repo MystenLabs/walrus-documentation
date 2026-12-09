@@ -488,3 +488,17 @@ If your context already has an app with an `admin_key`, you can mint an account 
 ```bash
 $ oyster app account create --name alice --activate
 ```
+
+## What is `oysterd`?
+
+`oysterd` is the Oyster server binary that operators run. The `crates/oyster` crate provides the HTTP server. The `crates/oyster-cli` crate, a separate crate, provides the `oyster` client. `oysterd` supports these subcommands:
+
+- `oysterd serve` (default): starts the HTTP API.
+- `oysterd extend`: runs the blob extension background worker.
+- `oysterd app`: manages apps and their admin keys, for example `oysterd app issue-admin-key <APP_ID>`.
+
+Install the `oyster` client from the repository:
+
+```
+cargo install --path crates/oyster-cli
+```
