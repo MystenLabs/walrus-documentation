@@ -101,3 +101,10 @@ const model = withMemWal(openai("gpt-4o"), {
   autoSave: true,
 });
 ```
+
+## Example apps
+
+The repository includes ready-to-run apps in `apps/` that show these integration patterns:
+
+- **Chatbot:** [An AI chat app](/walrus-memory/examples/chatbot) wraps its model with `withMemWal`, so recall runs before each generation and new context saves automatically.
+- **Noter:** [A note-taking app](/walrus-memory/examples/noter) with zkLogin sign-in turns note content into structured, searchable facts through `analyze`.
