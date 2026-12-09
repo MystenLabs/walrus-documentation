@@ -110,4 +110,4 @@ A failed upload can leave a registered but uncertified `Blob` object, or unused 
 
 On a publisher that serves concurrent uploads, reuse lets in-flight uploads contend for the same owned objects, which can leave a blob registered but never certified. Keep `reuse_resources` at its default of `false` on such a publisher. See [Keep resource reuse disabled when a wallet is shared](/docs/sponsored-uploads#keep-resource-reuse-disabled-when-a-wallet-is-shared).
 
-Unless a request sets `force=true`, the publisher checks the blob's status before storing it. A retry of a blob that Walrus already certified for a sufficient validity period returns `alreadyCertified` instead of storing the blob again.
+Unless a request sets `force=true`, the publisher checks the blob's status before storing it. A retry of a blob that Walrus already certified as a permanent blob for a sufficient validity period returns `alreadyCertified` instead of storing the blob again. Deletable blobs, the publisher's default, don't get this check.
