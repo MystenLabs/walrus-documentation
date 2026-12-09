@@ -116,3 +116,7 @@ console.log(`restored=${result.restored} skipped=${result.skipped} total=${resul
 ```
 
 Restore inspects your onchain blobs newest-first, up to `limit` (default 10), so `total` is the number of blobs it inspected in that call, not a full count of the namespace. Restore has no pagination cursor, so repeating a call at the same limit re-inspects the same newest blobs and returns nothing new. To rebuild a large namespace, rerun restore with a progressively higher `limit` until `restored` stops increasing. Restore is safe to run more than once, because it skips blobs the relayer already indexed. For the full restore flow, see [How Storage Works](/walrus-memory/fundamentals/architecture/how-storage-works).
+
+## How to estimate when a memory expires
+
+The epoch lengths above for Mainnet and Testnet are approximate. The authoritative value is onchain: the inner state of the Walrus `Staking` object stores the epoch length in milliseconds as `epoch_duration`. To estimate when a memory expires, subtract the current Walrus epoch from the blob's expiry epoch (`Blob.storage.end_epoch`), multiply the result by `epoch_duration`, and add it to the current time. The Walrus epoch runs on its own clock, separate from the Sui epoch, so compare a memory's expiry epoch against the current Walrus epoch, not the Sui epoch.
