@@ -121,7 +121,7 @@ except s3.exceptions.ClientError as e:
 ### Conditional requests
 
 Use `If-Match` and `If-None-Match` headers for safe writes and cache
-validation:
+validation. Before you rely on the create-only and safe-overwrite examples, verify that your Oyster deployment enforces these headers on `put_object` and that your boto3 version accepts the `IfNoneMatch` and `IfMatch` parameters:
 
 ```python
 # Create-only: fail if the key already exists
@@ -331,7 +331,7 @@ try {
 ### Conditional requests
 
 Use `IfMatch` and `IfNoneMatch` parameters for safe writes and cache
-validation:
+validation. Oyster supports both conditions on `PutObjectCommand`:
 
 ```javascript
 // Create-only: fail if the key already exists
