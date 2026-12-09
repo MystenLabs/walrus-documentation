@@ -163,4 +163,4 @@ MCP stands for Model Context Protocol. The [MemWal MCP server](/walrus-memory/mc
 
 ## Compatibility errors in the SDKs
 
-In the TypeScript and Python SDKs, protected calls fetch and validate the compatibility contract from `/version` before signing the first request. When the SDK and relayer pair is unsupported, the SDK raises `MemWalCompatibilityError`. Because the check runs before signing, the SDK does not send the protected request, so you can distinguish this error from relayer authentication failures such as a 401 response.
+In the TypeScript and Python SDKs, protected calls fetch and validate the compatibility contract from `/version` before signing the first request. When the SDK and relayer pair is unsupported, the SDK raises `MemWalCompatibilityError` without sending the protected request. The SDK also raises `MemWalCompatibilityError` when the relayer rejects a signed request with HTTP 426 Upgrade Required. In both cases you can distinguish this error from relayer authentication failures such as a 401 response.
