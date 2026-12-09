@@ -112,3 +112,7 @@ $ pnpm build:sdk
 ```
 
 For the full setup and troubleshooting steps, see [Run the Repo Locally](https://github.com/MystenLabs/MemWal/blob/dev/docs/contributing/run-repo-locally.md).
+
+## When do you need Rust?
+
+You don't need Rust to run the Playground, Chatbot, Noter, or Researcher if they use a hosted relayer. The Playground's `.env.example` already points at one. The Chatbot and Noter fall back to a local relayer at `http://localhost:8000` when `MEMWAL_SERVER_URL` is unset, and the Researcher's `.env.example` sets that same local URL. Set `MEMWAL_SERVER_URL` to a hosted relayer such as `https://relayer.memory.walrus.xyz` to run them without Rust. The Noter and Researcher send Google sign-in sponsorship requests to a separate variable, `NEXT_PUBLIC_MEMWAL_SERVER_URL`, which defaults to `http://localhost:9000`, so set it as well if you use Google sign-in. You need Rust only when you work on the backend services: the Rust relayer in `services/server` or the indexer in `services/indexer`. Running the relayer locally also requires PostgreSQL with the `pgvector` extension, Sui RPC access, Walrus endpoints, and embedding provider credentials. You start it with `cargo run`.
