@@ -90,10 +90,12 @@ await manual.restore("chatbot-prod", 10);
 console.log(manual.isWalletMode);
 ```
 
+The `restore` method rebuilds a namespace by re-indexing onchain blobs that the relayer does not already have. For its arguments and limits, see [Restore parameters](#restore-parameters).
+
 ## What happens when you call `rememberManual`?
 
 1. Client generates embedding through OpenAI-compatible API
-2. Client Seal-encrypts the plaintext locally (encryption is local, so this step needs no wallet signature; the wallet prompt appears only during recall, when the client creates the Seal SessionKey in browser mode)
+2. Client Seal-encrypts the plaintext locally, which needs no wallet signature. In browser mode, the wallet popup comes from Seal SessionKey creation, which happens during `recallManual` rather than here.
 3. Client sends `{encrypted_data (base64), vector}` to the relayer
 4. Relayer uploads encrypted bytes to Walrus through upload-relay sidecar (server pays gas)
 5. Relayer stores `{blob_id, vector, owner, namespace}` in PostgreSQL
@@ -116,6 +118,7 @@ Use `walletSigner` instead of `suiPrivateKey` when integrating with a connected 
 ```ts
 const manual = MemWalManual.create({
   key: "<your-ed25519-delegate-key>",
+  serverUrl: "https://your-relayer-url.com",
   walletSigner: {
     address: walletAddress,
     signAndExecuteTransaction: signAndExecuteTransaction,
