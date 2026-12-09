@@ -232,7 +232,7 @@ Delegate keys are lightweight Ed25519 keys that are registered onchain in a `Mem
 
 To change how many recent messages auto-capture analyzes, set `captureMaxMessages` in the `config` block of the `memory-memwal` entry under `plugins.entries` in `~/.openclaw/openclaw.json`. The default is `10`. To turn off auto-capture, set `autoCapture` to `false`.
 
-## Allow memory tools in an agent profile
+## How to allow memory tools in an agent profile
 
 To let the LLM call the memory tools, add a `tools.allow` array that lists them to your OpenClaw agent profile:
 
