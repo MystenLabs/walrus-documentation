@@ -75,4 +75,4 @@ const manual = MemWalManual.create({
 });
 ```
 
-`withMemWal` wraps an existing AI SDK model. Pass the model as the first argument and an options object whose `key` is your Ed25519 delegate private key in hex. Use the returned model with AI SDK functions such as `generateText`.
+`withMemWal` wraps an existing AI SDK model. Pass the model as the first argument and an options object with `key`, your Ed25519 delegate private key, and `accountId`, your Walrus Memory account object ID. Use the returned model with AI SDK functions such as `generateText`.
