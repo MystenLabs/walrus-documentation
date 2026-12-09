@@ -122,4 +122,4 @@ Connect the wallet on the network where you stored the memories.
 
 ## What are pre-migration memories?
 
-The Walrus Memory security migration moved the service from its v1 deployment to a new package. Pre-migration memories are memories that Walrus Memory encrypted with Seal under the package that existed before that cutover. The panel keeps reading them through the legacy package so that you can still preview them. The delete card shows the date the migration completed, so any memory you stored before that date belongs to the pre-migration set.
+The Walrus Memory security migration moved the service from its v1 deployment to a new package. Pre-migration memories are memories that Walrus Memory encrypted with Seal under the package that existed before that cutover. The panel keeps reading them through the legacy package so that you can still preview them. The **Delete pre-migration memories** panel shows the date the migration completed, so any memory you stored before that date belongs to the pre-migration set.
