@@ -189,3 +189,14 @@ For the full headless write, confirm, and recall loop that builds on this, see [
 The first argument of `restore` is the namespace to rebuild. The second argument, `limit`, is optional and defaults to `10`. It must be a positive integer, otherwise the client throws a `TypeError`. The method takes no other parameters.
 
 Restore inspects your onchain blobs newest-first, up to `limit`, and re-indexes only blobs the relayer does not already have. Restore has no pagination cursor, so repeating a call at the same limit re-inspects the same newest blobs. To rebuild a large namespace, set `limit` high enough to cover every blob in the namespace in a single call. A `restored` count that stops increasing across reruns is not proof that every blob is covered.
+
+## Get a delegate key and account ID
+
+Generate the delegate key and account ID once through the Walrus Memory dashboard, then store them as secrets:
+
+- **Mainnet:** [memory.walrus.xyz](https://memory.walrus.xyz)
+- **Testnet:** [dev.memwal.ai](https://dev.memwal.ai)
+
+The dashboard generates a fresh Ed25519 key pair and registers the public key to your `MemWalAccount` onchain. Pass the private key, a 64-character hex string, as `key`. Save it somewhere secure, because the dashboard shows it only once.
+
+The key must be registered to the same account and network that your client targets. The relayer rejects a delegate key that exists locally but is not added to your account onchain, is added to a different account, or is added on a different network.
