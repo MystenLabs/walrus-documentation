@@ -116,9 +116,11 @@ In the result, `id` is a UUID that the relayer assigns to the stored memory reco
 
 ## Fields in the `recall_manual` result
 
-Each hit in `hits.results` carries only two fields:
+Each hit in `hits.results` carries these fields. None of them contain decrypted text:
 
 - `blob_id`: The Walrus blob ID of the stored ciphertext. Download and decrypt the blob yourself.
 - `distance`: The vector distance between the query and the stored memory.
+- `created_at`: The time the relayer stored the memory.
+- `importance`: The importance score stored with the memory.
 
 The relayer's `/api/recall/manual` endpoint returns the hits in `results` together with a `total` count.
