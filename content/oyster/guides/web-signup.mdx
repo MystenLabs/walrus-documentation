@@ -61,7 +61,10 @@ Google account → `users` row (keyed by the stable `sub` claim in
 Admin keys issued through the web are indistinguishable from CLI-issued
 ones. Google only authenticates the **management** of keys, never API
 calls themselves. Oyster shows raw keys exactly once and stores them only as
-Blake2s-256 hashes. You cannot recover a lost key, only replace it.
+Blake2s-256 hashes. You cannot recover a lost key, only replace it: if you
+miss copying a key at the moment Oyster shows it, use the dashboard at
+`/signup/keys` to issue a replacement (subject to the active-key cap) and
+revoke the one you lost.
 
 ## Waitlist review
 
