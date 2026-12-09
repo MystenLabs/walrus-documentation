@@ -128,7 +128,7 @@ public fun register_blob(
 
 The `size` argument is the unencoded blob size. The reserved space in `storage` must be at least the size of the encoded blob. Registration still takes a `Coin<WAL>` for the write payment, even when you supply your own storage resource.
 
-## What can you do with a returned storage resource
+## What can you do with a returned storage resource?
 
 `Storage` has the `key` and `store` abilities but not `drop`. You can transfer it with `transfer::public_transfer` or store it in another object. Because it can't be dropped, a transaction must transfer it, store it, or pass it to a function that consumes it.
 
