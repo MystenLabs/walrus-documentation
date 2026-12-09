@@ -629,7 +629,7 @@ Reads by blob ID always return `Content-Type: application/octet-stream`, whateve
 
 ## How Oyster computes the blob ID
 
-Oyster computes the blob ID as a BLAKE2s-256 hash of the raw bytes you upload. The blob ID is a 64-character hex string, for example `2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824`. The same data always produces the same blob ID, regardless of which bucket or key holds it, so you can pass the value from an upload response directly to `GET /api/v1/blobs/by-blob-id/{blob_id}`.
+Oyster uses the Walrus blob ID. It erasure-encodes the uploaded bytes and derives the blob ID from the encoding metadata: the Merkle root of the encoded slivers, the encoding type and the unencoded length. The blob ID is a URL-safe base64 string. The same data always produces the same blob ID, regardless of which bucket or key holds it, so you can pass the value from an upload response directly to `GET /api/v1/blobs/by-blob-id/{blob_id}`.
 
 ## What is a `StoragePool`?
 
