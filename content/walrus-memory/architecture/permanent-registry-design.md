@@ -68,3 +68,15 @@ Reactivation depends on how the account became inactive:
 - **Admin quarantine:** An AdminCap holder calls `admin_deactivate_account`, which sets `active` to false and increments `access_counter_version`. The owner cannot call `reactivate_account` while the account is quarantined. After the AdminCap holder calls `admin_clear_quarantine`, the owner can reactivate the account with `reactivate_account`.
 
 In every case, the registry entry for the address stays in place.
+
+## Seal key ID construction
+
+The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version)`. That tail is the owner's 32 bytes followed by the account's 8-byte little-endian rotation counter. Any bytes can precede the tail. The SDK puts a namespace there, so its full layout is `id = hex(utf8(namespace)) || hex(ownerAddress[2:]) || hex(u64le(counter))`. The Seal SDK adds the package ID prefix automatically.
+
+`seal_approve` applies the tail check to owners and delegates alike, and it rejects any counter above the account's current one. Read the counter fresh from chain immediately before you encrypt. If you encrypt under a stale counter, a delegate you just removed can still decrypt the data.
+
+## Delegate keys after deactivation and reactivation
+
+Delegate keys stay registered while the account is frozen, and the owner can still remove compromised keys. Because deactivation increments the counter, no key holder can obtain a Seal key for the new counter until the owner reactivates the account. This protects memories written during the freeze. Reactivation does not increment the counter again: every key that is still a delegate is authorized for the current counter. To cut off a delegate permanently, remove its key, which also increments the counter.
+
+Rotation is forward-only. Memories written under an older counter stay readable with the older key by any delegate authorized at that time. To retract that access, re-encrypt those memories.
