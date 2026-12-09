@@ -215,6 +215,22 @@ if (result.results.length === 50) {
 }
 ```
 
+## How the idempotency time bucket works
+
+The client computes the time bucket from its own clock, not on the relayer. For both single and bulk keys, the SDK divides the current Unix time in milliseconds by the bucket length and rounds down:
+
+```ts
+const bucket = Math.floor(Date.now() / IDEMPOTENCY_BUCKET_MS);
+```
+
+Every client therefore shares the same fixed windows, counted from the Unix epoch, and a retry that lands in the next window produces a different key. Clock skew between processes can also place the same attempt in different buckets.
+
+From 0.1.11, for `remember`, `rememberAsync`, and `rememberAndWait`, you can pass `{ dedupe: true }` to use a bucket-less content-hash key per owner, namespace, and text. Identical writes then collapse onto the existing live job without a 30-minute window.
+
+## How to recover from a rate-limited bulk wait
+
+`MemWalRateLimited` is all or nothing. The bulk wait throws it only when no earlier status read returned any job in the batch and the confirming read was then rate-limited, so the SDK confirmed none of the batch's writes. Treat every ID in `jobIds` as unconfirmed and check the whole batch again after `retryAfterSeconds`. When an earlier status read returns at least one job in the batch, the wait does not throw this error: it returns per-item results, and you scope later checks to the items that are not `done`.
+
 ## Next steps
 
 - [Agent Storage Loop](/walrus-memory/sdk/agent-storage-loop): the write, confirm, and recall loop these patterns harden
