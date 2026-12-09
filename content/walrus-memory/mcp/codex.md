@@ -164,3 +164,17 @@ To find the value, check the `memwal` server entry in your client config:
 - **Neither set:** The relayer applies its own `default` namespace, so pass `default`.
 
 If you configure a default and the agent calls `memwal_restore` without a namespace, the package fills in the configured default.
+
+## Turn automatic memory on or off
+
+Automatic memory controls whether the agent saves facts you did not ask it to save. The agent stores facts you explicitly ask it to save either way. Manage the setting from a terminal:
+
+- `memwal-mcp auto-save on`: Turn automatic memory on.
+- `memwal-mcp auto-save off`: Turn automatic memory off.
+- `memwal-mcp auto-save`: Report the current setting.
+
+The first time you run `memwal-mcp login` in a terminal, it asks whether to turn automatic memory on. On a new install, the agent saves nothing unprompted until you answer. Installs that predate this setting keep saving, and the login prompt asks at your next interactive sign-in.
+
+To turn automatic memory off for one server process only, set `MEMWAL_AUTO_SAVE=0`. Turning it on requires `memwal-mcp auto-save on` or the login prompt.
+
+Saved memories are permanent because Walrus is immutable storage. You can stop saving new memories, but you cannot delete one you already saved.
