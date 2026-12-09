@@ -114,7 +114,7 @@ Owner-initiated deactivation and Admin quarantine differ in who can lift them:
 - **Owner deactivation:** The owner calls `reactivate_account` to unfreeze the account.
 - **Admin quarantine:** The owner cannot reactivate the account. `reactivate_account` fails with `EAccountQuarantined` (code 20) until an `AdminCap` holder calls `admin_clear_quarantine`. Clearing the quarantine does not reactivate the account, so the owner then reactivates it.
 
-## How the relayer verifies a delegate key
+## How does the relayer verify a delegate key?
 
 A delegate authenticates each relayer request with an Ed25519 signature. The client signs this canonical message with the delegate private key:
 
@@ -122,4 +122,4 @@ A delegate authenticates each relayer request with an Ed25519 signature. The cli
 {timestamp}.{method}.{path_and_query}.{body_sha256}.{nonce}.{account_id}
 ```
 
-The client sends the hex-encoded result in the `x-public-key`, `x-signature`, `x-timestamp`, `x-nonce`, and `x-account-id` headers. The relayer verifies the Ed25519 signature against the provided public key. It rejects timestamps outside a 5-minute window and records each `x-nonce` UUID in Redis for replay protection. It then fetches the onchain account, confirms the public key appears in `delegate_keys`, and scopes all operations to the resolved owner address. `delegate_keys` stores the raw 32-byte Ed25519 public key, not the derived Sui address.
+The client hex-encodes the public key and the signature and sends them in the `x-public-key` and `x-signature` headers. It sends the Unix timestamp in seconds in `x-timestamp`, a UUID nonce in `x-nonce`, and the account object ID in `x-account-id`. The relayer verifies the Ed25519 signature against the provided public key. By default, it rejects timestamps more than 5 minutes before or after its own clock, and it records each `x-nonce` UUID in Redis for replay protection. It then checks the onchain account, confirms the public key appears in one of the account's `delegate_keys` entries, and scopes all operations to the resolved owner address. Each `delegate_keys` entry stores the raw 32-byte Ed25519 public key alongside the Sui address derived from it.
