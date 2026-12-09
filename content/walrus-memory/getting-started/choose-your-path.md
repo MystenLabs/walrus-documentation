@@ -119,10 +119,10 @@ Start with the managed relayer if you want to integrate without running infrastr
 
 ## Managed relayer usage limits
 
-The relayer applies the following limits:
+By default, the relayer applies the following limits. Requests are weighted by endpoint, so a single call can count as more than 1 request.
 
-- **Per account:** 60 points / minute (burst) and 500 points / hour (sustained), keyed on the user's Sui address.
-- **Per delegate key:** 30 points / minute for each delegate key, so a compromised key has a limited effect.
+- **Per account:** 60 weighted requests per minute (burst) and 500 weighted requests per hour (sustained), keyed on the user's Sui address.
+- **Per delegate key:** 30 weighted requests per minute for each delegate key, so a compromised key has a limited effect.
 - **Storage quota:** 1 GB of Walrus blob storage per account.
 
 On a self-hosted relayer, you set these values yourself through environment variables such as `RATE_LIMIT_REQUESTS_PER_MINUTE`, `RATE_LIMIT_REQUESTS_PER_HOUR`, `RATE_LIMIT_DELEGATE_KEY_PER_MINUTE`, and `RATE_LIMIT_STORAGE_BYTES`. See [Self-Hosting](/walrus-memory/relayer/self-hosting).
