@@ -8,6 +8,7 @@ keywords:
   - retries
   - cost management
   - Walrus Memory
+  - Walrus Memory
   - exponential backoff
   - key custody
   - graceful degradation
