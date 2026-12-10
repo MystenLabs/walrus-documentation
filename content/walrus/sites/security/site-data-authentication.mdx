@@ -159,7 +159,7 @@ See [Deploy a Local Portal](/docs/sites/portals/deploy-locally) for the full set
 
 ## How hash verification relates to the `site-builder`
 
-When you run `site-builder deploy`, the tool computes a SHA-256 hash of each resource file before uploading it to Walrus. This hash is embedded in the Sui transaction that creates or updates the site object. The Walrus blob upload and the Sui metadata update happen together as part of the same deployment operation.
+When you run `site-builder deploy`, the tool computes a SHA-256 hash of each resource file before uploading it to Walrus. This hash is embedded in the Sui transaction that creates or updates the site object.
 
 Because the hash is recorded on Sui at publish time and Sui provides a tamper-evident ledger, the hash is as difficult to forge as any other Sui object field. An attacker who wants to change the hash of a deployed resource must control the private key that owns the site object.
 
