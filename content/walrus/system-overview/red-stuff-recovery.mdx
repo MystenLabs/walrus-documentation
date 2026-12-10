@@ -61,11 +61,11 @@ $$
 
 To recover the primary sliver:
 
-1. The node contacts 5 other shards and requests the recovery symbols for primary sliver 3.
+1. The node contacts any 5 of the other shards and requests the recovery symbols for primary sliver 3.
 2. Each contacted shard encodes its secondary sliver to obtain its recovery symbol, which is the symbol where that shard's sliver intersects the lost primary sliver. This step is necessary because these symbols are repair symbols.
 3. Each contacted shard provides its recovery symbol to shard 3.
 
-In this example the node contacts shards 0, 1, 2, 4, and 6, leaving out shard 5, because decoding needs a fixed number of recovery symbols for each sliver type rather than a specific set of shards. These shards provide the symbols $r_{3,0}$, $r_{3,1}$, $r_{3,2}$, $r_{3,4}$, and $r_{3,6}$, shown in green:
+In this example, the node contacts shards 0, 1, 2, 4, and 6, leaving out shard 5, because decoding needs a fixed number of recovery symbols for each sliver type rather than a specific set of shards. These shards provide the symbols $r_{3,0}$, $r_{3,1}$, $r_{3,2}$, $r_{3,4}$, and $r_{3,6}$, shown in green:
 
 $$
 \left[

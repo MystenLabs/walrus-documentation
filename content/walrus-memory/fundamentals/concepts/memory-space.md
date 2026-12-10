@@ -114,3 +114,13 @@ A namespace organizes data. It is not an onchain authorization boundary. Every d
 ## Switch namespaces per call
 
 The `namespace` you set in `create(...)` is a default, not a fixed binding. Set it there when one app or agent uses one boundary. When one client needs multiple [memory spaces](#what-defines-a-memory-space), pass `namespace` on each call instead of creating a new client. If a call omits `namespace`, it falls back to the client config, then to `"default"`. Avoid keeping everything in `"default"` after early testing.
+
+## Isolate agents with separate accounts
+
+To isolate agents cryptographically, give each agent its own MemWal account ID and delegate key instead of sharing one account:
+
+1. Get credentials for each account at [memory.walrus.xyz](https://memory.walrus.xyz) for Mainnet or [dev.memwal.ai](https://dev.memwal.ai) for Testnet.
+2. Store each agent's account ID and delegate key as secrets.
+3. Load them from the environment at startup and pass them to `MemWal.create`. The `accountId` field is the MemWalAccount object ID on Sui, and `key` is the Ed25519 delegate private key in hex.
+
+Never hardcode an account ID copied from docs or another project. The relayer rejects a request unless its delegate key is registered in the account that `accountId` names.

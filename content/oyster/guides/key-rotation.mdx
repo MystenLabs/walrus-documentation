@@ -2,6 +2,13 @@
 title: "Pearl Master-Seed Rotation"
 description: "Rotate the Pearl master seed and migrate Oyster account wallets to a new seed version."
 keywords: [ Pearl, Oyster, master seed, key rotation, seed version, oysterd, wallet migration ]
+questions:
+  - How do you rotate the Pearl master seed?
+  - How do you migrate Oyster account wallets to a new seed version?
+  - What do you do if the Pearl master seed has leaked?
+  - How do you verify a key rotation?
+  - Does seed rotation give each account isolated keys?
+answer: "Generate a new seed, deploy Pearl with both the current and new seed versions, and run oysterd keys migrate --to-version 2 to move each account's StoragePool, SUI, and WAL from the old-version address to the new-version address. Then set PEARL_ACTIVE_KEY_VERSION=2 on Pearl, restart Oyster, run oysterd keys sweep --from-version 1 until it reports nothing-on-chain for every account, and retire the old seed after oysterd keys status shows zero accounts on version 1."
 ---
 
 Every Oyster account's wallet is an Ed25519 key that Pearl derives from
@@ -43,7 +50,7 @@ fly, so after the flip they report the new one.
   reports accounts with a pool but no SUI as `NeedsGas` and skips them
   until you fund them (the tool does not support a gas sponsor yet).
 
-## Procedure
+## How to rotate the Pearl master seed
 
 1. **Generate the new seed** (≥ 32 random bytes, hex) and store it in the
    secret manager alongside the current one. Never reuse a seed.
@@ -123,7 +130,7 @@ fly, so after the flip they report the new one.
    any account still on it would fail loudly; `keys status` must show
    zero accounts on version 1 before this step.
 
-## If the current seed has leaked
+## What to do if the current seed has leaked
 
 Treat it as a race: whoever holds the seed can drain the old addresses
 until the assets have moved. Do steps 1, 2, and 5 immediately, with no
@@ -132,7 +139,7 @@ tool processes accounts sequentially with a short pause; on a large
 fleet run several instances with disjoint `--account` sets if speed
 matters. Rehearse the whole procedure on Testnet before you need it.
 
-## Verifying a rotation
+## How to verify a rotation
 
 For each migrated account, all of the following hold:
 

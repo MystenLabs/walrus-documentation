@@ -58,7 +58,7 @@ Store blobs on Walrus with the following command:
 $ walrus store <FILES> --epochs <EPOCHS>
 ```
 
-Replace `<EPOCHS>` with the number of epochs to store the blob for. For other ways to set the lifetime, see [How do I set a blob lifetime?](#how-do-i-set-a-blob-lifetime).
+Replace `<EPOCHS>` with the number of epochs to store the blob for. An epoch is a fixed period of time that Walrus uses to measure blob lifetimes. You can store a blob for at most 53 epochs, which is about 2 years on Mainnet. For other ways to set the lifetime, see [How do I set a blob lifetime?](#how-do-i-set-a-blob-lifetime).
 
 <ImportContent source="blob-object-id" mode="snippet" />
 
@@ -156,3 +156,14 @@ View technical details on how the tip is [computed and paid](/docs/operator-guid
 ## What happens if you decline the upload relay tip?
 
 When the upload relay requires a tip, the CLI prints the total tip on top of the Walrus base costs and asks `Do you want to proceed? [y/N]`. Any answer that does not start with `y` cancels the whole store operation with the error `operation cancelled by user`. The CLI does not fall back to a direct upload to the storage nodes. To store without the relay, run the command again without `--upload-relay`. If the relay does not require a tip, the CLI does not show the prompt and proceeds with the upload.
+
+## What happens when the upload relay fails?
+
+When the upload relay is unreachable or misbehaves, the store fails with one of these messages:
+
+- `failed to fetch tip configuration from upload relay`: the client cannot fetch the relay's tip configuration. The CLI reports this error before it uploads anything, and the message has no `upload relay error:` prefix.
+- `upload relay error: failed to pay tip to relay`: the tip payment transaction fails.
+- `upload relay error: upload relay request failed`: the client cannot reach the relay, or the relay returns a response that is not a valid upload result. The client retries connection failures with a delay between attempts and returns this error after the final attempt fails. The client does not retry an error response from the relay. That case usually appears as `upload relay error: upload relay request failed: error decoding response body`.
+- `upload relay error: blob ID mismatch in update relay response`: the relay responds for a different blob ID than the one you stored.
+
+The tip configuration, tip payment, and request errors end with the underlying cause reported by the HTTP client or the Sui client. The blob ID mismatch error ends with the expected and the returned blob IDs.

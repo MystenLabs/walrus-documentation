@@ -108,3 +108,7 @@ A `StoragePool` is a single onchain Sui object that Oyster creates for each acco
 The account exposes the pool's `end_epoch` as `pool_end_epoch`. To check remaining runway, compare it with the network's current epoch. Blob responses carry no per-blob expiration.
 
 The background extension worker (`oysterd extend`) keeps each pool ahead of expiration. As long as the worker runs and the account's wallet has WAL and SUI to spend, your blobs persist indefinitely.
+
+## How long is a Walrus epoch?
+
+Walrus measures storage lifetime in epochs, not wall-clock time. One epoch lasts about 14 days on Mainnet and about 1 day on Testnet. To estimate the wall-clock runway of a new pool, multiply `POOL_INITIAL_EPOCHS_AHEAD` by the epoch length of the network your Oyster deployment uses.

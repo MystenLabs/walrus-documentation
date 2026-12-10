@@ -97,7 +97,7 @@ Delete a blob with the following command:
 $ walrus delete --blob-id <BLOB_ID>
 ```
 
-You can also invoke the delete command by specifying a `--file <PATH>` option to derive the blob ID from a file, or by using `--object-id <SUI_ID>`, where `<SUI_ID>` is the ID of the blob's Sui object. The flag names differ: `walrus delete` takes the blob object ID through `--object-id`, while `walrus extend` and `walrus share` take the same blob object ID through `--blob-obj-id`. Before deleting a blob, the `walrus delete` command asks for confirmation unless you specify the `--yes` option.
+You can also invoke the delete command by specifying a `--file <PATH>` option to derive the blob ID from a file, or by using `--object-id <SUI_ID>`, where `<SUI_ID>` is the ID of the blob's Sui object. `walrus extend` and `walrus share` take the same ID through `--blob-obj-id`. Before deleting a blob, the `walrus delete` command asks for confirmation unless you specify the `--yes` option.
 
 The `delete` command reclaims the storage object associated with the deleted blob, which is reused to store new blobs automatically. The delete operation provides flexibility around managing [storage costs](/docs/system-overview/storage-costs) and reusing storage.
 
@@ -191,7 +191,7 @@ $ walrus blob-status --blob-id <BLOB_ID>
 $ walrus extend --blob-obj-id <BLOB_OBJECT_ID> --epochs-extended <EPOCHS>
 ```
 
-4. When you no longer need a deletable blob, delete it to release its storage object for reuse, which helps manage [storage costs](/docs/system-overview/storage-costs).
+4. When you no longer need a deletable blob, delete it to release its storage object for reuse, which helps manage [storage costs](/docs/system-overview/storage-costs). If you have the blob's object ID instead of the blob ID, run `walrus delete --object-id <BLOB_OBJECT_ID>`.
 
 ```sh
 $ walrus delete --blob-id <BLOB_ID>

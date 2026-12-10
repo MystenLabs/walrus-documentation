@@ -238,3 +238,7 @@ The Walrus Memory example apps implement this check with a server-issued challen
 4. The server consumes the challenge before it creates a session, so nobody can replay a captured signature.
 
 Return the verified address as `session.walletAddress` and derive the namespace only from that value.
+
+## Namespace length and character limits
+
+The relayer accepts any non-empty UTF-8 string up to 255 bytes as a namespace. It measures the UTF-8 byte length, not the character count, so multi-byte characters such as CJK or emoji reach the limit sooner. It returns a bad-request error for an empty string, for a string longer than the limit, and for a string that contains a NUL byte (`\0`). Tabs, newlines, and other control characters remain allowed. The relayer applies no character whitelist, case folding, trimming, or Unicode normalization. It stores the namespace verbatim and matches it with exact equality. If you omit `namespace`, the server uses `default`.

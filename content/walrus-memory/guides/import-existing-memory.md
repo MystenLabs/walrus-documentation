@@ -372,3 +372,20 @@ The SDK sample imports from `@mysten-incubation/memwal`, the published npm packa
 ## What unit are call costs in? {#unit-of-call-costs}
 
 The costs in the table are points. The relayer charges each call a number of points that reflects its computational and storage cost, so a heavy call that extracts and stores facts spends more of the budget than a status poll.
+
+## Fix a namespace mismatch after import
+
+Call `memwal_namespaces` to list every populated namespace in your account and its memory count. When `memwal_recall` finds 0 memories in the target namespace, it also checks your existing namespaces and suggests close matches.
+
+To recall the imported facts, point the client at the namespace that holds them. Set the `--namespace` flag (alias `--ns`) or the `MEMWAL_NAMESPACE` environment variable in your client config. The flag wins when you set both, and an explicit per-call `namespace` overrides either one. The following config pins every memory call to a `work` namespace:
+
+```json
+{
+  "mcpServers": {
+    "memwal": {
+      "command": "npx",
+      "args": ["-y", "@mysten-incubation/memwal-mcp", "--namespace", "work"]
+    }
+  }
+}
+```

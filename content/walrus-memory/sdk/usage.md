@@ -57,3 +57,22 @@ All blobs on Walrus are public, so Walrus Memory encrypts private memory with Se
 
 - **Relayer-managed (`MemWal`):** The relayer encrypts every item with Seal. You do not manage keys.
 - **Client-managed (`MemWalManual`):** Your runtime embeds and Seal-encrypts locally. A Sui key authorizes Seal encryption and decryption. The relayer uploads the resulting ciphertext to Walrus and stores the vector row, so it never sees plaintext.
+
+## Initialize the clients
+
+Create the client-managed client with `MemWalManual.create`. Pass the delegate key, relayer URL, a Sui signer (`suiPrivateKey` or `walletSigner`), an embedding API key, and the onchain IDs:
+
+```ts
+const manual = MemWalManual.create({
+  key: "<your-ed25519-private-key>",
+  serverUrl: "https://your-relayer-url.com",
+  suiPrivateKey: "<your-sui-private-key>",    // OR walletSigner
+  embeddingApiKey: "<your-openai-api-key>",
+  packageId: "<memwal-package-id>",
+  registryId: "<account-registry-id>",
+  accountId: "<memwal-account-id>",
+  namespace: "chatbot-prod",
+});
+```
+
+`withMemWal` wraps an existing AI SDK model. Pass the model as the first argument and an options object with `key`, your Ed25519 delegate private key, and `accountId`, your Walrus Memory account object ID. Use the returned model with AI SDK functions such as `generateText`.
