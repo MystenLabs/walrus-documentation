@@ -88,7 +88,8 @@ blob size and with how long you store the data, so the levers below are where yo
 
 - **Set lifetimes deliberately.** The store cost grows with the number of epochs. Store for the time
   you actually need rather than the maximum, and [extend](/docs/walrus-client/managing-blobs#extend-the-lifetime-of-a-blob)
-  later if needed. The upper bound is 53 epochs, which is about 2 years on Mainnet.
+  later if needed. The upper bound is 53 epochs. The calendar time this covers depends on the epoch
+  duration of the network you use.
 - **Choose permanence by need.** Deletable blobs let the owner reclaim the storage resource when the
   owner no longer needs the data. You cannot remove permanent blobs before expiry. See
   [blob permanence](/docs/walrus-client/storing-blobs#is-a-stored-blob-deletable-or-permanent).
