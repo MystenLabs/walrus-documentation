@@ -86,7 +86,7 @@ Use direct SDK methods when your app needs precise control over:
 
 ## Stream responses with `streamText`
 
-The wrapped model also works with `streamText`. Pass it as the `model` the same way you do for `generateText`. Unlike the `generateText` example, the `streamText` call does not use `await`: the returned `result` is the stream handle you consume.
+The wrapped model also works with `streamText`. Pass it as the `model` the same way you do for `generateText`. In the following example, the `streamText` call does not use `await`, because the returned `result` is the stream handle you consume.
 
 ```ts
 const result = streamText({
@@ -94,3 +94,13 @@ const result = streamText({
   messages: [{ role: "user", content: "What do you remember about me?" }],
 });
 ```
+
+## Default option values
+
+The `autoSave` option defaults to `true`. If you omit it, the middleware still analyzes the last user message after each generation and saves the extracted facts asynchronously. Set `autoSave` only when you want to change this default.
+
+The other optional settings also have defaults:
+
+- `maxMemories`: `5`
+- `minRelevance`: `0.3`
+- `debug`: `false`

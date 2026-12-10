@@ -201,4 +201,13 @@ Use the `accountId` **you** generated in the previous step. Recall scope is per 
 
     Walrus Memory is now running.
 
+## Account ID and delegate key format
+
+Connect your Sui wallet at [memory.walrus.xyz](https://memory.walrus.xyz) (Mainnet) or [dev.memwal.ai](https://dev.memwal.ai) (Testnet) to open the dashboard, then create a delegate key. The dashboard gives you:
+
+- **Account ID:** A `MemWalAccount` object ID on Sui, in the form `0x…`. Pass it as `accountId`.
+- **Delegate private key:** An Ed25519 private key in hex. Pass it as `key`.
+
+Save the private key somewhere secure, because the dashboard shows it only once. If you lose it, create a new delegate key from the dashboard. Your memories stay on your account. Use a delegate key in your application, never the owner wallet key.
+
 If Walrus Memory is useful to you, [a star on the GitHub repository](https://github.com/MystenLabs/MemWal) helps others find it.

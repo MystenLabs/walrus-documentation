@@ -90,7 +90,7 @@ Quilt is especially advantageous for managing large volumes of small blobs, as l
 
 - **Sui computation and object storage fees:** Storing many blobs as a single quilt significantly reduces Sui gas costs. Test runs with 600 files stored in a quilt showed 238x savings in Sui fees compared to storing them as individual blobs. Sui cost savings depend only on the number of files per quilt rather than the individual file sizes.
 
-The following table demonstrates the potential cost savings in WAL when storing 600 small blobs for 1 epoch as a quilt compared to storing them as separate blobs.
+The following table demonstrates the potential cost savings in WAL when storing 600 small blobs for 1 epoch as a single quilt compared to storing the same 600 files as individual blobs in batches of 25.
 
 | Blob size | Regular blob storage cost | Quilt storage cost | Cost saving factor |
 |----------:|--------------------------:|-------------------:|-------------------:|
@@ -155,7 +155,7 @@ Use the following matrix to decide between a quilt and regular blobs. Quilt is t
 
 ### Cost impact at a glance
 
-The savings grow as files get smaller, because Quilt amortizes the fixed per-blob overhead (onchain registration, blob metadata, and the minimum erasure-coding overhead) across the batch. For 600 blobs stored for 1 epoch, the [cost comparison table](#lower-cost) shows the effect: roughly **409x** cheaper at 10 KiB per file, falling to about **13x** at 1 MiB per file. Sui gas savings depend only on the number of files per quilt, not their sizes. Test runs of 600 files showed about **238x** lower Sui fees than storing them individually.
+The savings grow as files get smaller, because Quilt amortizes the fixed per-blob overhead (onchain registration, blob metadata, and the minimum erasure-coding overhead) across the batch. For 600 blobs stored for 1 epoch as a single quilt versus the same files stored as individual blobs in batches of 25, the [cost comparison table](#lower-cost) shows the effect: roughly **409x** cheaper at 10 KiB per file, falling to about **13x** at 1 MiB per file. Sui gas savings depend only on the number of files per quilt, not their sizes. Test runs of 600 files showed about **238x** lower Sui fees than storing them individually.
 
 If your files are larger than about 1 MiB each, the storage savings shrink quickly, so batch mainly for the reduced transaction count rather than for storage cost. Above the per-blob size limit, Quilt is not an option at all.
 
