@@ -43,7 +43,7 @@ To run the notebook:
 
 1. Open the [Walrus Memory Python SDK Colab](https://colab.research.google.com/drive/1SaKjkSp0DXnM_nktWSiEC-l9qGtVr6ph).
 2. Load your credentials through Colab Secrets or hidden prompts.
-3. Run each cell to store and recall memories.
+3. Run the notebook cells to store and recall memories. Follow the notebook itself for the cell order and the expected output of each cell.
 
 ## What does the notebook cover?
 
