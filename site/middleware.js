@@ -120,12 +120,60 @@ export const config = {
   ],
 };
 
+/**
+ * The markdown file for a page route, or null for a path that isn't a page.
+ * The build writes one next to every route (copy-markdown-files.js), so a
+ * reader who appends `.md` to a page URL gets it: `/docs/usage/started` is
+ * `/docs/usage/started.md`, and a section landing page has a flattened twin.
+ */
+export function markdownPathFor(path) {
+  const p = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+  if (p === '/' || pathFormat(p) !== 'html') return null;
+  return `${p}.md`;
+}
+
 export default async function middleware(request) {
+  const accept = request.headers.get('accept') || '';
+  const path = new URL(request.url).pathname;
+  const hit = classifyAgent(request.headers.get('user-agent'), accept);
+
   const visitorType = detectServerVisitorType(request);
-  if (visitorType === 'agent') {
+  if (visitorType === 'agent' && !request.headers.get(SUBREQUEST_HEADER)) {
     trackPlausibleEvent(request, visitorType);
   }
-  const path = new URL(request.url).pathname;
-  logAgentHit(request, classifyAgent(request.headers.get('user-agent'), request.headers.get('accept')), pathFormat(path));
+
+  // Content negotiation: a client that asks for markdown at a page's own URL
+  // gets the page's markdown instead of the HTML, as on docs.sui.io. Agents
+  // that send `Accept: text/markdown` (Claude Code among them) then read the
+  // whole page instead of an HTML conversion of it.
+  const markdownPath = accept.includes('text/markdown') ? markdownPathFor(path) : null;
+  if (markdownPath) {
+    const response = await fetch(new URL(markdownPath, request.url), {
+      headers: {
+        ...Object.fromEntries(request.headers),
+        // The subrequest asks for the file as is, and isn't counted again.
+        accept: '*/*',
+        [SUBREQUEST_HEADER]: '1',
+      },
+    }).catch(() => null);
+    if (response?.ok) {
+      // fetch() has already decoded the body, so the file's content-encoding
+      // and content-length no longer describe it; passing them on made clients
+      // that accept compression (Claude Code's WebFetch) fail to decompress
+      // plain text. Vercel compresses the new response itself.
+      const body = await response.text();
+      const headers = new Headers(response.headers);
+      headers.delete('content-encoding');
+      headers.delete('content-length');
+      headers.set('content-type', 'text/markdown; charset=utf-8');
+      headers.set('vary', 'Accept');
+      headers.set('x-markdown-tokens', String(Math.ceil(body.length / 4)));
+      logAgentHit(request, hit, 'md');
+      return new Response(body, { status: 200, headers });
+    }
+    // No markdown for this route (a React page such as /blog): fall through to the HTML.
+  }
+
+  logAgentHit(request, hit, pathFormat(path));
   return;
 }
