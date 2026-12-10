@@ -78,7 +78,7 @@ struct Resource has store, drop {
 }
 ```
 
-The `path` field corresponds to the resource's URL path (for example, `/index.html`), and `blob_id` is the Walrus identifier for the resource's content. The site object uses each file's `QuiltPatchId` to locate and retrieve it from the quilt. Together, the site object and its dynamic fields form an onchain index that maps every resource path in your site to its content on Walrus. Because Walrus is a decentralized storage network, there is no single server that can take your content offline.
+The `path` field corresponds to the resource's URL path (for example, `/index.html`), and `blob_id` is the Walrus identifier for the resource's content. For a resource stored in a quilt, `blob_id` is the quilt's blob ID, and the resource's headers record the file's internal patch ID. Together, the 2 values form the file's `QuiltPatchId`, which locates the file within the quilt. Together, the site object and its dynamic fields form an onchain index that maps every resource path in your site to its content on Walrus. Because Walrus is a decentralized storage network, there is no single server that can take your content offline.
 
 Because the site object is a standard Sui object, it has a single owner. The wallet that deployed the site owns the object and is the only wallet that can update or destroy it. You can also transfer ownership, which means you can move a site to a different wallet if needed. For more detail on how Sui handles object ownership, see the [Sui object model](https://docs.sui.io/guides/developer/objects/object-model) documentation. You can also assign a [SuiNS](https://suins.io/) name to the object, giving your site a human-readable domain name.
 
@@ -107,28 +107,29 @@ The `site-builder` requires a [`sites-config.yaml` configuration file](/docs/sit
 [`ws-resources.json`](/docs/sites/configuration/site-configuration) is a configuration file the `site-builder` reads during deployment to control how your site is built and served. The `site-builder` does not upload the file itself to Walrus, and visitors cannot access it.
 
 The file supports the following fields (see the [configuration reference](/docs/sites/configuration/site-configuration) for more details):
- 
+
+- `object_id`: The site's Sui object ID. `deploy` writes it after the first deploy and uses it on later deploys to update this site.
+- `site_name`: The name of the site.
+- `headers`: Custom HTTP response headers, such as cache control and content type, for the resources that match each path pattern.
+- `routes`: Client-side routing rules for single-page application (SPA) frameworks such as React or Angular.
+- `redirects`: HTTP redirect rules that the portal applies before it fetches a resource.
+- `metadata`: Display attributes for the site object, such as `description`, `link`, `image_url`, `project_url`, and `creator`, which wallets and explorers show.
+- `ignore`: Path patterns to exclude from deployment.
+
+The following example shows a `ws-resources.json` file with several of these fields:
+
 ```json
 {
-  // Written automatically after the first deploy; subsequent deploys update this site
   "object_id": "0x...",
- 
-  // Custom HTTP response headers per resource (cache control, content type, etc.)
+  "site_name": "My Site",
   "headers": {},
- 
-  // Client-side routing rules for SPA frameworks like React or Angular
   "routes": {
     "/app/*": "/index.html"
   },
- 
-  // Site metadata stored in the Sui object and displayed in wallets
   "metadata": {
-    "site_name": "My Site",
     "description": "A site built on Walrus.",
     "link": "https://example.wal.app"
   },
- 
-  // Path patterns to exclude from deployment
   "ignore": []
 }
 ```
@@ -145,7 +146,7 @@ A [portal](/docs/sites/portals/mainnet-testnet) resolves and serves a Walrus Sit
 
 1. Resolves the subdomain to a Sui object ID, either through a SuiNS name lookup or by decoding the Base36-encoded object ID directly from the subdomain.
 2. Reads the site object's [dynamic fields](https://docs.sui.io/concepts/dynamic-fields) from Sui to get the resource map.
-3. Fetches the resource from Walrus using the `blob_id` from that map or, when the site stores the resource in a quilt, the quilt patch ID derived from it.
+3. Fetches the resource from Walrus using the `blob_id` from that map or, when the site stores the resource in a quilt, the quilt patch ID that it derives from the `blob_id` and the internal patch ID in the resource's headers.
 4. Returns the resource to the browser with the appropriate headers.
 
 This process repeats for every resource the browser requests, such as linked CSS files, scripts, and images.

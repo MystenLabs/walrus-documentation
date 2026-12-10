@@ -69,7 +69,7 @@ Handle any backend-specific operations that require secrets (such as authenticat
 The [portal](/docs/sites/portals/mainnet-testnet) caps the number of consecutive redirects a Walrus Site can perform. This prevents infinite redirect loops during site loading.
 
 - The public portal at `https://wal.app` enforces a maximum redirect depth of 3.
-- Other portals might configure this limit differently. Self-hosted portals can adjust the value as needed.
+- Self-hosted portals built from the [walrus-sites repository](https://github.com/MystenLabs/walrus-sites) use the same limit. The portal code sets it in the `MAX_REDIRECT_DEPTH` constant, not in the portal configuration.
 
 Redirect chains deeper than the portal's limit result in the site failing to load.
 

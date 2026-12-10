@@ -115,7 +115,7 @@ Open `portal-config.yaml` and update the following fields:
 
 ```yaml title='portal-config.yaml'
 network: mainnet
-site_package: "0x26eb7ee8688da02c5f671679524e379f0b837a12f1d1d799f255b7eea260ad27"
+original_package_id: "0x26eb7ee8688da02c5f671679524e379f0b837a12f1d1d799f255b7eea260ad27"
 landing_page_oid_b36: "YOUR_SITE_B36_OBJECT_ID"
 
 domain_name_length: 21
@@ -138,7 +138,8 @@ aggregator_urls:
 - `landing_page_oid_b36`: The Base36 object ID of your Walrus Site. The portal uses this to identify which site to serve at your root domain.
 - `bring_your_own_domain`: Set this to `true`. When enabled, the portal serves only the site specified by `landing_page_oid_b36` and rejects requests for any other subdomain with a 404 error.
 - `network`: Set to `mainnet` or `testnet` to match the network you deployed your site on.
-- `site_package`: The Sui object ID of the Walrus Sites package. The correct value for each network is already present in the example files.
+- `original_package_id`: The original (first published) package ID of the Walrus Sites package. The correct value for each network is already present in the example files. Earlier portal versions named this field `site_package`, which the portal still reads but logs as deprecated.
+- `domain_name_length`: The number of characters in your portal's domain name, including dots. For example, `example.com` is 11 characters. The portal uses this value to split a request's hostname into the site subdomain and the portal domain. Set it to the length of your own domain rather than keeping the example value.
 - `rpc_urls`: One or more Sui RPC nodes the portal uses to read onchain data.
 - `aggregator_urls`: One or more Walrus aggregator nodes the portal uses to fetch site content.
 

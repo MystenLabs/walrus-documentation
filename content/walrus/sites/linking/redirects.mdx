@@ -83,7 +83,7 @@ With this configuration, any path on your site returns `index.html`, and the SPA
 
 ### Path-specific routing
 
-You can define multiple, more specific rules alongside a catch-all. More specific patterns take priority over broader ones:
+You can define multiple, more specific rules alongside a catch-all. When more than 1 pattern matches a path, the portal uses the longest matching pattern:
 
 ```json title='ws-resources.json'
 {
