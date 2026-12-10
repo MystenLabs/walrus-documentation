@@ -10,8 +10,6 @@ The chatbot example (`apps/chatbot`) is a production-style AI chat app built on 
 
 The server wraps the selected model with `withMemWal`, so recall runs before each generation and the middleware can save new context after each turn:
 
-<a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/examples/chatbot.md" target="_blank" className="code-source-link">Source: examples/chatbot.md</a>
-
 ```ts
 import { withMemWal } from "@mysten-incubation/memwal/ai";
 
