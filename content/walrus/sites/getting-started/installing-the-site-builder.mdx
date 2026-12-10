@@ -201,7 +201,7 @@ $ curl https://raw.githubusercontent.com/MystenLabs/walrus-sites/refs/heads/$NET
 ```
 
 :::info 
-Replace `$NETWORK` with either `testnet` or `mainnet` depending on which network you want to deploy your site to.
+Replace `$NETWORK` with either `testnet` or `mainnet` depending on which network you want to deploy your site to. The file on either branch contains both a `testnet` and a `mainnet` context and sets `default_context: mainnet`, so pass `--context testnet` to `site-builder` commands when you deploy to Testnet.
 :::
 
 By default, `site-builder` requires the `sites-config.yaml` file to be in one of the following locations: 
