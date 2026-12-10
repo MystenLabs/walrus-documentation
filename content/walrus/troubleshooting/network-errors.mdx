@@ -540,3 +540,18 @@ Error: no WAL coins found for storage payment
 **Cause:** Your WAL might be from a different package than the Walrus client expects. Some third-party Testnet faucets distribute WAL from a non-canonical package, and the client rejects it with an `insufficient balance` error even though a balance appears in your wallet.
 
 **Solution:** Acquire WAL through the official path documented in [Getting Started](/docs/getting-started), not third-party faucets. On Testnet, use the WAL exchange (`walrus get-wal`); on Mainnet, swap SUI for WAL through a supported exchange. For both paths, and for moving WAL between addresses, see [Acquire and move WAL](/docs/walrus-client/walrus-cli#acquire-and-move-wal). WAL from an unsupported package cannot be used for storage payments.
+
+## How to fix quilt errors
+
+Quilt commands and endpoints return their own error messages. Common ones include:
+
+- `the blobs are not found in the quilt`: the quilt does not contain the requested identifiers.
+- `too many blobs to fit in the quilt`: the input holds more blobs than the maximum a quilt allows.
+- `the quilt is too large`: the quilt exceeds the size limit. Through the publisher, quilt construction errors such as this one return HTTP 400 with a message that starts with `failed to construct quilt`. A request body larger than the publisher's maximum body size returns HTTP 413.
+- `duplicate identifier found`: 2 inputs use the same identifier.
+- `invalid identifier`: an identifier is empty, too long, ends with whitespace, or contains control characters.
+- `quilt index is missing` or `failed to decode the quilt index`: the quilt index is absent or malformed.
+- `missing slivers`: the client could not retrieve all slivers it needs.
+- `the quilt version does not match the expected version`: the quilt uses a different format version.
+
+To inspect a quilt, list its patches through the aggregator endpoint `/v1/quilts/{quilt_id}/patches`.
