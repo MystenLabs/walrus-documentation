@@ -163,7 +163,7 @@ sudo systemctl restart nginx
 
 :::caution
 
-If you run the nginx reverse proxy on the **same host** as the storage node, change `standalone` to `nginx` in `/etc/letsencrypt/renewal/walrus-storage-node.conf`. This ensures certbot uses the nginx plugin for renewal instead of trying to bind to **port 80** directly. See the [Storage Node Setup TLS section](/docs/operator-guide/storage-nodes/storage-node-setup#tls-setup) to learn more about how to configure certbot for the storage node.
+If you run the nginx reverse proxy on the **same host** as the storage node, update the certbot renewal configuration in `/etc/letsencrypt/renewal/walrus-storage-node.conf` so that certbot renews through the nginx plugin instead of binding to **port 80** directly in standalone mode. The exact setting to change depends on your certbot version and configuration. See the [Storage Node Setup TLS section](/docs/operator-guide/storage-nodes/storage-node-setup#tls-setup) to learn more about how to configure certbot for the storage node.
 
 :::
 
