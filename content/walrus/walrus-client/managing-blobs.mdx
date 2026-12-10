@@ -191,7 +191,7 @@ $ walrus blob-status --blob-id <BLOB_ID>
 $ walrus extend --blob-obj-id <BLOB_OBJECT_ID> --epochs-extended <EPOCHS>
 ```
 
-4. When you no longer need a deletable blob, delete it to release its storage object for reuse, which helps manage [storage costs](/docs/system-overview/storage-costs).
+4. When you no longer need a deletable blob, delete it to release its storage object for reuse, which helps manage [storage costs](/docs/system-overview/storage-costs). If you have the blob's object ID instead of the blob ID, run `walrus delete --object-id <BLOB_OBJECT_ID>`.
 
 ```sh
 $ walrus delete --blob-id <BLOB_ID>
