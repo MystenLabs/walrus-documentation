@@ -79,7 +79,7 @@ The portal performs SuiNS name resolution onchain at request time. A name that i
  
 ## How to link by object ID
  
-Every Walrus Site has a Sui object ID. You can use the object ID as the subdomain in place of a SuiNS name. Because subdomain labels are case-insensitive and limited to 63 characters, you must encode the object ID as Base36 rather than use it as a hex string. The `site-builder` tool outputs the Base36-encoded subdomain URL for you when you deploy a site, and you can also convert a hex object ID to Base36 using the `site-builder convert` command.
+Every Walrus Site has a Sui object ID. You can use the object ID as the subdomain in place of a SuiNS name. Because subdomain labels are case-insensitive and limited to 63 characters, you must encode the object ID as Base36 rather than use it as a hex string. The `site-builder` tool outputs the Base36-encoded subdomain URL for you when you deploy a site.
  
 ```
 https://BASE36_OBJECT_ID.wal.app
