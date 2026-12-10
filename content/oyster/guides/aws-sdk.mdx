@@ -99,7 +99,7 @@ s3.delete_object(Bucket="my-bucket", Key="hello.txt")
 
 ### Delete a bucket
 
-Delete every object in the bucket first. Oyster rejects `delete_bucket` while the bucket still holds objects. To remove objects, see [Delete an object](#delete-an-object). The [Full workflow](#full-workflow) example deletes each object before it deletes the bucket.
+Delete every object in the bucket first. Oyster rejects `delete_bucket` while the bucket still holds objects. To remove objects, see [Delete an object](#delete-an-object). Oyster doesn't support batch `delete_objects`, so for a bucket with many objects, list the keys with [Paginate through large listings](#paginate-through-large-listings) and delete them one at a time. The [Full workflow](#full-workflow) example deletes each object before it deletes the bucket.
 
 ```python
 s3.delete_bucket(Bucket="my-bucket")
@@ -121,7 +121,7 @@ except s3.exceptions.ClientError as e:
 ### Conditional requests
 
 Use `If-Match` and `If-None-Match` headers for safe writes and cache
-validation:
+validation. Oyster checks both headers on `put_object`:
 
 ```python
 # Create-only: fail if the key already exists
@@ -331,7 +331,7 @@ try {
 ### Conditional requests
 
 Use `IfMatch` and `IfNoneMatch` parameters for safe writes and cache
-validation:
+validation. Oyster checks both conditions on `PutObjectCommand`:
 
 ```javascript
 // Create-only: fail if the key already exists

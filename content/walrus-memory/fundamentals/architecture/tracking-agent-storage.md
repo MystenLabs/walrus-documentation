@@ -113,7 +113,7 @@ Renewal is an extend operation on the `Blob` object: the owner pays WAL for more
 
 1. Read the current Walrus epoch.
 2. For each tracked blob, compare its expiry epoch against the current epoch plus a safety margin.
-3. Extend any blob inside the margin for another block of epochs.
+3. Extend any blob inside the margin for more epochs.
 4. Record the new expiry epoch so the next pass sees the updated value.
 
 :::warning
@@ -124,6 +124,10 @@ Storage resources follow the same ownership rule. A storage resource is a transf
 
 ## Who owns the blob in a sponsored write?
 
-When a sponsor runs the write, ownership of the resulting `Blob` object does not automatically land with the agent. By default, a publisher's sub-wallet owns the blob it creates. If the agent is meant to manage the blob's lifecycle, the sponsor sets the publisher's `send-object-to` parameter to the agent's Sui address so the `Blob` object transfers to the agent after upload.
+When a sponsor runs the write, ownership of the resulting `Blob` object does not automatically land with the agent. By default, a publisher's sub-wallet owns the blob it creates. If the agent is meant to manage the blob's lifecycle, the sponsor sets the publisher's `send_object_to` query parameter to the agent's Sui address so the `Blob` object transfers to the agent after upload.
 
 Confirm where the object landed before you assume the agent can renew it. An agent that believes it owns a blob it does not own cannot extend that blob, and the data lapses on the sponsor's schedule rather than the agent's. For the full set of sponsored patterns and who ends up owning the blob in each one, see [How an Agent Funds Walrus Storage](/walrus-memory/fundamentals/architecture/funding-storage).
+
+## How far can restore enumerate a namespace?
+
+Raising `limit` does not always reach more blobs, because the relayer applies an owner-wide candidate cap. Each restore result includes a `source_capped` field. Raising `limit` only lets restore see more blobs when `source_capped` is true and `limit` is below 20. When `source_capped` is true and `truncated` is false, no retry reaches the blobs past the owner-wide candidate cap. In that case, stop raising `limit` and query the chain directly for the `Blob` objects the address owns. An older relayer omits `source_capped`, so the SDK reports it as `false`.

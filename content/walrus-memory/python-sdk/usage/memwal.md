@@ -137,7 +137,7 @@ Until the background worker finishes the Walrus upload and onchain commit, the m
 - Pass the `job_id` from `remember` to `wait_for_remember_job` later. It polls until the memory is searchable.
 - Call `get_remember_status(job_id)` to read the job state once without polling.
 
-Polling starts immediately, then grows 1.5× toward a 5s cap with ±25% jitter.
+Polling starts immediately. Later polls start at `poll_interval_ms` (default 1500 ms) and grow 1.5× toward a 5s cap with ±25% jitter. `remember_and_wait` and `wait_for_remember_job` stop after `timeout_ms`, which defaults to 60000 (60 seconds).
 
 ## What is a delegate key?
 
