@@ -82,7 +82,7 @@ To check whether a blob is still live, read `certified_epoch`, which stays `none
 The `walrus::system` module exposes lifecycle functions on the shared `System` object:
 
 - `extend_blob(system, blob, extended_epochs, payment)` extends the blob's storage by `extended_epochs` epochs and draws the storage fee from a `Coin<WAL>`.
-- `extend_blob_with_resource(system, blob, extension)` extends the blob with a `Storage` resource you already own; the resource must match the blob's storage size and last longer.
+- `extend_blob_with_resource(system, blob, extension)` extends a certified, unexpired blob with a `Storage` resource you already own. The resource must have the same storage size as the blob's storage and must start in the epoch where the blob's storage ends.
 - `delete_blob(system, blob)` consumes a deletable blob and returns its `Storage` resource, which you can reuse for another blob.
 
 The `walrus::blob` module additionally provides `burn(blob)`, which destroys the `Blob` object without deleting the data from Walrus and without refunding storage, and metadata functions such as `insert_or_update_metadata_pair` and `remove_metadata_pair` to manage key-value metadata on a blob you hold. The [Managing Blobs](/docs/walrus-client/managing-blobs) page describes the CLI equivalents.
@@ -127,3 +127,14 @@ public fun register_blob(
 ```
 
 The `size` argument is the unencoded blob size. The reserved space in `storage` must be at least the size of the encoded blob. Registration still takes a `Coin<WAL>` for the write payment, even when you supply your own storage resource.
+
+## What can you do with a returned storage resource?
+
+`Storage` has the `key` and `store` abilities but not `drop`. You can transfer it with `transfer::public_transfer` or store it in another object. Because it can't be dropped, a transaction must transfer it, store it, or pass it to a function that consumes it.
+
+Besides registering a new blob, you can use a `Storage` resource in these ways:
+
+- Pass it to `extend_blob_with_resource` in `walrus::system` to extend a certified, unexpired blob. The resource must have the same storage size as the blob's storage and must start in the epoch where the blob's storage ends.
+- Pass it to `create_storage_pool_with_storage` in `walrus::system` to create a `StoragePool` backed by that reservation.
+- Call `split_by_epoch` to split it into 2 resources at a given epoch, or `split_by_size` to split off part of its size.
+- Call `destroy` to delete the `Storage` object when you no longer need it.
