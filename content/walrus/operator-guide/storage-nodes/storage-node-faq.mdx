@@ -74,13 +74,13 @@ The same automatic update works for all other configuration changes, including v
 
 ## What is the difference between `--sui-network` and `--sui-rpc`? {#sui-rpc}
 
-`--sui-network` configures the wallet used by the storage node.
+`--sui-network` configures the wallet used by the storage node. If you omit `--sui-rpc`, the node uses the RPC URL of that wallet's active environment.
 
 `--sui-rpc` is the endpoint used for all Sui interactions, including reading events and transaction data, and executing transactions.
 
 ## How do you set the commission rate? {#commission}
 
-You specify the commission rate in basis points, where 100 basis points equals 1%. For commission and governance operations, see [Commission and Governance](/docs/operator-guide/storage-nodes/commission-governance).
+Set `commission_rate` in `walrus-node.yaml`, or pass `--commission-rate` to `walrus-node setup`. The value is in basis points, where 100 basis points equals 1%:
 
 | **Basis points** | **Percentage** |
 |-------------|------------|
