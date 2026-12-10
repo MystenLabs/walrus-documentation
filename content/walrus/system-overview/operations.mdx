@@ -118,9 +118,11 @@ Reading blobs from Walrus can occur directly or through aggregators and caches. 
 
 The read flow uses the following steps:
 
-1. The network uses the blob ID to obtain the metadata for the blob ID from any storage node and authenticate it using the blob ID.
+1. The read requires both of the following:
 
-1. The client queries the system object on Sui to determine the storage nodes that store that blob's metadata and slivers.
+   - The network uses the blob ID to obtain the metadata for the blob ID from any storage node and authenticate it using the blob ID.
+
+   - The client queries the system object on Sui to determine the storage nodes that store that blob's metadata and slivers.
 
 1. The client sends a request to the storage nodes for the shards corresponding to the blob ID. The request waits for \(f+1\) responses. The client sends sufficient requests in parallel to ensure low latency for reads.
 
