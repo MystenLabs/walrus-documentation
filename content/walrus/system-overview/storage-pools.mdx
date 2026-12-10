@@ -172,7 +172,7 @@ When sizing the capacity, remember that blobs consume it at their *encoded* size
 
 ### How to store blobs in a pool
 
-The `reserve_and_store_blobs_in_storage_pool` method handles encoding, registration, sliver upload to storage nodes, and certification in one call, and returns one result per blob. The example passes the blobs as a vector, `vec![blob_data]`, and does not show how to build `blob_data`; check the method's signature in your version of the `walrus-sdk` crate for the element type it expects:
+The `reserve_and_store_blobs_in_storage_pool` method handles encoding, registration, sliver upload to storage nodes, and certification in one call, and returns one result per blob. It takes the blobs as a `Vec<Vec<u8>>`, so each element, such as `blob_data` in the example, holds the raw bytes of 1 blob:
 
 ```rust
 use walrus_sdk::node_client::{
