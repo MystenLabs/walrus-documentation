@@ -112,11 +112,19 @@ redirect URI on a development OAuth client and set
 
 - Browser sessions live 8 hours in the `web_sessions` table (hashed
   tokens); an hourly sweep prunes expired rows.
-- Oyster records web key issuance and revocation in `audit_events`
-  (`admin_key.issued_via_web` and `admin_key.revoked_via_web`).
+- Oyster records web key issuance and revocation in `audit_events`. See [How to audit web key activity](#audit-web-keys).
 - `closed` mode is the abuse kill-switch: it stops new signups without
   affecting existing users' sign-in or their keys.
 
 ## How does an approved user know to sign in again?
 
 Because Oyster sends no approval email, the waitlist pages tell the user what to do next. The **Request received** page, and the **Still in review** page that a pending user sees on any later sign-in, both ask the user to sign in again once you approve them. Each signup request records the email address that Google attested at request time. You can use that address to tell the person yourself, through any channel you choose. A user whose request you reject sees a **Request declined** page on their next sign-in.
+
+## How to audit web key activity {#audit-web-keys}
+
+Each audit row has the columns `id`, `app_id`, `actor_admin_key_id`, `event_type`, `event_data`, and `created_at`. Web actions leave `actor_admin_key_id` empty. The `event_data` column stores JSON text:
+
+- `admin_key.issued_via_web`: `key_id`, `prefix`, and `user_id`
+- `admin_key.revoked_via_web`: `key_id` and `user_id`
+
+Oyster writes the revocation event only when the request revokes an active key that belongs to the session's app. The HTTP API does not expose audit events. Query the `audit_events` table directly and filter by `app_id` and `event_type`.

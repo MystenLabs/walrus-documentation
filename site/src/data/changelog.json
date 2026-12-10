@@ -1,5 +1,24 @@
 [
   {
+    "id": "walrus-mainnet-v1.61.0",
+    "date": "2026-12-09T18:22:50Z",
+    "category": "walrus",
+    "title": "Walrus v1.61.0",
+    "description": "This release fixes a race in storage node garbage collection. Previously, a blob registration or\ninvalidation that arrived while the node was deleting that blob's expired data could be dropped.\n\nIt also fixes a hang on shutdown or self-restart. A node no longer hangs when it shuts down or\nrestarts itself while the background consistency check is running. One example is a restart after a\nTLS certificate renewal. The consistency check now stops when the node shuts down.",
+    "badge": "Mainnet",
+    "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/mainnet-v1.61.0",
+    "changes": [
+      {
+        "text": "Fixed a race in garbage collection that could drop a blob registration or invalidation arriving while the blob's expired data was being deleted.",
+        "url": "https://github.com/MystenLabs/walrus/pull/3874"
+      },
+      {
+        "text": "The node no longer hangs on shutdown or on a self-restart (for example after a TLS certificate renewal) while the background consistency check is running; the check now stops when the node shuts down.",
+        "url": "https://github.com/MystenLabs/walrus/pull/3964"
+      }
+    ]
+  },
+  {
     "id": "memwal-@mysten-incubation/memwal-mcp@0.2.1",
     "date": "2026-12-03T06:06:31Z",
     "category": "walrus-memory",
@@ -182,25 +201,6 @@
       {
         "text": "Security strengthening",
         "url": null
-      }
-    ]
-  },
-  {
-    "id": "walrus-testnet-v1.61.0",
-    "date": "2026-11-18T20:01:19Z",
-    "category": "walrus",
-    "title": "Walrus v1.61.0",
-    "description": "This release fixes a race in storage node garbage collection. Previously, a blob registration or\ninvalidation that arrived while the node was deleting that blob's expired data could be dropped.\n\nIt also fixes a hang on shutdown or self-restart. A node no longer hangs when it shuts down or\nrestarts itself while the background consistency check is running. One example is a restart after a\nTLS certificate renewal. The consistency check now stops when the node shuts down.",
-    "badge": "Testnet",
-    "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.61.0",
-    "changes": [
-      {
-        "text": "Fixed a race in garbage collection that could drop a blob registration or invalidation arriving while the blob's expired data was being deleted.",
-        "url": "https://github.com/MystenLabs/walrus/pull/3874"
-      },
-      {
-        "text": "The node no longer hangs on shutdown or on a self-restart (for example after a TLS certificate renewal) while the background consistency check is running; the check now stops when the node shuts down.",
-        "url": "https://github.com/MystenLabs/walrus/pull/3964"
       }
     ]
   },

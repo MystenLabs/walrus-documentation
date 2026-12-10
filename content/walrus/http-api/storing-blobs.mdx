@@ -109,6 +109,8 @@ Specify an address to which the resulting `Blob` object is sent using the `send_
 $ curl -X PUT "$PUBLISHER/v1/blobs?send_object_to=$ADDRESS" --upload-file "some/file"
 ```
 
+If you omit `send_object_to`, the publisher keeps the created `Blob` object in its own main wallet, not yours. A publisher started with `--burn-after-store` burns the object instead, but it still sends the object to the `send_object_to` address when a request sets one. See [Operate a Publisher](/docs/operator-guide/publishers/operating-publisher).
+
 ## What does a store request return?
 
 The store HTTP API endpoints return information about stored blobs in JSON format.

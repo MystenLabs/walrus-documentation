@@ -127,3 +127,7 @@ Storage resources follow the same ownership rule. A storage resource is a transf
 When a sponsor runs the write, ownership of the resulting `Blob` object does not automatically land with the agent. By default, a publisher's sub-wallet owns the blob it creates. If the agent is meant to manage the blob's lifecycle, the sponsor has to make sure the `Blob` object transfers to the agent's Sui address after upload. The exact setting depends on the publisher or SDK the sponsor uses.
 
 Confirm where the object landed before you assume the agent can renew it. An agent that believes it owns a blob it does not own cannot extend that blob, and the data lapses on the sponsor's schedule rather than the agent's. For the full set of sponsored patterns and who ends up owning the blob in each one, see [How an Agent Funds Walrus Storage](/walrus-memory/fundamentals/architecture/funding-storage).
+
+## How far restore can enumerate a namespace
+
+Raising `limit` does not always reach more blobs, because the relayer applies an owner-wide candidate cap. Each restore result includes a `source_capped` field. Raising `limit` only lets restore see more blobs when `source_capped` is true and `limit` is below 20. When `source_capped` is true and `truncated` is false, no retry reaches the blobs past the owner-wide candidate cap. In that case, stop raising `limit` and query the chain directly for the `Blob` objects the address owns. An older relayer omits `source_capped`, so the SDK reports it as `false`.
