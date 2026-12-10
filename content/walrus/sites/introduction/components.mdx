@@ -111,10 +111,12 @@ The file supports the following fields (see the [configuration reference](/docs/
 - `object_id`: The site's Sui object ID, which `deploy` writes after the first deploy and uses on subsequent deploys to update this site
 - `headers`: Custom HTTP response headers for each resource, such as cache control and content type
 - `routes`: Client-side routing rules for single-page application (SPA) frameworks such as React or Angular
+- `redirects`: Redirects for the site
 - `metadata`: Site metadata that the Sui object stores and wallets display
+- `site_name`: The name of the site
 - `ignore`: Path patterns to exclude from deployment
 
-The following example shows a `ws-resources.json` file with each field:
+The following example shows a `ws-resources.json` file with the most common fields:
 
 ```json
 {
@@ -123,8 +125,8 @@ The following example shows a `ws-resources.json` file with each field:
   "routes": {
     "/app/*": "/index.html"
   },
+  "site_name": "My Site",
   "metadata": {
-    "site_name": "My Site",
     "description": "A site built on Walrus.",
     "link": "https://example.wal.app"
   },
@@ -144,7 +146,7 @@ A [portal](/docs/sites/portals/mainnet-testnet) resolves and serves a Walrus Sit
 
 1. Resolves the subdomain to a Sui object ID, either through a SuiNS name lookup or by decoding the Base36-encoded object ID directly from the subdomain.
 2. Reads the site object's [dynamic fields](https://docs.sui.io/concepts/dynamic-fields) from Sui to get the resource map.
-3. Fetches the resource from Walrus using the `blob_id` from that map or, when the site stores the resource in a quilt, the resource's quilt patch ID.
+3. Fetches the resource from Walrus using the `blob_id` from that map or, when the site stores the resource in a quilt, the quilt patch ID derived from it.
 4. Returns the resource to the browser with the appropriate headers.
 
 This process repeats for every resource the browser requests, such as linked CSS files, scripts, and images.
