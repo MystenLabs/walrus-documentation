@@ -83,7 +83,7 @@ With this configuration, any path on your site returns `index.html`, and the SPA
 
 ### Path-specific routing
 
-You can define multiple, more specific rules alongside a catch-all. More specific patterns take priority over broader ones:
+You can define multiple, more specific rules alongside a catch-all:
 
 ```json title='ws-resources.json'
 {
@@ -95,7 +95,7 @@ You can define multiple, more specific rules alongside a catch-all. More specifi
 }
 ```
 
-Requests to `/app/anything` serve `app.html`. Requests to `/docs/anything` serve `docs.html`. All other paths serve `index.html`.
+This configuration maps `/app/*` to `app.html`, `/docs/*` to `docs.html`, and `/*` to `index.html`.
 
 :::caution
 Route values must point to resources that exist in the site object. Deploying a configuration that references a missing resource causes the transaction to abort.
