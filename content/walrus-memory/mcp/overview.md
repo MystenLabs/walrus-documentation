@@ -91,7 +91,7 @@ What you do differs per client. Pick your row:
 |---|:-:|---|
 | [Claude Code](/walrus-memory/mcp/claude-code) | ✓ Plugin | Code tab: use the [Claude Code plugin setup](/walrus-memory/mcp/claude-code) with the explicit HTTPS marketplace URL; regular Claude Desktop or web chat: use the [OAuth connector](/walrus-memory/mcp/claude-connector) |
 | [Codex](/walrus-memory/mcp/codex) | ✓ Plugin | `codex plugin marketplace add MystenLabs/MemWal`, then `codex plugin add memwal@memwal-plugins`, then trust the hooks through `/hooks` |
-| [Antigravity](/walrus-memory/mcp/antigravity) | ✓ Plugin | `npx degit MystenLabs/MemWal/packages/mcp/plugin ~/.gemini/config/plugins/memwal` |
+| [Antigravity](/walrus-memory/mcp/antigravity) | ✓ Plugin | `npx -y degit MystenLabs/MemWal/packages/mcp/plugin ~/.gemini/config/plugins/memwal` |
 | [Cursor](/walrus-memory/mcp/cursor) | ✓ Plugin | `npx -y degit MystenLabs/MemWal/packages/mcp/plugin ~/.cursor/plugins/local/memwal` |
 | [Claude Desktop](/walrus-memory/mcp/claude-desktop) | ✗ MCP-only | Regular chat: use the [OAuth connector](/walrus-memory/mcp/claude-connector); local MCP is optional. The Code tab uses [Claude Code](/walrus-memory/mcp/claude-code). |
 | [OpenCode](/walrus-memory/mcp/opencode) | ✗ MCP-only | Edit the OpenCode MCP config |
@@ -191,3 +191,11 @@ You should see the `memwal_*` tools. Then ask the agent to remember a durable fa
 ## Quick recovery
 
 If `memwal_recall` returns nothing although you saved before (a new machine, a fresh relayer, or after switching servers), run `memwal_restore <namespace>` to rebuild the search index from the durable Walrus blobs, then recall again.
+
+## Which namespace does `memwal_restore` use?
+
+`memwal_restore` rebuilds the search index for one namespace, and its tool schema lists `namespace` as required. A namespace is a label that groups memories inside your account, not your account ID. The delegate key can read and write every namespace under the account.
+
+Use the namespace that your client config sets with `--namespace` or `MEMWAL_NAMESPACE`. When the agent calls `memwal_restore` without a namespace, the package fills in that configured default. If you set neither, the agent must pass `namespace` in the call, because `memwal_restore` has no fallback namespace.
+
+To see which namespaces hold memories, call `memwal_namespaces`. It lists each populated namespace with its `memory_count`. A mistyped namespace reads as empty, and when `memwal_recall` or `memwal_restore` sees 0 memories, it suggests close matches.

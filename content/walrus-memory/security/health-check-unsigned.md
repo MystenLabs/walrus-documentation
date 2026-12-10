@@ -37,13 +37,18 @@ answer: >-
   routes at the ingress or reverse proxy level.
 ---
 
-## Endpoint
+The Walrus Memory health and version endpoints are intentionally unauthenticated. They expose no sensitive information, only service status and version metadata, and they must work with standard load balancers and orchestrators that cannot sign requests dynamically. You handle rate limiting for these public routes at the ingress or reverse proxy level.
+
+## Which endpoints are unsigned?
+
+The following endpoints accept requests without authentication or a signature:
+
 `GET /health` and `GET /version`
 
-## Design decision
+## Why are these endpoints unsigned?
 The API intentionally leaves the health and version endpoints unauthenticated and unsigned. They do not require a valid Ed25519 signature in headers like the rest of the API.
 
-## Security considerations
+## What are the security considerations?
 
 1. **No sensitive information:**
    The endpoints return service status, package and API versions, SDK compatibility metadata, feature flags, and documented deprecation notices. They do not expose secrets, environment values, uptime, database state, wallet addresses, or credentials.
@@ -52,4 +57,4 @@ The API intentionally leaves the health and version endpoints unauthenticated an
    Standard load balancers, orchestrators (for example, Kubernetes, Railway), and uptime monitoring tools cannot easily sign requests dynamically. Leaving the endpoint public ensures compatibility with external infrastructure components that rely on straightforward HTTP GET probes.
 
 3. **Rate limiting:**
-Because it is a public unauthenticated route, it bypasses the standard account-based rate limiter middleware. However, because it performs no database, Redis, LLM, or Walrus operations, the computational path is negligible. If you require layer 7 DDoS protection, handle it at the ingress or frontend reverse proxy level.
+Because it is a public unauthenticated route, it bypasses the standard account-based rate limiter middleware. However, its computational cost is small: `/version` returns static metadata, and `/health` caches its database and sidecar readiness checks for a short time instead of running them on every request. If you require protection against application-layer (layer 7) distributed denial-of-service (DDoS) attacks, handle it at the ingress or frontend reverse proxy level.

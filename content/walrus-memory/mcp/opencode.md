@@ -79,7 +79,7 @@ To pin a default namespace, add an `environment` block with `MEMWAL_NAMESPACE` t
 }
 ```
 
-Replace `<name>` with your namespace. Restart OpenCode, then ask the agent to run `memwal_login` on first use.
+Replace `<name>` with your namespace. Walrus Memory reads only exact variable names and ignores a misspelled name without warning. Restart OpenCode, then ask the agent to run `memwal_login` on first use.
 
 ## Which memory tools are available?
 

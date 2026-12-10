@@ -124,3 +124,22 @@ It returns `id`, `blob_id`, `owner`, and `namespace`.
 `recallManual({ vector, limit?, namespace? })` accepts a pre-computed query embedding vector, an optional `limit` (default 10, must be a positive integer), and an optional `namespace`. It returns hits that contain only `blob_id` and `distance`, with no decrypted text, so you fetch and decrypt the blobs yourself.
 
 To generate an embedding vector without storing anything, call `embed(text)`.
+
+## What recall() returns
+
+Unlike `recallManual()`, `recall()` does the decryption for you. The relayer verifies the request, embeds the query, searches, downloads from Walrus, decrypts, and returns plaintext. Each item in `results` carries the decrypted `text` and its `distance`, so you don't need to fetch or decrypt blobs yourself:
+
+```ts
+for (const memory of recalled.results) {
+  console.log(memory.distance.toFixed(3), memory.text);
+}
+```
+
+## Handle remember job failures and timeouts
+
+`waitForRememberJob()` polls immediately, then backs off with jitter around 1.5 s, growing toward 5 s, within a default budget of 60 s. It never resolves with an error field:
+
+- A job that reaches the terminal `failed` state throws.
+- When the budget runs out, it throws `MemWalRememberJobTimeoutError`, which carries `jobId`, `timeoutMs`, `lastStatus`, and `serverError`.
+
+A wait timeout does not cancel the write or prove it failed. Keep the job ID and call `waitForRememberJob()` on it again rather than submitting the text under a new idempotency key, which stores it twice.
