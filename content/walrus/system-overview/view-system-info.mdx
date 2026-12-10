@@ -142,4 +142,4 @@ With `--detail`, `walrus health` reports the following for each node:
 - Shard summary: owned shards and read-only shards
 - Owned shard status: counts of Ready, In transfer, In recovery, and Unknown shards
 
-A healthy node reports the `Active` status and the current epoch. A node with any other status responds to health checks but is not fully operational. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
+A healthy node reports the `Active` status and the current epoch. A node that reports any other status is not fully operational. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
