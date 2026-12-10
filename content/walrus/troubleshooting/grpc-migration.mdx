@@ -97,7 +97,7 @@ One symptom means nothing is wrong. The public nodes serve Sui client and SDK tr
 
 ## Do not force the old code paths
 
-Older Walrus releases read a `WALRUS_GRPC_MIGRATION_LEVEL` environment variable. Setting it below the client's default makes those releases fall back to JSON-RPC code paths that Sui full nodes no longer serve, which reintroduces every failure above. Current releases already read and write Sui state over gRPC at the same full node URL, and they ignore the variable.
+Older Walrus releases read a `WALRUS_GRPC_MIGRATION_LEVEL` environment variable. Setting it below the client's default makes those releases fall back to JSON-RPC code paths that Sui full nodes no longer serve, which reintroduces every failure above. Current releases already read and write Sui state over gRPC at the same full node URL.
 
 :::caution
 
