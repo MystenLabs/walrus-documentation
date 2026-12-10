@@ -96,7 +96,7 @@ Only choose 1 of the following authentication methods. Providing more than 1 cau
 | `GITHUB_TOKEN` | Enables automatic pull request creation when resources change | (none) |
 | `SITE_BUILDER_VERSION` | Site-builder version: `v1` or `v2` | `v2` |
 
-The default `site-builder` version might differ between releases of the action. To use a specific `site-builder` version, set `SITE_BUILDER_VERSION` explicitly.
+`SITE_BUILDER_VERSION` selects a major version only. The action downloads the latest `site-builder` release for that major version (`v1` fetches the latest 1.x release, `v2` the latest 2.x release).
 
 ## What does `ws-resources.json` do?
 
