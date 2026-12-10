@@ -150,7 +150,7 @@ A [portal](/docs/sites/portals/mainnet-testnet) resolves and serves a Walrus Sit
 
 This process repeats for every resource the browser requests, such as linked CSS files, scripts, and images.
 
-The public Mainnet portal operated by Mysten Labs is available at [https://wal.app](https://wal.app). Sites with a SuiNS name are accessible directly by name. For sites without one, use the Base36-encoded object ID as the subdomain, or run `site-builder convert` to find it.
+The public Mainnet portal operated by Mysten Labs is available at [https://wal.app](https://wal.app). It serves only Mainnet sites that have a SuiNS name, which are accessible directly by name. To browse a site without one, run your own portal and use the site's Base36-encoded object ID as the subdomain. To get the Base36 form, pass the site's object ID to `site-builder convert`.
 
 Anyone can host their own portal. For setup instructions, see [Deploy a Local Portal](/docs/sites/portals/deploy-locally).
 
