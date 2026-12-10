@@ -68,13 +68,13 @@ Each Walrus Site resolves through a subdomain on a portal host. To link from one
  
 Replace `OTHER_SITE_NAME` with the subdomain name of the site you link to.
  
-You can also link to a site using its Base36-encoded Sui object ID directly through the portal:
+You can also link to a site using its Base36-encoded Sui object ID through a portal that resolves Base36 subdomains, such as a [self-hosted](/docs/sites/portals/mainnet-testnet) or [local](/docs/sites/portals/deploy-locally) portal. The `wal.app` portal does not resolve Base36 subdomains and serves only sites that have a SuiNS name.
  
 ```html
-<a href="https://BASE36_OBJECT_ID.wal.app">Site by object ID</a>
+<a href="https://BASE36_OBJECT_ID.PORTAL_HOST">Site by object ID</a>
 ```
  
-Replace `BASE36_OBJECT_ID` with the Base36-encoded Sui object ID of the site.
+Replace `BASE36_OBJECT_ID` with the Base36-encoded Sui object ID of the site and `PORTAL_HOST` with the portal's hostname.
  
 Using Base36 object IDs produces stable links that do not break if the [SuiNS name](/docs/sites/custom-domains/setting-a-suins-name) associated with the site changes.
  

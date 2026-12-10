@@ -111,6 +111,6 @@ The server-side portal does not share these limitations: these PWA conflicts app
 
 ## Domain and naming constraints
 
-- **SuiNS dependency for human-readable URLs:** Without a [SuiNS name](/docs/sites/custom-domains/setting-a-suins-name), a site is only accessible through a Base36-encoded Sui object ID subdomain (for example, `58gr4pinoayuijgdixud23441t55jd94ugep68fsm72b8mwmq2.wal.app`). This is because subdomains are case-insensitive (ruling out Base64 and Base58) and limited to 63 characters (ruling out hex, which requires 64).
+- **SuiNS dependency for human-readable URLs:** Without a [SuiNS name](/docs/sites/custom-domains/setting-a-suins-name), a site is only accessible through a Base36-encoded Sui object ID subdomain on a portal that resolves them (for example, `58gr4pinoayuijgdixud23441t55jd94ugep68fsm72b8mwmq2.localhost:3000` on a local portal). The `wal.app` portal does not resolve Base36 subdomains, so a site needs a SuiNS name to be reachable there. This is because subdomains are case-insensitive (ruling out Base64 and Base58) and limited to 63 characters (ruling out hex, which requires 64).
 - **No traditional DNS control:** Walrus Sites do not support custom DNS records or traditional domain name configuration. SuiNS exclusively manages human-readable names.
 - **Subdomain isolation required:** You must access each site through a unique subdomain of the portal domain to ensure security isolation between sites and correct wallet connection behavior in the browser. Walrus Sites do not support shared-origin access.
