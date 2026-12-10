@@ -61,7 +61,7 @@ Because there is no pre-built action for non-GitHub platforms, each pipeline mus
 
 1. **Reconstruct the Sui configuration:** Write the keystore secret from the CI environment to disk so `site-builder` can read it.
 2. **Download `site-builder`:** Fetch the binary for the runner's architecture from the [Mysten Labs GCS bucket](/docs/sites/getting-started/installing-the-site-builder#using-a-pre-built-binary).
-3. **Download `sites-config.yaml`:** Fetch the network configuration from the [walrus-sites repository](https://github.com/MystenLabs/walrus-sites).
+3. **Download `sites-config.yaml`:** Fetch the network configuration from the [walrus-sites repository](https://github.com/MystenLabs/walrus-sites). The examples fetch the file from the repository branch named after `WALRUS_NETWORK`. Verify that this branch exists and contains the current configuration for your network before you rely on it.
 4. **Build the site:** Compile or bundle your site output (skip for repositories that already contain deployable static files).
 5. **Run `site-builder deploy`:** Upload the static output directory to Walrus.
 
