@@ -53,7 +53,7 @@ A Walrus write consumes 2 different tokens, and any funding design accounts for 
 - **WAL:** Pays for storage. You pay per encoded storage unit per epoch, plus a one-time write fee for each blob. Walrus prices storage at a fixed fiat rate (about 0.023 USD per GB per month) and adjusts the WAL amount automatically as the WAL price changes. The smallest unit of WAL is FROST, where 1 WAL equals 1 billion FROST.
 - **SUI:** Pays gas for the Sui transactions that coordinate the write, such as `reserve_space`, `register_blob`, and `certify_blob`, plus any later `extend`, `delete`, or `burn`. The smallest unit of SUI is MIST, where 1 SUI equals 1 billion MIST.
 
-WAL cost scales with blob size and the number of epochs. SUI gas stays roughly fixed for each transaction. A typical store runs as 2 transactions: one that batches the 2 separate calls `reserve_space` and `register_blob` into a single transaction, which changes both your SUI and WAL balances, and one for `certify_blob`, which changes only your SUI balance.
+WAL cost scales with blob size and the number of epochs. SUI gas stays roughly fixed for each transaction. A typical store runs as 2 transactions: one that calls both `reserve_space` and `register_blob`, which changes both your SUI and WAL balances, and one for `certify_blob`, which changes only your SUI balance.
 
 :::note
 The funding question is really 2 questions: who supplies the WAL, and who supplies the SUI gas. Different sponsored mechanisms cover different halves, so be explicit about which part a given mechanism handles.
