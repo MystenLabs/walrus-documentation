@@ -126,4 +126,4 @@ Restore is incremental and idempotent, so you can call it multiple times safely.
 | **Walrus** | Encrypted blobs | Durable, decentralized source of truth |
 | **PostgreSQL + pgvector** | Vector embeddings + metadata | Fast semantic search for recall |
 
-The database is rebuildable: if it's ever lost, the restore flow can rediscover blobs from Walrus by owner and namespace, then re-embed and re-index them. Walrus is the permanent record.
+The database is rebuildable: if it's ever lost, the restore flow can rediscover blobs from Walrus by owner and namespace, then rebuild their index entries. Walrus is the permanent record.
