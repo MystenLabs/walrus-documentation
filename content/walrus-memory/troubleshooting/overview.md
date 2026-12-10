@@ -191,7 +191,7 @@ Run `memwal_health`. It does not require authentication, so it separates the que
 
 ## Tune the remember wait budget
 
-`MEMWAL_MCP_REMEMBER_WAIT_MS` sets how long, in milliseconds, `memwal_remember` waits for the Walrus write to land before it returns a `job_id`. The default is `0`, which returns at accept (about 1 second). The MCP server reads the value once per process.
+`MEMWAL_MCP_REMEMBER_WAIT_MS` sets how long, in milliseconds, `memwal_remember` waits for the Walrus write to land before it returns a `job_id`. The default is `0`, which returns at accept. The MCP server reads the value once per process.
 
 When the variable is unset or empty, the server uses the default. When the value is not a number or is negative, the server logs `remember.wait_budget_invalid` and uses `0`. When the value exceeds the server's maximum, the server logs `remember.wait_budget_clamped` and uses the maximum instead.
 
