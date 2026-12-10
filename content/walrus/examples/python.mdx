@@ -65,7 +65,7 @@ The complete, runnable example files live in the [`examples/python`](https://git
 
 ## How to use the HTTP API
 
-The HTTP API is the lightest integration path: you store blobs with `PUT` requests to a publisher and read them with `GET` requests to an aggregator, with no Walrus-specific dependencies in your Python code. The following example talks to a local `walrus daemon`, which combines the publisher and aggregator roles on a single address. Start the daemon first, pointing it at your client configuration and an existing directory for its sub-wallets:
+The HTTP API is the lightest integration path: you store blobs with `PUT` requests to a publisher and read them with `GET` requests to an aggregator, with no Walrus-specific dependencies in your Python code. The following example talks to a local `walrus daemon`, which combines the publisher and aggregator roles on a single address. Start the daemon first, pointing it at your client configuration and an existing directory for its sub-wallets. The script sends requests to `127.0.0.1:8899`, so keep that bind address:
 
 ```sh
 walrus --config <PATH_TO_CLIENT_CONFIG> daemon \
