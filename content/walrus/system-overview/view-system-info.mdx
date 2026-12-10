@@ -142,4 +142,10 @@ With `--detail`, `walrus health` reports the following for each node:
 - Shard summary: owned shards and read-only shards
 - Owned shard status: counts of Ready, In transfer, In recovery, and Unknown shards
 
-A healthy node reports the `Active` status and the current epoch. A node with any other status responds to health checks but is not fully operational. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
+A healthy node reports the `Active` status and the current epoch. A node that reports any other status is not fully operational. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
+
+## What is the active set of storage nodes?
+
+The `--active-set` option selects the storage nodes in the active set. The active set is the onchain list of candidate storage nodes and their staked WAL, which the staking contracts update as stake changes. A contract parameter caps its size, currently at 150 nodes. When the set is full, a new node enters only if it has more stake than the node with the smallest stake, which it then replaces.
+
+The contracts select the committee for the next epoch from the active set once per epoch, when voting ends, at or after the midpoint of the current epoch. At that point, the contracts assign shards to active-set nodes in proportion to their stake, and only nodes that receive at least 1 shard join the committee, which takes over at the next epoch change. Use `--active-set` to check every candidate node, and `--committee` to check only the nodes that store shards in the current epoch.

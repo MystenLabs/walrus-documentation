@@ -89,11 +89,11 @@ For additional controls, consider:
 - Separate publishers or wallets for staging and production.
 - Logs and [daemon metrics](/docs/operator-guide/limitations#how-to-view-daemon-metrics) for accepted, rejected, and failed uploads.
 
-## When should you enable CORS?
+## How should you handle CORS?
 
-Only enable cross-origin resource sharing (CORS) for browser clients that must call the publisher directly. If uploads come through your backend, keep the publisher private and avoid exposing it to browsers.
+The publisher answers every request with cross-origin resource sharing (CORS) headers that allow any origin, method, and header, and it has no flag to change them. If uploads come through your backend, keep the publisher private and avoid exposing it to browsers.
 
-When browser access is required, restrict allowed origins to your application domains and test preflight requests before production launch.
+When browser clients must call the publisher directly, restrict origins at a reverse proxy in front of the publisher. Configure the proxy to replace the publisher's CORS headers with ones that allow only your application domains, and test preflight requests through the proxy before production launch.
 
 ## How to plan for failover
 
@@ -104,3 +104,11 @@ If your application depends on a publisher, plan how uploads behave when it is u
 - Monitor failed writes and insufficient-balance errors.
 - Decide whether clients can fall back to another private publisher, an upload relay, or a direct SDK path.
 - Document the expected retry behavior for your application.
+
+## How to retry uploads after a publisher failure
+
+A failed upload can leave a registered but uncertified `Blob` object, or unused storage, in the publisher's wallet. A retry with `reuse_resources=true` on `PUT /v1/blobs` lets the publisher reuse a matching storage resource or registered `Blob` object that the wallet handling the retry already owns, instead of buying new storage. It doesn't resume a partly sent upload. The publisher spreads requests across its sub-wallets, so a retry can land on a sub-wallet that doesn't own the earlier objects, and a retry sent to a fallback publisher can't reuse anything from the failed upload.
+
+On a publisher that serves concurrent uploads, reuse lets in-flight uploads contend for the same owned objects, which can leave a blob registered but never certified. Keep `reuse_resources` at its default of `false` on such a publisher. See [Keep resource reuse disabled when a wallet is shared](/docs/sponsored-uploads#keep-resource-reuse-disabled-when-a-wallet-is-shared).
+
+Unless a request sets `force=true`, the publisher checks the blob's status before storing it. A retry of a blob that Walrus already certified as a permanent blob for a sufficient validity period returns `alreadyCertified` instead of storing the blob again. Deletable blobs, the publisher's default, don't get this check.

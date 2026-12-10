@@ -184,3 +184,9 @@ When you encounter an error, follow these steps in order:
 When you set `RUST_LOG=info`, the `walrus` CLI prints the path to the configuration file and Sui wallet it uses at startup. This helps confirm you are using the intended configuration.
 
 :::
+
+## How to handle a blob that does not exist
+
+When `walrus blob-status` prints `Blob ID BLOB_ID is not stored on Walrus.` (status `nonexistent` in `--json` output), the blob does not exist within Walrus. It either never existed or no longer exists, so this status alone does not tell an expired blob apart from one that was never stored. If it prints `Blob ID BLOB_ID is invalid.`, the network marked the blob ID as invalid, and storing the same data again does not help.
+
+To store the data again, run `walrus store`. Unless you pass the `--force` flag, the store operation stops if the blob is already certified for the requested number of epochs. With `--permanent`, it checks the status of the blob ID on Walrus. For a deletable blob, which is the default, it stops only if your wallet owns the certified blob. Otherwise, it reuses a blob that your wallet registered but did not certify, then a suitable storage resource, and only buys new storage as a last resort. This makes re-running an upload after a timeout safe.
