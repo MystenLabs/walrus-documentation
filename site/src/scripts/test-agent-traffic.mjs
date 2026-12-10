@@ -6,7 +6,7 @@
 //   node --test src/scripts/test-agent-traffic.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import middleware, { classifyAgent, pathFormat } from '../../middleware.js';
+import middleware, { classifyAgent, markdownPathFor, pathFormat, SUBREQUEST_HEADER } from '../../middleware.js';
 
 const UA = {
   claudebot: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)',
@@ -74,4 +74,52 @@ test('llms.txt is counted', async () => {
 test('a .md file request logs one md hit', async () => {
   const { hits } = await run('https://docs.wal.app/docs/usage/started.md', { 'user-agent': UA.chatgptUser });
   assert.deepEqual(hits, [{ agent: 'ChatGPT-User', purpose: 'user', format: 'md', path: '/docs/usage/started.md' }]);
+});
+
+test('markdownPathFor maps a page route to the .md file the build writes beside it', () => {
+  assert.equal(markdownPathFor('/docs/usage/started'), '/docs/usage/started.md');
+  assert.equal(markdownPathFor('/docs/system-overview/'), '/docs/system-overview.md');
+  assert.equal(markdownPathFor('/walrus-memory/getting-started/quick-start'), '/walrus-memory/getting-started/quick-start.md');
+  assert.equal(markdownPathFor('/'), null);
+  assert.equal(markdownPathFor('/docs/usage/started.md'), null);
+  assert.equal(markdownPathFor('/llms.txt'), null);
+  assert.equal(markdownPathFor('/img/logo.svg'), null);
+});
+
+const markdownFile = async () => new Response('# Started\n', { status: 200, headers: { 'content-type': 'text/plain', 'content-length': '11' } });
+
+test('a client that asks for markdown gets the page as markdown, logged once as md', async () => {
+  const { res, hits, fetches } = await run(
+    'https://docs.wal.app/docs/usage/started',
+    { 'user-agent': 'Claude-User (claude-code/2.1.0)', accept: 'text/markdown, text/html, */*' },
+    markdownFile,
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  assert.equal(res.headers.get('vary'), 'Accept');
+  assert.equal(res.headers.get('x-markdown-tokens'), '3');
+  assert.equal(await res.text(), '# Started\n');
+  const sub = fetches.find((f) => f.url.endsWith('.md'));
+  assert.equal(sub.url, 'https://docs.wal.app/docs/usage/started.md');
+  assert.equal(sub.opts.headers.accept, '*/*');
+  assert.equal(sub.opts.headers[SUBREQUEST_HEADER], '1');
+  assert.deepEqual(hits, [{ agent: 'Claude Code', purpose: 'coding', format: 'md', path: '/docs/usage/started' }]);
+});
+
+test('a page without markdown falls through to the HTML', async () => {
+  const { res, hits } = await run('https://docs.wal.app/blog', { 'user-agent': 'curl/8.7.1', accept: 'text/markdown' });
+  assert.equal(res, undefined);
+  assert.deepEqual(hits, [{ agent: 'Other markdown client', purpose: 'coding', format: 'html', path: '/blog' }]);
+});
+
+test('a browser never gets markdown and causes no subrequest', async () => {
+  const { res, fetches } = await run('https://docs.wal.app/docs/usage/started', { 'user-agent': UA.browser, accept: 'text/html,*/*;q=0.8' }, markdownFile);
+  assert.equal(res, undefined);
+  assert.equal(fetches.length, 0);
+});
+
+test('the markdown subrequest is neither logged nor sent to Plausible again', async () => {
+  const { hits, fetches } = await run('https://docs.wal.app/docs/usage/started.md', { 'user-agent': UA.gptbot, accept: '*/*', [SUBREQUEST_HEADER]: '1' });
+  assert.equal(hits.length, 0);
+  assert.equal(fetches.length, 0);
 });
