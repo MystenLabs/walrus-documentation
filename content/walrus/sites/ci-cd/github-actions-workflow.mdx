@@ -96,6 +96,8 @@ Only choose 1 of the following authentication methods. Providing more than 1 cau
 | `GITHUB_TOKEN` | Enables automatic pull request creation when resources change | (none) |
 | `SITE_BUILDER_VERSION` | Site-builder version: `v1` or `v2` | `v2` |
 
+The default `site-builder` version might differ between releases of the action. To use a specific `site-builder` version, set `SITE_BUILDER_VERSION` explicitly.
+
 ## What does `ws-resources.json` do?
 
 The `site-builder` tool uses a file called `ws-resources.json` to track the Sui object ID of your deployed site. This file determines whether a deployment creates a new site or updates an existing one.
