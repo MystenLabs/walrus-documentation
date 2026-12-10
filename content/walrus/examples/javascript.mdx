@@ -105,12 +105,12 @@ If you omit `epochs`, the publisher fills in the default of 1 when it parses the
 
 An upload relay helps a client distribute the slivers of a blob to storage nodes. The relay performs no onchain operations, so your client still does the Sui steps:
 
-1. Your client encodes the blob locally and registers it on Sui.
+1. Your client computes the blob ID from the data and registers the blob on Sui.
 2. Your client sends the blob bytes in a POST request to the relay's `/v1/blob-upload-relay` endpoint.
 3. The relay encodes the blob, sends the slivers to the storage nodes, and returns a storage confirmation certificate.
 4. Your client uses the certificate to certify the blob on Sui.
 
-A relay doesn't replace the publisher calls on this page: your client must encode the blob and register it on Sui, so use the relay through the TypeScript SDK's `uploadRelay` option. See [Browser and mobile uploads](/docs/examples/browser-and-mobile). Mysten Labs runs a relay on Mainnet at `https://upload-relay.mainnet.walrus.space` and on Testnet at `https://upload-relay.testnet.walrus.space`. To run your own, see [Operate an upload relay](/docs/operator-guide/upload-relay).
+A relay doesn't replace the publisher calls on this page: your client must compute the blob ID and register the blob on Sui, so use the relay through the TypeScript SDK's `uploadRelay` option. See [Browser and mobile uploads](/docs/examples/browser-and-mobile). Mysten Labs runs a relay on Mainnet at `https://upload-relay.mainnet.walrus.space` and on Testnet at `https://upload-relay.testnet.walrus.space`. To run your own, see [Operate an upload relay](/docs/operator-guide/upload-relay).
 
 ## How to handle failed store requests
 
