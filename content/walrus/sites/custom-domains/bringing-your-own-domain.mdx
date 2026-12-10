@@ -111,7 +111,7 @@ $ cp ./portal/server/portal-config.testnet.example.yaml ./portal/server/portal-c
 </Tabs>
 </div>
 
-Open `portal-config.yaml` and update the following fields. Fields that this section does not describe, such as `domain_name_length`, show example values that might not fit your deployment:
+Open `portal-config.yaml` and update the following fields:
 
 ```yaml title='portal-config.yaml'
 network: mainnet
@@ -139,6 +139,7 @@ aggregator_urls:
 - `bring_your_own_domain`: Set this to `true`. When enabled, the portal serves only the site specified by `landing_page_oid_b36` and rejects requests for any other subdomain with a 404 error.
 - `network`: Set to `mainnet` or `testnet` to match the network you deployed your site on.
 - `site_package`: The Sui object ID of the Walrus Sites package. The correct value for each network is already present in the example files.
+- `domain_name_length`: The number of characters in your domain name, for example `11` for `example.com`. If the value is smaller than the length of your domain, the portal does not serve your site.
 - `rpc_urls`: One or more Sui RPC nodes the portal uses to read onchain data.
 - `aggregator_urls`: One or more Walrus aggregator nodes the portal uses to fetch site content.
 
