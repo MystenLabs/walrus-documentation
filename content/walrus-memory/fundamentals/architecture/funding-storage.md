@@ -110,7 +110,7 @@ Sponsored storage is not a single feature. Several distinct patterns exist, and 
 A publisher is an HTTP service that accepts raw bytes and runs the entire write flow for the caller. Its sub-wallets, which are Sui addresses that the publisher controls, hold SUI and WAL and pay for everything, so the agent needs no tokens at all and only sends the data. A Walrus Memory relayer plays this role for your memories.
 
 - This is the most complete form of sponsorship, because the sponsoring application carries 100% of the WAL and SUI cost.
-- By default, the publisher's sub-wallet owns the resulting `Blob` object. To let the agent keep ownership, set the publisher's `send-object-to` parameter to the agent's Sui address so the publisher transfers the blob after upload.
+- By default, the publisher's sub-wallet owns the resulting `Blob` object. To let the agent keep ownership, set the publisher's `send_object_to` parameter to the agent's Sui address so the publisher transfers the blob after upload.
 
 :::warning
 Mainnet has no public, unauthenticated publisher, because each upload spends the operator's real WAL and SUI. In production, this is a private, authenticated publisher that the sponsoring application runs and gates for its own agents.
@@ -148,7 +148,7 @@ Walrus reserves a portion of WAL supply as subsidies that supplement storage-nod
 | **If the agent** | **Use** | **Pays WAL** | **Pays SUI gas** | **Owns the blob** |
 | --- | --- | --- | --- | --- |
 | Is long-lived, owns its data, and manages its own lifecycle | Hold WAL directly | Agent | Agent | Agent |
-| Holds no tokens, such as in a browser or untrusted environment | Publisher or relayer | Sponsor | Sponsor | Sponsor, unless you set `send-object-to` the agent |
+| Holds no tokens, such as in a browser or untrusted environment | Publisher or relayer | Sponsor | Sponsor | Sponsor, unless you set `send_object_to` to the agent |
 | Holds WAL but should not manage gas | Sui sponsored transactions | Agent | Sponsor | Agent |
 | Is one of many, funded from a central treasury | Pre-funded WAL or storage resources | Sponsor (upfront) | Agent | Agent |
 | Needs help distributing slivers and still self-funds | Upload relay | Agent | Agent | Agent |
@@ -157,7 +157,7 @@ Walrus reserves a portion of WAL supply as subsidies that supplement storage-nod
 
 - Watch both balances. Monitor SUI and WAL together, because running dry on either blocks writes. The publisher reference design keeps each sub-wallet between 0.5 and 1.0 SUI and WAL in steady state with an automatic refill loop, which is a good pattern to copy for any self-funded agent.
 - Plan for expiry. Blobs live only for the epochs you pay for. An agent that needs durable memory runs an extend-before-expiry loop, or hands that responsibility to its sponsor.
-- Track ownership. Whoever owns the `Blob` object controls extend and delete. In sponsored uploads, confirm the object lands at the agent's address through `send-object-to` if the agent is meant to manage it.
+- Track ownership. Whoever owns the `Blob` object controls extend and delete. In sponsored uploads, confirm the object lands at the agent's address through `send_object_to` if the agent is meant to manage it.
 - Estimate before you spend. The `walrus info` command shows current storage and write prices, and `walrus store --dry-run` reports the encoded size used for the WAL cost. Neither command submits a transaction.
 - Develop on Testnet first. Free Testnet WAL that you swap 1:1 from Testnet SUI lets you exercise the full funding and lifecycle flow before you connect real treasury funds. Testnet might wipe data and uses 1-day epochs.
 
