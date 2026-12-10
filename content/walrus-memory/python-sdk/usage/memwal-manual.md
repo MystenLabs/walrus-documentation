@@ -45,7 +45,7 @@ Use these when you want to control indexing or do your own vector math. For the 
 
 ## `embed`
 
-Compute the embedding vector for text without storing anything.
+Compute the embedding vector for text without storing anything. The embedding model on the relayer determines the length of the vector.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/python-sdk/usage/memwal-manual.md" target="_blank" className="code-source-link">Source: python-sdk/usage/memwal-manual.md</a>
 
