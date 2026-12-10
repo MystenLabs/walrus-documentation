@@ -113,13 +113,20 @@ test('a page without markdown falls through to the HTML', async () => {
 });
 
 test('a browser never gets markdown and causes no subrequest', async () => {
-  const { res, fetches } = await run('https://docs.wal.app/docs/usage/started', { 'user-agent': UA.browser, accept: 'text/html,*/*;q=0.8' }, markdownFile);
+  const { res, fetches } = await run(
+    'https://docs.wal.app/docs/usage/started',
+    { 'user-agent': UA.browser, accept: 'text/html,*/*;q=0.8' },
+    markdownFile,
+  );
   assert.equal(res, undefined);
   assert.equal(fetches.length, 0);
 });
 
 test('the markdown subrequest is neither logged nor sent to Plausible again', async () => {
-  const { hits, fetches } = await run('https://docs.wal.app/docs/usage/started.md', { 'user-agent': UA.gptbot, accept: '*/*', [SUBREQUEST_HEADER]: '1' });
+  const { hits, fetches } = await run(
+    'https://docs.wal.app/docs/usage/started.md',
+    { 'user-agent': UA.gptbot, accept: '*/*', [SUBREQUEST_HEADER]: '1' },
+  );
   assert.equal(hits.length, 0);
   assert.equal(fetches.length, 0);
 });
