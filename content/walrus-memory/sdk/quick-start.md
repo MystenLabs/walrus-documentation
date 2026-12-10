@@ -148,7 +148,7 @@ $ yarn add ai zod
 Before wiring the SDK into your app:
 
 - These hosted endpoints are provided by Walrus Foundation.
-- Generate a Walrus Memory account ID and delegate private key for your client using the hosted endpoint:
+- Get a Walrus Memory account ID and delegate private key for your client from the Walrus Memory dashboard:
   - Production (Mainnet): `https://memory.walrus.xyz`
   - Staging (Testnet): `https://dev.memwal.ai`
 - Choose a relayer:
