@@ -448,7 +448,7 @@ Embed locally, Seal encrypt locally, send encrypted payload + vector to relayer 
 
 Embed locally, search through relayer, download from Walrus, Seal decrypt locally. Returns decrypted text results. This is not the hit-only `RecallManualHitResult` returned by `MemWal.recallManual()`.
 
-- `recallManual(query, { limit?, namespace?, scoringWeights? })` is valid
+- Positional forms are valid: `recallManual(query)`, `recallManual(query, limit)`, and `recallManual(query, limit, namespace)`. `recallManual(query, { limit?, namespace?, scoringWeights? })` is also valid
 - `recallManual(query, namespace)` throws `TypeError`; namespace is not a valid second argument
 
 ### `restore(namespace, limit?): Promise<RestoreResult>`

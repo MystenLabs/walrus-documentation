@@ -69,7 +69,7 @@ The encrypted blobs live on Walrus, which stores data across a decentralized net
 You can check all three properties yourself with a spot-check against a real memory entry. Store a memory with `rememberAndWait`, note the `blob_id` it returns, then work through the three checks below in order: availability, integrity, ownership:
 
 - **Availability:** Call `health()` to confirm the relayer is reachable before you rely on it. This is an unauthenticated liveness check, not a validation of your credentials.
-- **Integrity:** Read the `blob_id` off a `recall` result, then read the blob back from Walrus. The blob ID is a content-addressed handle to the exact stored ciphertext, so a blob ID that still resolves shows the stored bytes have not changed since the write. This is blob-level integrity, and the plaintext inside is protected by Seal encryption, not by content-addressing.
+- **Integrity:** Read the `blob_id` off a `recall` result, then resolve it against Walrus by reading the blob back. Possessing the ID is not the proof. The ID is a content-addressed handle to the exact stored ciphertext, so a blob ID that still resolves proves that nobody altered the stored bytes after the write. This is blob-level integrity, and Seal encryption, not content-addressing, protects the plaintext inside.
 - **Ownership:** Take your `MemWalAccount` object ID and search for it in a Sui explorer. The account, its owner, and its delegate authorizations are public onchain state that anyone can inspect, independent of the relayer, so confirm that the owner address is yours and that only delegate keys you authorized are listed.
 
 :::note

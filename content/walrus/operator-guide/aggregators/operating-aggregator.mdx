@@ -110,7 +110,7 @@ WantedBy=multi-user.target
 
 As of Walrus `v1.38.0`, the aggregator can concatenate multiple blobs through the `/v1alpha/blobs/concat` endpoint. This endpoint enables delivery of very large files that would otherwise be unsupported because of individual blob size restrictions.
 
-The `walrus-store-sliced.sh` script below shows how to slice and upload a very large file to Walrus. After you upload the slices, note the blob ID of each slice in order, because both of the following read paths require those IDs. Your downstream users can then read the full file in 2 ways:
+The `walrus-store-sliced.sh` script on this page shows how to slice and upload a very large file to Walrus. The script invokes `walrus store` once per slice, in slice order, but it does not collect the resulting blob IDs itself. Record the blob ID that each `walrus store` invocation reports, and keep the IDs in the same order as the slices, because both of the following read paths require those IDs. Your downstream users can then read the full file in 2 ways:
 
 - Construct a `GET` URL that lists the blob slices in the query parameters
 - Send a `POST` request with a JSON body listing the IDs

@@ -124,3 +124,9 @@ Ask the agent what MCP tools it has available. You should see the `memwal_*` too
 Every recall runs inside one account and namespace. The `MEMWAL_NAMESPACE` value in the MCP-only config sets the default namespace. The package injects it into `memwal_remember`, `memwal_remember_bulk`, `memwal_recall`, `memwal_analyze`, and `memwal_restore` calls that do not already carry one. To keep this client's memories in their own space, set a distinct name such as `work` or `project-x`. Avoid keeping everything in `default` after early testing.
 
 You can also pass `"--namespace", "<name>"` in `args`. The CLI flag wins over the environment variable. An explicit `namespace` in a tool call always overrides the configured default. If you set neither, the relayer applies its own `default` namespace.
+
+## Confirm that a saved fact persists
+
+`memwal_remember` returns at accept with a `job_id`, before Walrus stores the fact, so an empty recall right after a save is expected. Settle the save with `memwal_remember_status`, passing the `job_id`, and treat the fact as saved only when the tool returns a `blob_id`. While the job is still uploading, call `memwal_remember_status` again instead of re-sending the fact, because a second `memwal_remember` queues a duplicate.
+
+The bridge package updates itself, but a relayer does not, so the relayer you connect to might not serve `memwal_remember_status`. In that case the bridge replies that the tool is not offered and lists the tools that are available.

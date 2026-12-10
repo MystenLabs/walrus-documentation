@@ -109,3 +109,9 @@ The `walrus` CLI does not accept months as a duration. When you store a blob, se
 ## Why does erasure coding need extra memory?
 
 Walrus uses Reed-Solomon erasure coding to spread each blob across many storage nodes. Before upload, the client splits the raw data into primary and secondary sliver pairs and adds redundant data, so the network can rebuild the blob even when some nodes are unavailable. The client then sends the slivers in parallel to storage nodes based on their shard assignments. The encoded slivers together are roughly 4.5x the size of the original blob, and the client holds them in memory during encoding, which is the source of the memory overhead.
+
+## Configure the client for large uploads
+
+When you upload through an upload relay with the Walrus TypeScript SDK, pass an `uploadRelay` configuration and set a generous `timeout` so that large uploads have time to complete. The same configuration takes `host`, which points at the relay, and `sendTip.max`, which caps the tip (in MIST) the client agrees to pay a paid relay. A free relay reports `no_tip`.
+
+With the `walrus` CLI, add the `--upload-relay` option to the `store` and `store-quilt` commands to upload through an upload relay.

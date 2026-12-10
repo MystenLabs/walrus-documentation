@@ -114,6 +114,8 @@ response = await smart_client.chat.completions.create(
 )
 ```
 
+For the `withMemWal` alias, which maps to `with_memwal_langchain` and so wraps LangChain chat models, see [What is the `withMemWal` alias?](#what-is-the-withmemwal-alias).
+
 ## What it does
 
 **Before generation:**
@@ -161,3 +163,16 @@ Both `with_memwal_langchain` and `with_memwal_openai` resolve the relayer in thi
 - If you pass neither, the wrapper uses the default `server_url`, `https://relayer.memory.walrus.xyz`.
 
 An unknown `env` preset raises `ValueError`.
+
+## Which `env` presets are available?
+
+The `env` parameter accepts the following presets:
+
+| `env` | Relayer URL |
+| --- | --- |
+| `prod` | `https://relayer.memory.walrus.xyz` |
+| `dev` | `https://relayer.dev.memwal.ai` |
+| `staging` | `https://relayer.dev.memwal.ai` |
+| `local` | `http://127.0.0.1:8000` |
+
+`dev` and `staging` select the same relayer. Any other value raises `ValueError`.
