@@ -85,11 +85,11 @@ The JSON output contains a `slashing_candidates` table. Look for an entry whose 
 
 Other operators repeat the same vote PTB from their own governance wallets. Each new vote adds the voter's shard count to `voting_weight` and appends the voter's node ID to the `voters` set. The contract aborts with `EDuplicateVote` if an operator tries to vote twice on the same proposal in the same epoch.
 
-Operators can monitor progress by re-running the read command above and observing `voting_weight` climb toward 667 (the quorum on a 1000-shard committee).
+Operators can monitor progress by re-running the `sui client object` read command and watching `voting_weight` climb toward the quorum threshold for the current committee.
 
 ## How to execute the slashing after quorum
 
-As soon as `voting_weight >= 667`, the proposal is finalizable. Operators pick one party to submit the execute call so the others do not waste gas on aborted races. The execute call does not take an `Authenticated` argument, so a plain `sui client call` works.
+As soon as `voting_weight` reaches the quorum threshold, the proposal is finalizable. Operators pick one party to submit the execute call so the others do not waste gas on aborted races. The execute call does not take an `Authenticated` argument, so a plain `sui client call` works.
 
 ```sh
 $ sui client call \
@@ -118,7 +118,7 @@ You see the candidate's `commission` field at zero, the WAL `total_supply` lower
 
 ## How to clean up dangling proposals from prior epochs
 
-If the operators do not reach 667 votes by the end of epoch `N`, the next vote in epoch `N+1` resets the proposal: the first vote in `N+1` creates a fresh proposal with `voting_weight` starting from zero, and the contract discards all prior voters. The vote must start over.
+If the operators do not reach quorum by the end of epoch `N`, the next vote in epoch `N+1` resets the proposal: the first vote in `N+1` creates a fresh proposal with `voting_weight` starting from zero, and the contract discards all prior voters. The vote must start over.
 
 If the operators abandoned a proposal and chose not to restart it in the new epoch, the entry remains in the `SlashingManager` table until an explicit cleanup. Anyone can clear stale entries:
 
