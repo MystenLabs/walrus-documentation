@@ -121,7 +121,7 @@ except s3.exceptions.ClientError as e:
 ### Conditional requests
 
 Use `If-Match` and `If-None-Match` headers for safe writes and cache
-validation:
+validation. Oyster checks both headers on `put_object`, `get_object`, `head_object`, and `delete_object`:
 
 ```python
 # Create-only: fail if the key already exists
@@ -331,7 +331,7 @@ try {
 ### Conditional requests
 
 Use `IfMatch` and `IfNoneMatch` parameters for safe writes and cache
-validation:
+validation. Oyster supports both conditions on `PutObjectCommand`:
 
 ```javascript
 // Create-only: fail if the key already exists
