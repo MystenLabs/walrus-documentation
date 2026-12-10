@@ -157,13 +157,19 @@ export default async function middleware(request) {
       },
     }).catch(() => null);
     if (response?.ok) {
+      // fetch() has already decoded the body, so the file's content-encoding
+      // and content-length no longer describe it; passing them on made clients
+      // that accept compression (Claude Code's WebFetch) fail to decompress
+      // plain text. Vercel compresses the new response itself.
+      const body = await response.text();
       const headers = new Headers(response.headers);
+      headers.delete('content-encoding');
+      headers.delete('content-length');
       headers.set('content-type', 'text/markdown; charset=utf-8');
       headers.set('vary', 'Accept');
-      const contentLength = headers.get('content-length');
-      if (contentLength) headers.set('x-markdown-tokens', String(Math.ceil(parseInt(contentLength, 10) / 4)));
+      headers.set('x-markdown-tokens', String(Math.ceil(body.length / 4)));
       logAgentHit(request, hit, 'md');
-      return new Response(response.body, { status: 200, headers });
+      return new Response(body, { status: 200, headers });
     }
     // No markdown for this route (a React page such as /blog): fall through to the HTML.
   }
