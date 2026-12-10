@@ -103,8 +103,8 @@ Both actions are permanent. You cannot recover deleted memories.
 :::
 
 After you start a deletion, the panel shows progress as it works through the memories, for
-example `Deleting batch 1...`. When it finishes, the panel shows a confirmation message. Its
-exact wording might vary. The deleted memories now show the `deleted` state.
+example `Deleting batch 1...`. When it finishes, a notice shows how many memories were
+deleted, for example **Deleted 4 memories.** The deleted memories now show the `deleted` state.
 
 ## How to verify the deletion
 
