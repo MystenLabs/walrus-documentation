@@ -53,11 +53,11 @@ A Walrus Site consists of 4 main components that work together: the site's files
 
 Each section covers one component on its own. To follow all four through a single page load, read [Technical Overview](/docs/sites/introduction/technical-overview). To skip the theory and deploy something, go straight to [Publishing Your First Site](/docs/sites/getting-started/publishing-your-first-site), or browse the full guide set from [Walrus Sites](/docs/sites).
 
-## Site files on Walrus
+## How does Walrus store site files?
 
 Walrus stores your site's static assets (HTML, CSS, JavaScript, images, fonts, and so on) as blobs. When you deploy a site, the `site-builder` uploads your assets to Walrus by encoding multiple files into a single storage entity called a [quilt](/docs/system-overview/quilt), a unique feature designed to reduce upload cost and improve upload speed. Each file in the quilt is a patch with its own `QuiltPatchId`, which identifies that file within the quilt.
 
-## The Sui site object
+## What does the Sui site object store?
 
 Each Walrus Site corresponds to a single object on Sui, defined by the Move smart contract in the [`move/walrus_site`](https://github.com/MystenLabs/walrus-sites/tree/main/move/walrus_site) directory of the repository. Unlike storing a single blob directly on Walrus, a Walrus Site bundles all its files into a quilt and represents the entire site as one Sui object. At its core, a site object is a basic structure:
 
@@ -78,7 +78,7 @@ struct Resource has store, drop {
 }
 ```
 
-The `path` field corresponds to the resource's URL path (for example, `/index.html`), and `blob_id` is the Walrus identifier for the resource's content. The site object uses each file's `QuiltPatchId` to locate and retrieve it from the quilt. Together, the site object and its dynamic fields form an onchain index that maps every resource path in your site to its content on Walrus. Because Walrus is a decentralized storage network, there is no single server that can take your content offline.
+The `path` field corresponds to the resource's URL path (for example, `/index.html`), and `blob_id` is the Walrus identifier for the resource's content. When the site stores a resource in a quilt, retrieval uses the file's `QuiltPatchId` to locate it within the quilt. Together, the site object and its dynamic fields form an onchain index that maps every resource path in your site to its content on Walrus. Because Walrus is a decentralized storage network, there is no single server that can take your content offline.
 
 Because the site object is a standard Sui object, it has a single owner. The wallet that deployed the site owns the object and is the only wallet that can update or destroy it. You can also transfer ownership, which means you can move a site to a different wallet if needed. For more detail on how Sui handles object ownership, see the [Sui object model](https://docs.sui.io/guides/developer/objects/object-model) documentation. You can also assign a [SuiNS](https://suins.io/) name to the object, giving your site a human-readable domain name.
 
@@ -88,7 +88,7 @@ Walrus stores blobs for a fixed number of epochs. On Mainnet, each epoch lasts 1
 
 :::
 
-## The `site-builder` CLI
+## What does the `site-builder` CLI do?
 
 The `site-builder` is a Rust CLI tool that creates and manages Walrus Sites. It takes your site's build output directory as input and handles uploading files to Walrus and writing the onchain index to Sui.
 
@@ -102,33 +102,34 @@ When you run `deploy` for the first time, it publishes a new site and writes the
 
 The `site-builder` requires a [`sites-config.yaml` configuration file](/docs/sites/getting-started/using-the-site-builder) that specifies the Sui package ID for the Walrus Sites contract and your network context. `sites-config.yaml` is separate from `ws-resources.json`. It configures the `site-builder` tool, while `ws-resources.json` configures an individual site.
 
-## `ws-resources.json`
+## What is `ws-resources.json` used for?
 
 [`ws-resources.json`](/docs/sites/configuration/site-configuration) is a configuration file the `site-builder` reads during deployment to control how your site is built and served. The `site-builder` does not upload the file itself to Walrus, and visitors cannot access it.
 
 The file supports the following fields (see the [configuration reference](/docs/sites/configuration/site-configuration) for more details):
- 
+
+- `object_id`: The site's Sui object ID, which `deploy` writes after the first deploy and uses on subsequent deploys to update this site
+- `headers`: Custom HTTP response headers for each resource, such as cache control and content type
+- `routes`: Client-side routing rules for single-page application (SPA) frameworks such as React or Angular
+- `redirects`: Redirects for the site
+- `metadata`: Site metadata that the Sui object stores and wallets display
+- `site_name`: The name of the site
+- `ignore`: Path patterns to exclude from deployment
+
+The following example shows a `ws-resources.json` file with the most common fields:
+
 ```json
 {
-  // Written automatically after the first deploy; subsequent deploys update this site
   "object_id": "0x...",
- 
-  // Custom HTTP response headers per resource (cache control, content type, etc.)
   "headers": {},
- 
-  // Client-side routing rules for SPA frameworks like React or Angular
   "routes": {
     "/app/*": "/index.html"
   },
- 
-  // Site metadata stored in the Sui object and displayed in wallets
+  "site_name": "My Site",
   "metadata": {
-    "site_name": "My Site",
     "description": "A site built on Walrus.",
     "link": "https://example.wal.app"
   },
- 
-  // Path patterns to exclude from deployment
   "ignore": []
 }
 ```
@@ -139,7 +140,7 @@ Walrus Sites does not support dynamic redirects. Redirect plugins used in framew
 
 :::
 
-## Portals
+## How does a portal serve a site?
 
 A [portal](/docs/sites/portals/mainnet-testnet) resolves and serves a Walrus Site to a visitor's browser. When a visitor navigates to a Walrus Site URL, the portal performs the following steps:
 
