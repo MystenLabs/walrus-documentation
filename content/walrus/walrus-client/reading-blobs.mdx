@@ -57,7 +57,7 @@ $ walrus blob-status --blob-id <BLOB_ID>
 $ walrus blob-status --file <FILE>
 ```
 
-Each command returns output that indicates whether Walrus has stored the specified blob, along with its availability period. If you specify a file with the `--file` option, the CLI re-encodes the content of the file and derives the blob ID before checking the status. For a permanent blob, the output also includes an estimated expiry timestamp.
+Each command returns output that indicates whether Walrus has stored the specified blob, along with its availability period. The information in the output varies with the state of the blob. If you specify a file with the `--file` option, the CLI re-encodes the content of the file and derives the blob ID before checking the status. For a permanent blob, the output also includes an estimated expiry timestamp.
 
 For an available blob, the `blob-status` command also returns the `BlobCertified` Sui event ID, which consists of a transaction ID and a sequence number in the events emitted by the transaction. The existence of this event certifies the availability of the blob.
 
