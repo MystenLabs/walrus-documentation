@@ -99,7 +99,7 @@ s3.delete_object(Bucket="my-bucket", Key="hello.txt")
 
 ### Delete a bucket
 
-Delete every object in the bucket first. Oyster rejects `delete_bucket` while the bucket still holds objects. To remove objects, see [Delete an object](#delete-an-object). The [Full workflow](#full-workflow) example deletes each object before it deletes the bucket.
+Delete every object in the bucket first. Oyster rejects `delete_bucket` while the bucket still holds objects. To remove objects, see [Delete an object](#delete-an-object); for buckets that hold many objects, list the keys with [Paginate through large listings](#paginate-through-large-listings) and delete each one before deleting the bucket. The [Full workflow](#full-workflow) example deletes each object before it deletes the bucket.
 
 ```python
 s3.delete_bucket(Bucket="my-bucket")
