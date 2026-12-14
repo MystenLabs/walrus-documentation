@@ -129,4 +129,4 @@ You can also pass `"--namespace", "<name>"` in `args`. The CLI flag wins over th
 
 `memwal_remember` returns at accept with a `job_id`, before Walrus stores the fact, so an empty recall right after a save is expected. Settle the save with `memwal_remember_status`, passing the `job_id`, and treat the fact as saved only when the tool returns a `blob_id`. While the job is still uploading, call `memwal_remember_status` again instead of re-sending the fact, because a second `memwal_remember` queues a duplicate.
 
-The bridge package updates itself, but a relayer does not, so the relayer you connect to might not serve `memwal_remember_status`. In that case the bridge replies that the tool is not offered and lists the tools that are available.
+A relayer does not update itself, so the relayer you connect to might not serve `memwal_remember_status`. In that case the MCP server replies that the relayer does not offer the tool and lists the available tools.
