@@ -134,3 +134,7 @@ An independent Seal key server is one onchain key server object. You list severa
 A committee runs several members behind an aggregator. Mysten's Testnet committee is 3-of-5 internally, but Seal exposes it as one logical server config. The aggregator enforces the internal threshold, so leave the threshold unset or set it to `1`. Committee entries require `aggregatorUrl`.
 
 A committee uses a different key server object from the independent servers. Keep an existing deployment on its current servers until you migrate or re-encrypt older data.
+
+## Sui signer rules for `MemWalManual`
+
+Provide exactly one of `suiPrivateKey` or `walletSigner`. Neither field takes precedence over the other. When you pass both, creating the `MemWalManual` client throws `MemWalManual: provide suiPrivateKey OR walletSigner, not both`. When you pass neither, it throws `MemWalManual: provide either suiPrivateKey or walletSigner`.

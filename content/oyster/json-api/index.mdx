@@ -1,7 +1,7 @@
 ---
 title: "JSON API Reference"
 description: "The Oyster JSON API reference covers the base URL, Bearer token authentication, error responses, status codes, and cursor-based pagination."
-keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination ]
+keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination, InsufficientBalance, CapExceeded ]
 ---
 
 Oyster serves the JSON API under `/api/v1/`. All requests and responses
@@ -54,7 +54,7 @@ All errors return a JSON body with a single `error` field:
 | `401` | Unauthorized: missing or invalid API key |
 | `402` | Payment Required: the [Pearl-derived wallet](#what-is-the-pearl-derived-wallet) lacks WAL or SUI to fund the onchain action (see [Cross-cutting error contracts](#cross-cutting-error-contracts)) |
 | `404` | Not Found: resource doesn't exist or your account doesn't own it |
-| `409` | Conflict: resource already exists or limit reached |
+| `409` | Conflict: resource already exists, a key limit is reached, or the bucket isn't empty (the `CapExceeded` storage-cap error returns `400`, not `409`) |
 | `412` | Precondition Failed: `If-Match` or `If-None-Match` condition not met |
 | `413` | Payload Too Large: blob exceeds 1GB |
 | `500` | Internal Server Error |
@@ -159,3 +159,16 @@ When you pass a `limit` greater than the maximum, the server clamps it to 100 it
 ## What is the Pearl-derived wallet?
 
 Pearl is the custodial wallet service that derives each Oyster account's Sui wallet and signs the transactions Oyster submits. See [What is Pearl?](wallet.mdx#what-is-pearl) for how Pearl derives and protects the keys.
+
+## WAL and SUI amount units
+
+The `funding_required` amounts use base token units:
+
+- `wal_frost`: required WAL in FROST units (1 WAL = 1e9 FROST)
+- `sui_mist`: required SUI in MIST units (1 SUI = 1e9 MIST)
+
+Oyster sends both values as decimal strings, not JSON numbers, so `u64` values above 2^53 keep their precision. Parse them as strings or big integers in your client.
+
+## What happens when you pass an invalid cursor?
+
+The server decodes the `cursor` value before it runs the list query. When the value is not valid base64url, does not decode to UTF-8 text, or does not contain the expected position separator, the request fails with `400` and the error message `bad request: invalid cursor`. To recover, restart from the first page without a `cursor` parameter. Always pass `next_cursor` exactly as the server returned it.

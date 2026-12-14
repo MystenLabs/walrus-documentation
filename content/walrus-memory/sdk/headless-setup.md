@@ -141,3 +141,7 @@ The `key` field accepts the delegate private key in any of these forms:
 - A `Uint8Array`
 
 The dashboard gives you the delegate private key as hex: a 64-character string that encodes the 32-byte Ed25519 seed. Store that value in your environment variable unchanged.
+
+## Manual client import and dependencies
+
+The `@mysten-incubation/memwal/manual` subpath is the manual-mode entry point of the SDK package, and it exports `MemWalManual`. This entry point requires the `@mysten/seal` and `@mysten/sui` packages, so install them alongside `@mysten-incubation/memwal` in a runtime that uses the manual client. Walrus downloads use HTTP, so you do not need `@mysten/walrus`.
