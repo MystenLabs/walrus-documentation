@@ -39,6 +39,8 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
       - name: Install dependencies
         run: cd site && pnpm install --frozen-lockfile
+      - name: Test the middleware and build scripts
+        run: cd site && pnpm run test:agent-traffic && pnpm run test:markdown-alternates
       - name: Build site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

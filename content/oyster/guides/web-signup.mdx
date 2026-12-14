@@ -61,7 +61,10 @@ Google account → `users` row (keyed by the stable `sub` claim in
 Admin keys issued through the web are indistinguishable from CLI-issued
 ones. Google only authenticates the **management** of keys, never API
 calls themselves. Oyster shows raw keys exactly once and stores them only as
-Blake2s-256 hashes. You cannot recover a lost key, only replace it.
+Blake2s-256 hashes. You cannot recover a lost key, only replace it: if you
+miss copying a key at the moment Oyster shows it, use the dashboard at
+`/signup/keys` to issue a replacement (subject to the active-key cap) and
+revoke the one you lost.
 
 ## Waitlist review
 
@@ -91,8 +94,7 @@ reads these lists from the environment, so changes take effect on restart.
 ## Local development
 
 Cloudflare publishes dummy Turnstile keys that require no account and skip
-real challenges. Confirm the exact values in the Cloudflare Turnstile
-documentation before you use the following example:
+real challenges:
 
 ```
 TURNSTILE_SITE_KEY=1x00000000000000000000AA
@@ -129,4 +131,4 @@ Oyster writes the revocation event only when the request revokes an active key t
 
 ## What happens when you reach the key cap?
 
-When an app already holds the maximum number of active admin keys set by `OYSTER_MAX_ADMIN_KEYS_PER_APP`, issuing another key from `/signup/keys` fails with HTTP status 409 (Conflict). Oyster shows a **Key limit reached** page that states how many active keys the app has and asks the user to revoke a key they no longer use and then try again. Oyster issues no key and writes no issuance audit event. To continue, revoke an unused key in the dashboard, then issue the new key.
+When an app already holds the maximum number of active admin keys set by `OYSTER_MAX_ADMIN_KEYS_PER_APP` (default `5`), issuing another key (`POST /signup/keys/issue`) fails with HTTP status 409 (Conflict). Oyster shows a **Key limit reached** page that states how many active keys the app has and asks the user to revoke a key they no longer use and then try again. Oyster issues no key and writes no issuance audit event. To continue, revoke an unused key in the dashboard, then issue the new key.
