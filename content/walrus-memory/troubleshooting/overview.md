@@ -197,8 +197,8 @@ When the variable is unset or empty, the server uses the default. When the value
 
 Set `90000` to wait for `blob_id`. Do not choose a value between `0` and the real completion time, because the call pays the wait and still returns pending.
 
-## Rebuild the search index with `memwal_restore`
+## How to rebuild the search index with `memwal_restore`
 
-If `memwal_recall` returns nothing although you saved memories before, run `memwal_restore <namespace>` to rebuild the index from Walrus. The tool rebuilds the search index for a single namespace, so decide which namespace to restore before you call it.
+If `memwal_recall` returns nothing although you saved memories before, call `memwal_restore` with the `namespace` argument to rebuild the index from Walrus. The tool rebuilds the search index for a single namespace, so decide which namespace to restore before you call it.
 
 `memwal_restore` re-indexes your existing memories and cannot store a duplicate. If a restore call reaches the relayer but no reply comes back, you can safely retry it once. If the relayer is unreachable, wait until it is reachable again, then retry.
