@@ -248,3 +248,12 @@ You do not need to configure the version. `wrapLanguageModel` from the `ai` pack
 ## Who pays for storage with the managed relayer?
 
 The managed relayer pays WAL storage fees and SUI gas through its server wallets and configured gas sponsor. You do not pay gas or WAL for writes that go through it, and account ownership does not determine which wallet pays for an upload. Instead, the shared service applies usage limits. With a [self-hosted relayer](/walrus-memory/relayer/self-hosting), you fund the relayer deployment yourself.
+
+## AI SDK version compatibility
+
+The two model interfaces map to AI SDK releases as follows:
+
+- `LanguageModelV2`: AI SDK v4 and v5
+- `LanguageModelV3`: AI SDK v6 and later
+
+The middleware declares `specificationVersion: 'v3'`. AI SDK v6 and later require this field, and AI SDK v4 and v5 ignore it, so the same `withMemWal` call works with either release.
