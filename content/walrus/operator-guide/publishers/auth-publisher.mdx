@@ -196,3 +196,14 @@ let jwt = encode(&Header::default(), &claim, &encode_key).expect("a valid claim 
 ## Expiration duration check
 
 The configured expiration duration is a whole number of seconds. The publisher compares it with the difference between the `exp` and `iat` claims using an exact integer comparison, without tolerance or rounding. If the difference is off by even 1 second, the check fails. Set `iat` and `exp` from the same clock reading when you issue a token, and add exactly the configured number of seconds to compute `exp`. The publisher rejects the request with HTTP 400 and the error reason `INVALID_EXPIRATION`, and logs `expiring_sec does not match the difference between exp and iat` with the `exp`, `iat`, and `expiring_sec` values. The check runs only when `--jwt-expiring-sec` is set to a nonzero value.
+
+## Decoding secret format for each algorithm
+
+The publisher reads `--jwt-decode-secret` according to `--jwt-algorithm`. If the value starts with `0x`, the publisher decodes it as hexadecimal and rejects it when the string has an odd length. Otherwise, it uses the raw bytes of the string. It then loads those bytes as follows:
+
+- HS256, HS384, HS512, or no algorithm set: the bytes are the HMAC secret
+- EdDSA: a DER-encoded Ed25519 key
+- ES256 and ES384: a DER-encoded EC key
+- RS256, RS384, RS512, PS256, PS384, and PS512: a DER-encoded RSA key
+
+The publisher treats the value as key bytes, not as a PEM string or a file path. For asymmetric algorithms, pass the DER-encoded key as a hexadecimal string that starts with `0x`.
