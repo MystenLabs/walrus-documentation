@@ -145,3 +145,16 @@ The dashboard gives you the delegate private key as hex: a 64-character string t
 ## Manual client import and dependencies
 
 The `@mysten-incubation/memwal/manual` subpath is the manual-mode entry point of the SDK package, and it exports `MemWalManual`. This entry point requires the `@mysten/seal` and `@mysten/sui` packages, so install them alongside `@mysten-incubation/memwal` in a runtime that uses the manual client. Walrus downloads use HTTP, so you do not need `@mysten/walrus`.
+
+## What happens when your credentials are invalid?
+
+When the relayer rejects your credentials, every authenticated call such as `recall` or `remember` returns `AUTH_REJECTED` with HTTP status 401. `health()` still succeeds in this case because the health endpoint needs no authentication.
+
+The relayer returns the same 401 for every credential cause, so treat it as a credential problem rather than a reachability problem. Common causes include:
+
+- The delegate key is not registered onchain yet, or is revoked
+- The account ID does not own the delegate key, or is a Sui wallet address
+- The client points at a different network than the one where the account lives
+- The system clock is outside the 5-minute signing window
+
+For checks and fixes for each cause, see the troubleshooting overview.
