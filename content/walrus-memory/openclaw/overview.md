@@ -123,22 +123,15 @@ To install, configure, and verify the plugin, follow [Quick Start](/walrus-memor
 
 ## How does the plugin compare with MCP-only?
 
-Walrus Memory also runs in MCP-only mode on MCP clients. The difference between a plugin and MCP-only is whether you also get lifecycle hooks:
+You can also connect an agent to Walrus Memory through the `memwal-mcp` server alone. The difference is whether memory runs on every turn or only when the agent decides to call a tool:
 
-- **MCP-only:** The agent gets the memory tools (`memwal_remember`, `memwal_recall`, and so on) on every MCP client. The tool descriptions encourage proactive use, so agents often recall on their own, and save on their own when automatic memory is on. This behavior is best effort: it varies by client and model, and on a client that ships its own memory feature, the built-in one commonly wins.
-- **Plugin:** Bundles the MCP server and lifecycle hooks. The `SessionStart` hook tells the agent to prefer the `memwal_*` tools over any built-in or local memory feature, and whether automatic memory is on. Only when it is on does the hook tell the agent to save facts you did not ask it to save.
+- **MCP-only:** The agent gets the `memwal_*` tools (`memwal_remember`, `memwal_recall`, and so on) and decides when to call them. Nothing recalls or saves memory unless the agent calls a tool, so this behavior is best effort and varies by client and model.
+- **OpenClaw plugin:** A native OpenClaw memory plugin (`memory-memwal`), not an MCP server. Its `before_prompt_build` hook recalls relevant memories and injects them into the context before each turn, and its `agent_end` hook sends the recent conversation to `analyze` after each turn to extract and store facts. Both hooks are on by default (`autoRecall` and `autoCapture`) and run without the LLM knowing. The plugin also registers the `memory_search` and `memory_store` tools, which the LLM sees only after you list them in `tools.allow` in the agent profile, and the `openclaw memwal search` and `openclaw memwal stats` CLI commands. Each OpenClaw agent gets its own namespace, derived from its session key.
 
 The following table summarizes the difference:
 
-| **Capability** | **MCP-only** | **Plugin** |
+| **Capability** | **MCP-only** | **OpenClaw plugin** |
 |---|---|---|
-| Memory tools (`memwal_remember`, `memwal_recall`, and so on) | Yes | Yes |
-| Lifecycle hooks | No | Yes |
-| Agent prefers `memwal_*` tools over built-in memory | Best effort, varies by client and model | Instructed by the `SessionStart` hook |
-
-## Plugin tool names and MCP tool names
-
-The OpenClaw plugin and the Walrus Memory MCP server use different tool names:
-
-- **OpenClaw plugin:** Registers the optional tools `memory_search` and `memory_store`. To enable them, add them to `tools.allow` in your agent profile. Hooks work without these tools.
-- **MCP server:** Exposes the `memwal_*` tools, such as `memwal_remember`, `memwal_recall`, `memwal_remember_bulk`, and `memwal_health`.
+| Memory tools | `memwal_*` tools | `memory_search` and `memory_store`, after you add them to `tools.allow` |
+| Automatic recall before each turn | No | Yes, `before_prompt_build` hook (`autoRecall`) |
+| Automatic capture after each turn | No | Yes, `agent_end` hook (`autoCapture`) |

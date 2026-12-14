@@ -102,7 +102,8 @@ To prevent spam and ensure stability, the relayer implements a cost-weighted, mu
 
 ### Cost-weighted points
 Because endpoints have different computational and storage costs, they consume varying amounts of "points":
-- **Heavy endpoints** (for example, `/api/analyze`, which does LLM extraction, embedding, encryption, and Walrus upload) = **10 points**
+- `/api/remember/bulk` (embed, encrypt, and upload many memories in one request) = **10 points**
+- `/api/analyze` (LLM extraction, then embed, encrypt, and upload each fact) = **5 points**, plus **1 point** per extracted fact
 - `/api/remember` (embed, encrypt, upload) = **5 points**
 - `/api/restore` and `/api/remember/manual` = **3 points**
 - `/api/ask` (recall + LLM answering) = **2 points**

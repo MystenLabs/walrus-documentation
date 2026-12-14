@@ -177,7 +177,7 @@ The first time you run `memwal-mcp login` in a terminal, it asks whether to turn
 
 To turn automatic memory off for one server process only, set `MEMWAL_AUTO_SAVE=0`. Turning it on requires `memwal-mcp auto-save on` or the login prompt.
 
-Saved memories are permanent because Walrus is immutable storage. You can stop saving new memories, but you cannot delete one you already saved.
+The MCP server has no delete tool, so the agent cannot remove a memory it already saved. To delete saved memories, use the dashboard delete flow in [Delete old memories](/walrus-memory/guides/delete-old-memories) or the Security Delete API in [Delete memories programmatically](/walrus-memory/guides/delete-memories-programmatically). Deletion is permanent.
 
 ## Node.js version requirements
 

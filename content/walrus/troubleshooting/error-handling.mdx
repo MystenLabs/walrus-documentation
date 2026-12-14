@@ -137,7 +137,7 @@ This does not change the behavior of the operation. Uploads still succeed if eno
 
 ## How to check consistency for critical data
 
-By default, Walrus reads reconstruct the blob from slivers and verify the blob ID. For data where integrity is critical (for example, financial records or credentials), you can request a stricter consistency check that validates each individual sliver against the Merkle tree.
+By default, the client checks the decoded blob's primary sliver hashes against the blob metadata (RS2 encoding). For data where integrity is critical (for example, financial records or credentials), request the strict check, which fully re-encodes the decoded blob and checks the resulting blob ID. Strict was the default before Walrus v1.37.
 
 Using the CLI:
 
@@ -148,10 +148,10 @@ $ walrus read BLOB_ID --strict-consistency-check
 Using the HTTP API:
 
 ```
-$ curl "http://AGGREGATOR_URL:31415/BLOB_ID?consistency=strict"
+$ curl "http://AGGREGATOR_URL:31415/v1/blobs/BLOB_ID?strict_consistency_check=true"
 ```
 
-Strict consistency checks are slower because they verify more data, but they provide stronger guarantees against sliver-level corruption.
+Strict consistency checks are slower because they re-encode the whole blob.
 
 ## Monitor errors in production
 
