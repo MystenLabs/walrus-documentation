@@ -131,7 +131,7 @@ The relayer does not enforce all of these at boot, but most real deployments nee
 | `BLOB_CACHE_TTL_SECS` | `1209600` | Redis TTL for cached Seal ciphertext by `blob_id`. `0` disables blob cache use |
 | `BLOB_CACHE_MAX_BYTES` | `524288` | Maximum Seal ciphertext bytes cached in Redis. Larger blobs stay Walrus-only; `0` disables blob cache use |
 | `SERVER_SUI_PRIVATE_KEYS` | none | Comma-separated upload key pool. Takes priority over `SERVER_SUI_PRIVATE_KEY` for uploads |
-| `SECURITY_DELETE_EXECUTE_MAX_IN_FLIGHT` | `1` | Process-local concurrency for security-deletion PTBs that mutate the Walrus System shared object. API submit and reconciler replay share it. The limit applies per process, so it does not cap the aggregate across replicas |
+| `SECURITY_DELETE_EXECUTE_MAX_IN_FLIGHT` | `1` | Process-local concurrency for security-deletion PTBs that mutate the Walrus System shared object. API submit and reconciler replay share it. The aggregate across replicas is this value times the replica count, so keep it at `1` unless the network tolerates a higher aggregate |
 | `SECURITY_DELETE_CRASH_TEST_SECRET` | unset | Localnet-only secret enabling the deletion submit crash-after-CAS failpoint. Load-test stacks generate it; never set it in production |
 | `MEMWAL_ACCOUNT_ID` | none | Optional account ID in server config |
 | `WALRUS_PACKAGE_ID` | network default | Override the Walrus onchain package used by the sidecar |
@@ -214,11 +214,11 @@ The server variables `MEMWAL_PACKAGE_ID` and `MEMWAL_REGISTRY_ID` are not interc
 
 ## Find a delegate public key
 
-Each entry in `MEMWAL_LEAKED_DELEGATE_PUBLIC_KEYS` is a delegate public key, also called the Agent ID. It is the raw 32-byte Ed25519 public key as 64 hex characters, without a `0x` prefix. You can get it from any of these sources:
+Each entry in `MEMWAL_LEAKED_DELEGATE_PUBLIC_KEYS` is a delegate public key, also called the Agent ID. It is the raw 32-byte Ed25519 public key as 64 hex characters. The relayer strips a leading `0x` and lowercases each entry. You can get it from any of these sources:
 
 - The dashboard Delegate Keys table or `MemWalAccount.delegate_keys` onchain
 - `memwal.getPublicKeyHex()` in the TypeScript SDK
-- `delegateKeyToPublicKey(privateKeyHex)`, which derives it from a delegate private key
+- `delegateKeyToPublicKey(privateKeyHex)`, which derives it from a delegate private key and returns it as bytes, so hex-encode them
 - The relayer's public read of an owner's delegate keys, which returns each key as `public_key` in lowercase hex
 
 Do not use the derived Sui address (`delegateAddress`). It is a different value from the raw public key stored in `delegate_keys`.
