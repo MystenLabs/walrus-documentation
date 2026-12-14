@@ -171,3 +171,18 @@ A struct stored inside `MemWalAccount.delegate_keys`:
 | `AccountReactivated`       | A frozen account is unfrozen                            |
 | `AccountQuarantined`       | Admin containment is applied                            |
 | `AccountQuarantineCleared` | Admin containment is released; the account stays frozen |
+
+## V1 account migration
+
+The migration imports existing V1 accounts and their delegate keys into the current package, so migrated users do not need to onboard again. Operators run it in this order:
+
+1. An `AdminCap` holder calls `pin_allowlist_root` once with the 32-byte Blake2b root of the reviewed manifest and the exact import totals.
+2. The `AdminCap` holder calls `mint_migration_cap` with the pinned root and hands the `MigrationCap` to a migration worker.
+3. The worker calls `legacy_import_account` and `legacy_import_delegate_key`, then burns its `MigrationCap`.
+4. The `AdminCap` holder calls `finalize_migration`, which closes imports and makes any surviving `MigrationCap` inert.
+
+Until finalization, `create_account`, `add_delegate_key`, `remove_delegate_key`, `deactivate_account`, and `reactivate_account` abort with `EMigrationInProgress`.
+
+## Frozen account behavior
+
+For what a frozen account denies and allows, see [Which entry functions does the contract expose?](#which-entry-functions-does-the-contract-expose). A second `deactivate_account` call on a frozen account aborts with `EAccountDeactivated`, so the owner cannot trigger a duplicate `AccountDeactivated` event.
