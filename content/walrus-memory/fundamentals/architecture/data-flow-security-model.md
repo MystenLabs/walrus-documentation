@@ -147,3 +147,13 @@ Local Docker smoke tests do not produce a Nautilus attestation, so they do not p
 The relayer stores each `x-nonce` in Redis with an expiry derived from the timestamp window, so the record outlives the full span in which a signature stays fresh. That span includes requests signed with a future timestamp. With the default drift window of 300 seconds, the nonce TTL is 900 seconds (2 × 300 + 300). At the maximum configurable drift, the TTL is 2100 seconds.
 
 The relayer writes the nonce only after the signature verifies. It rejects any request whose nonce already exists. If Redis is unavailable, the relayer rejects all signed requests instead of skipping the replay check.
+
+## How the relayer derives the nonce TTL
+
+The relayer computes the nonce TTL as `2 * drift + NONCE_TTL_BUFFER_SECS`. Freshness is symmetric: the relayer accepts a request signed for time T at any moment from T minus drift through T plus drift. It can first accept and record the nonce as early as T minus drift, and the signature stays fresh until T plus drift. The nonce record must therefore survive the full 2 × drift span, or a replay could slip through after the record expires. `NONCE_TTL_BUFFER_SECS` adds 300 seconds of margin on top of that span.
+
+You tune the drift window with `AUTH_MAX_CLOCK_DRIFT_SECS`. The ceiling, `MAX_AUTH_CLOCK_DRIFT_SECS`, is 900 seconds, so the largest TTL is 2 × 900 + 300 = 2100 seconds. The relayer logs a warning and uses the default for out-of-range or unparseable values.
+
+## Stale delegate-key cache entries
+
+The relayer populates the delegate-key cache lazily during authentication and does not trust it on its own. If an owner removes a delegate key onchain after the relayer caches it, the onchain check in step 5 catches the change: the relayer re-resolves the account from the chain and updates the cache. It does not fall back to scanning `AccountRegistry`. When verification fails, the relayer returns `401` after a constant 100 ms delay, so response timing does not reveal whether the account exists.
