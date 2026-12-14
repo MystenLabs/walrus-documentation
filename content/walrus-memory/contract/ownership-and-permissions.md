@@ -123,3 +123,13 @@ A delegate authenticates each relayer request with an Ed25519 signature. The cli
 ```
 
 The client hex-encodes the public key and the signature and sends them in the `x-public-key` and `x-signature` headers. It sends the Unix timestamp in seconds in `x-timestamp`, a UUID nonce in `x-nonce`, and the account object ID in `x-account-id`. The relayer verifies the Ed25519 signature against the provided public key. By default, it rejects timestamps more than 5 minutes before or after its own clock, and it records each `x-nonce` UUID in Redis for replay protection. It then checks the onchain account, confirms the public key appears in one of the account's `delegate_keys` entries, and scopes all operations to the resolved owner address. Each `delegate_keys` entry stores the raw 32-byte Ed25519 public key alongside the Sui address derived from it.
+
+## Which operations rotate the counter?
+
+Owner deactivation and freezing are the same operation: `deactivate_account` freezes the account, and the contract bumps `access_counter_version` when it does. The counter rotates every time access is withdrawn:
+
+- The owner removes a delegate key.
+- The owner deactivates the account with `deactivate_account`.
+- An `AdminCap` holder applies an Admin quarantine with `admin_deactivate_account`. A repeat call on an account that is already quarantined does not rotate the counter again.
+
+`reactivate_account` does not rotate the counter. The rotation happens on the way down, and every delegate that remains registered after reactivation is authorized anyway.
