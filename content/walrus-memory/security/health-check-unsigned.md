@@ -58,3 +58,7 @@ The API intentionally leaves the health and version endpoints unauthenticated an
 
 3. **Rate limiting:**
 Because it is a public unauthenticated route, it bypasses the standard account-based rate limiter middleware. However, its computational cost is small: `/version` returns static metadata, and `/health` caches its database and sidecar readiness checks for a short time instead of running them on every request. If you require protection against application-layer (layer 7) distributed denial-of-service (DDoS) attacks, handle it at the ingress or frontend reverse proxy level.
+
+## How long `/health` caches readiness checks
+
+`/health` combines sidecar liveness and Postgres write readiness into one cached result with a time to live (TTL) of 2 seconds. Concurrent requests that arrive after the cached value expires share a single probe instead of each starting their own. The Postgres probe times out after 1 second and the sidecar probe after 300 ms, which bounds the handler. `/health` also caches a separate check of whether durable writes land, for 30 seconds. A `/health` response can therefore lag the real state by up to 2 seconds for write readiness and up to 30 seconds for durable writes.
