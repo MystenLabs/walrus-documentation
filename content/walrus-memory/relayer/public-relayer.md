@@ -87,15 +87,13 @@ A [self-hosted relayer](/walrus-memory/relayer/self-hosting) lets you set each o
 
 ## How does the relayer weight requests?
 
-Each call costs a fixed number of points against these limits:
+Common calls cost a fixed number of points against these limits:
 
 - **Recall:** 1 point
 - **Restore:** 3 points
 - **Remember:** 5 points
 - **Bulk remember:** 10 points for up to 20 facts in one request
 - **Analyze:** 5 points, plus 1 point per extracted fact
-
-To save several facts at once, use bulk remember. It costs 10 points for up to 20 facts, while each individual remember costs 5 points.
 
 ## What happens when you exceed a rate limit?
 
@@ -106,4 +104,4 @@ When a request exceeds a limit, the relayer rejects it with HTTP 429 instead of 
 - `limit`: the limit value and its window, in weighted requests
 - `retry_after_seconds`: how long to wait
 
-Wait for the `Retry-After` header before you retry the refused call. A refusal from the hourly account limit asks for 300 seconds. If the rate limiter itself is unavailable, the relayer returns HTTP 503 with `retry_after_seconds` set to 30.
+Wait the number of seconds in the `Retry-After` header before you retry the refused call. A refusal from the hourly account limit asks for 300 seconds. If the rate limiter itself is unavailable, the relayer returns HTTP 503 with `retry_after_seconds` set to 30.
