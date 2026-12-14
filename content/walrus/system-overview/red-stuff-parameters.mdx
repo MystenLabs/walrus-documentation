@@ -175,3 +175,9 @@ For realistic node counts and small blob sizes, the total metadata overhead can 
 ## How the encoder rounds the symbol size
 
 To compute the symbol size, the encoder divides the blob length by the number of source symbols in the message matrix and rounds up. It then rounds up again to the next multiple of the alignment that the encoding type requires. A blob whose natural symbol size is odd therefore gets the next even symbol size instead of an error. The encoder treats an empty blob as 1 byte long before it rounds. The encoder rejects a blob with `DataTooLargeError` only when the rounded symbol size does not fit in 16 bits.
+
+## What is a fully expanded sliver?
+
+A fully expanded sliver is the set of all $N$ symbols that the orthogonal encoding produces from the sliver. These include the source symbols and the repair symbols. The system encodes a primary sliver with the secondary encoding, and a secondary sliver with the primary encoding, to obtain them. The sliver hash is the Merkle root over these $N$ symbols.
+
+The same $N$ symbols act as the recovery symbols that other shards use to rebuild their slivers. Each recovery symbol carries a Merkle proof against the source sliver's hash in the metadata, so the receiving shard can verify it before decoding.
