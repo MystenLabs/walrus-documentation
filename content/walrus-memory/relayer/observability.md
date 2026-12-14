@@ -187,3 +187,9 @@ The relayer serves `/metrics` on its HTTP port, which the `PORT` environment var
 ## What Seal does in the relayer
 
 Seal is the encryption service that protects memory content. When the relayer stores a memory, it encrypts the content with Seal before uploading the blob to Walrus. During recall, it fetches the matching encrypted blobs from its ciphertext cache, or from Walrus on a cache miss, and decrypts them with Seal in batches. To decrypt, it uses the client's exported Seal session key when the request includes one, and otherwise falls back to the legacy delegate key. The Rust relayer makes these calls through its TypeScript sidecar, which is why Seal latency appears as the `sidecar / seal_encrypt` and `sidecar / seal_decrypt_batch` operations.
+
+## Sidecar metrics format
+
+The sidecar endpoints `/metrics/wallet` and `/metrics/uploads` return JSON objects, not Prometheus text exposition format. A standard Prometheus scrape job cannot read them directly. Instead, poll them with a custom check or an agent that parses JSON.
+
+In `/metrics/wallet`, the `wallet*Total` fields are counters that only increase, so compute deltas between polls. The other fields, such as memory and queued uploads, are point-in-time values. The response also includes wallet balance fields when the sidecar can fetch them. If the balance lookup fails, the sidecar logs a `wallet_balance_metrics_failed` warning and returns the snapshot without balance fields.
