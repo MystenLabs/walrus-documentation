@@ -98,3 +98,9 @@ If `result.results` contains the stored text, the full path works inside the Wor
 `waitForRememberJob` blocks the calling request while it polls the relayer for the job status. It makes the first poll immediately, then backs off with jitter around 1.5 s, growing toward 5 s. The default budget is 60 s. Against the production relayer, a single short fact takes 30–75s to finish, because the relayer accepts the job in about 1 s and spends the rest in the upload queue. Under upload congestion, the relayer keeps a job `running` for up to about 25 minutes.
 
 When the budget runs out, the call throws `MemWalRememberJobTimeoutError` (`name: "MemWalRememberJobTimeout"`, `status: 504`) with `lastStatus` and `serverError`. A wait timeout does not cancel the write or prove it failed. In a request handler, you can persist `job.job_id` and check it again later instead of blocking until the job finishes.
+
+## How to resume a remember job in a later request
+
+A later request can resume the job from its stored ID. Call `getRememberStatus` for a single status read, or call `waitForRememberJob` with the same job ID to keep waiting within that request's budget.
+
+Status reads use the delegate-key request budget, so space out checks instead of polling repeatedly. On a `429`, respect the server's retry delay, exposed as `retryAfterSeconds` when available. While the job is still running, do not send the text again under a new idempotency key, because that stores it twice.
