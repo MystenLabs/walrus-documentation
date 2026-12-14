@@ -136,13 +136,24 @@ With `--detail`, `walrus health` reports the following for each node:
 
 - Uptime
 - Current epoch
-- Node status, for example `Active` or `RecoveryInProgress`
+- Node status, for example `Active`, `Standby`, or `RecoveryInProgress`
 - Event progress: events persisted, events pending, and highest finished event index
 - Checkpoint downloading progress: latest checkpoint sequence number and estimated lag
 - Shard summary: owned shards and read-only shards
 - Owned shard status: counts of Ready, In transfer, In recovery, and Unknown shards
 
-A healthy node reports the `Active` status and the current epoch. A node with any other status responds to health checks but is not fully operational. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
+The node status is 1 of the following values:
+
+| Status | Meaning |
+|---|---|
+| `Active` | The node is a committee member and up to date with events. |
+| `Standby` | The node is up to date with events but is not a committee member. A node that holds no shards in the current epoch reports this status when it is healthy. |
+| `RecoverMetadata` | The node is in recovery mode and syncing metadata. |
+| `RecoveryCatchUp` | The node is in recovery mode and catching up with the chain. |
+| `RecoveryInProgress (EPOCH)` | The node is in recovery mode and recovering missing slivers. `EPOCH` is the epoch in which recovery started. |
+| `RecoveryCatchUpWithIncompleteHistory (first complete epoch: EPOCH, epoch at start: EPOCH)` | The node is in recovery mode and catching up with the chain, but its event history is incomplete because some event blobs expired. |
+
+A healthy committee member reports the `Active` status and the current epoch. A healthy node outside the committee reports `Standby`. A node in any of the recovery statuses responds to health checks but is still syncing. If a node is unreachable, the command returns an error. Without `--json`, the error shows the cause, for example a connection timeout, a DNS failure, or a refused connection. The `--json` output shows only a generic error message.
 
 ## What is the active set of storage nodes?
 

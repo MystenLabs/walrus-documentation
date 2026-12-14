@@ -1,7 +1,22 @@
 ---
 title: Manage Your Memory
 description: Browse, search, organize, renew, and delete the memories your Walrus Memory account holds, from the dashboard and through the SDK.
-keywords: [manage memory, browse, search, delete, namespace, epoch, renew, extend, dashboard, Walrus Memory, Walrus]
+keywords:
+  - manage memory
+  - browse
+  - search
+  - delete
+  - namespace
+  - epoch
+  - renew
+  - extend
+  - dashboard
+  - Walrus Memory
+  - Walrus
+  - recall
+  - distance
+  - blob
+  - memory space
 ---
 
 Your Walrus Memory account accumulates memories over time. See what you have stored, organize it with namespaces, renew memories before they expire, and delete the ones you no longer want, from the dashboard or through the SDK.

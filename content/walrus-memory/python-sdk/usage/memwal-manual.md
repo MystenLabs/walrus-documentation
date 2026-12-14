@@ -45,7 +45,7 @@ Use these when you want to control indexing or do your own vector math. For the 
 
 ## `embed`
 
-Compute the embedding vector for text without storing anything.
+Compute the embedding vector for text without storing anything. The relayer embeds with `openai/text-embedding-3-small`, so the vector has 1536 dimensions. A vector you pass to `remember_manual` must have the same length.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/python-sdk/usage/memwal-manual.md" target="_blank" className="code-source-link">Source: python-sdk/usage/memwal-manual.md</a>
 

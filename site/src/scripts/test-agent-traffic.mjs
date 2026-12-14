@@ -86,7 +86,12 @@ test('markdownPathFor maps a page route to the .md file the build writes beside 
   assert.equal(markdownPathFor('/img/logo.svg'), null);
 });
 
-const markdownFile = async () => new Response('# Started\n', { status: 200, headers: { 'content-type': 'text/plain', 'content-length': '11' } });
+// What fetch() hands the middleware for a compressed file: the body already
+// decoded, the headers still describing the compressed bytes.
+const markdownFile = async () => new Response('# Started\n', {
+  status: 200,
+  headers: { 'content-type': 'text/plain', 'content-encoding': 'br', 'content-length': '7' },
+});
 
 test('a client that asks for markdown gets the page as markdown, logged once as md', async () => {
   const { res, hits, fetches } = await run(
@@ -98,6 +103,9 @@ test('a client that asks for markdown gets the page as markdown, logged once as 
   assert.equal(res.headers.get('content-type'), 'text/markdown; charset=utf-8');
   assert.equal(res.headers.get('vary'), 'Accept');
   assert.equal(res.headers.get('x-markdown-tokens'), '3');
+  // The body is plain text, so it must not be labelled compressed or keep the compressed length.
+  assert.equal(res.headers.get('content-encoding'), null);
+  assert.equal(res.headers.get('content-length'), null);
   assert.equal(await res.text(), '# Started\n');
   const sub = fetches.find((f) => f.url.endsWith('.md'));
   assert.equal(sub.url, 'https://docs.wal.app/docs/usage/started.md');
