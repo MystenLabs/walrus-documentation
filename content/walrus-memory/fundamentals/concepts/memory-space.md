@@ -124,3 +124,7 @@ To isolate agents cryptographically, give each agent its own MemWal account ID a
 3. Load them from the environment at startup and pass them to `MemWal.create`. The `accountId` field is the MemWalAccount object ID on Sui, and `key` is the Ed25519 delegate private key in hex.
 
 Never hardcode an account ID copied from docs or another project. The relayer rejects a request unless its delegate key is registered in the account that `accountId` names.
+
+## How the default namespace resolves
+
+The fallback value is the literal lowercase string `default`, not an empty or null value. The TypeScript SDK resolves it with `this.namespace = config.namespace ?? "default";`, so a client created without `namespace` stores into and recalls from `default`. An empty string does not fall back. If you pass an empty `namespace` to `create(...)`, the SDK throws `namespace cannot be empty`. When a call reaches the relayer without a namespace, the relayer applies its own `default` namespace. For example, this happens when you start the MCP server without the `--namespace` flag or the `MEMWAL_NAMESPACE` environment variable.
