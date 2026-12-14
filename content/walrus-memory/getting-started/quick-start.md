@@ -211,3 +211,10 @@ Connect your Sui wallet at [memory.walrus.xyz](https://memory.walrus.xyz) (Mainn
 Save the private key somewhere secure, because the dashboard shows it only once. If you lose it, create a new delegate key from the dashboard. Your memories stay on your account. Use a delegate key in your application, never the owner wallet key.
 
 If Walrus Memory is useful to you, [a star on the GitHub repository](https://github.com/MystenLabs/MemWal) helps others find it.
+
+## What `recall()` returns when nothing matches
+
+When no stored memory matches your query, `recall()` still resolves without an error, and `result.results` is an empty array (`[]`). Use `result.total` to tell the cases apart:
+
+- **`total` is 0:** The account and namespace hold no memories yet. If you just called `remember()`, confirm that you waited for the job with `waitForRememberJob()` and that you use the same `namespace`.
+- **`total` is greater than 0 with empty `results`:** Memories exist, but none fall inside the `maxDistance` cutoff you passed. Raise or remove `maxDistance` to get the more distant hits.
