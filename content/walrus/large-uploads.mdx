@@ -54,7 +54,7 @@ Uploading files larger than 1 GiB might require adjustments to client configurat
 
 - Monitor upload throughput and adjust client parameters based on observed performance.
 
-## How do I use local tooling for upload observability?
+## Use local tooling for upload observability
 
 External publishers or managed upload paths might offer limited visibility into upload progress. Use local tooling when you need direct insight into what is happening during an upload.
 
@@ -80,7 +80,7 @@ Track the point of availability (PoA) for each blob. The PoA is the moment the a
 
 :::
 
-## How do I manage upload throughput?
+## Manage upload throughput
 
 Very high ingestion rates can temporarily reduce throughput if recovery processes accumulate on storage nodes. This behavior is similar to ingestion rate management in traditional cloud storage systems.
 
@@ -92,7 +92,7 @@ Very high ingestion rates can temporarily reduce throughput if recovery processe
 
 - For very large migrations (TiB or more), coordinate with the Walrus team through the [Walrus Discord](https://discord.gg/walrusprotocol) to plan the ingestion schedule.
 
-## How do I manage memory for concurrent uploads?
+## Manage memory for concurrent uploads
 
 Erasure coding and upload processing add memory overhead per blob. Running too many concurrent uploads without sufficient RAM can cause instability or failed uploads. Each upload requires approximately 4.5x the blob size in memory because erasure coding expands the data into redundant shards that the client must hold during encoding.
 
