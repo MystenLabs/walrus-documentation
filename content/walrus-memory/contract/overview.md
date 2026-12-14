@@ -63,7 +63,7 @@ For relayer setup and environment variable usage, see [Self-Hosting](/walrus-mem
 
 - **Ownership:** Who owns a Walrus Memory account
 - **Delegate keys:** Which Ed25519 keys are authorized to act through the relayer
-- **Seal access control:** Who can decrypt encrypted memories through `seal_approve`
+- **Seal access control:** Who can decrypt encrypted memories through `seal_approve`, which approves only the account owner or the holder of an authorized delegate key and denies any other caller with `ENoAccess` (error code 100)
 - **Account lifecycle:** Activation and deactivation (freeze and unfreeze)
 
 The contract does not store memory content. It only manages identity, permissions, and access control.
@@ -146,7 +146,7 @@ A struct stored inside `MemWalAccount.delegate_keys`:
 | `legacy_import_account(cap, registry, ...)`                      | Import one manifest-proven V1 account without an owner signature                                         |
 | `legacy_import_delegate_key(cap, registry, account, ...)`        | Hydrate one manifest-proven V1 delegate; duplicate imports are no-ops                                    |
 | `finalize_migration(admin, registry, clock, digest, expiry)`     | Permanently close imports after exact totals and fresh completion evidence                               |
-| `seal_approve(id, registry, account)`                            | Seal policy, authorizes owner or delegate key holder to decrypt                                         |
+| `seal_approve(id, registry, account)`                            | Seal policy, authorizes the account owner or a delegate key holder to decrypt, denied while the account is frozen |
 
 ## View functions
 

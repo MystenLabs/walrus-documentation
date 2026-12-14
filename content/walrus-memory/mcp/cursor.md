@@ -135,3 +135,11 @@ Cursor has no plugin CLI to list what loaded, so confirm the plugin from its log
 ## Node.js version requirements
 
 The patch-level Node.js minimums are intentional. Each one is the minimum security-patched release in its major line: 22.23.4+ within 22.x, 24.22.1+ within 24.x, or 26.12.1+ within 26.x. The package `engines` field describes API compatibility, not the minimum security patch. For details, see the [October 2026 Node.js security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
+
+## What is a namespace?
+
+A namespace is a separate space for memories inside your Walrus Memory account. Every recall runs inside one account and namespace, so the agent finds only the memories saved to that namespace. Without a configured namespace, memories go to the `default` namespace.
+
+Pin a namespace when you want to keep a client's memories in their own space, for example a `work` namespace. The agent can still pass an explicit `namespace` in a tool call, and that value always overrides the configured default. When you set both `--namespace` and `MEMWAL_NAMESPACE`, the CLI flag wins.
+
+Check the spelling carefully. A mistyped namespace reads as empty (0 memories) instead of raising an error, and it writes new memories into a separate bucket. Call `memwal_namespaces` to list every populated namespace on the account.

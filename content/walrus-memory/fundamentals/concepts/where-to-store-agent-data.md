@@ -103,10 +103,4 @@ Restore results also include `source_capped`, which is `true` when the sidecar's
 
 `total` counts only blobs inside the candidate fetch for that call. When you need an exact, unbounded count, query the chain directly for the `Blob` objects the address owns.
 
-## Owner-wide candidate cap for restore
-
-The sidecar computes the owner-wide candidate cap as `Math.max(1, Math.min(desiredMatches * 5, 100))`, where `desiredMatches` is the restore `limit`. The cap reaches its ceiling of 100 at a `limit` of 20 and above. Older relayers might omit `source_capped`, and the SDKs then default it to `false`. A `false` value from an older relayer therefore does not prove that the candidate fetch stayed under the cap.
-
-## Accepted range for the restore limit
-
-The relayer clamps `limit` to the range 1 to 100, so a value above 100 behaves as 100. The TypeScript SDK rejects a `limit` that is not a positive integer before it sends the request.
+The relayer clamps `limit` to 1 to 100, and the TypeScript SDK rejects a `limit` that is not a positive integer. Older relayers might omit `source_capped`, and the SDKs then report `false`, so a `false` from an older relayer does not prove the candidate fetch stayed under the cap.
