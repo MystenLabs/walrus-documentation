@@ -106,7 +106,7 @@ If the agent already has local memory, standing context, or session history, cop
 
 ## Managed relayer or self-hosted relayer?
 
-The managed relayer covers WAL storage fees and SUI gas through its server wallets and configured gas sponsor. You pay no gas or WAL for relayed writes and run no infrastructure. In exchange, the shared service applies usage limits and carries no service level agreement (SLA).
+The managed relayer covers WAL storage fees and SUI gas through its server wallets and configured gas sponsor. You pay no gas or WAL for relayed writes and run no infrastructure. Fee coverage might differ between the Production (Mainnet) and Staging (Testnet) endpoints. In exchange, the shared service applies usage limits and carries no service level agreement (SLA).
 
 A self-hosted relayer moves cost and operations to you:
 
