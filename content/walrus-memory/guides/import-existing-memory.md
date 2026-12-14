@@ -389,3 +389,7 @@ To recall the imported facts, point the client at the namespace that holds them.
   }
 }
 ```
+
+## Large memory files
+
+A Claude memory file body has the same `analyze` limit as a transcript. The server rejects `analyze` text over 64 KiB (65536 bytes). When a memory file body is longer than that after you remove the frontmatter, split it into chunks of about 60,000 bytes. Send each chunk through its own `analyze` or `memwal_analyze` call, and wait for one call to settle before you send the next. Each call keeps at most 20 facts, so a dense chunk can still drop facts past that cap.
