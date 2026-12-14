@@ -31,7 +31,8 @@ questions:
 answer: >-
   The indexer syncs account data into PostgreSQL so the relayer can resolve ownership
   without hitting the blockchain. Key tables include vector_entries (stores embeddings
-  linked to encrypted Walrus blobs), delegate_key_cache, accounts, and indexer_state.
+  linked to encrypted Walrus blobs), delegate_key_cache, accounts, and the indexer's
+  watermarks.
   Recall queries use pgvector's HNSW cosine distance index for fast similarity search.
 ---
 
@@ -39,7 +40,7 @@ The indexer syncs account data into PostgreSQL so the relayer can resolve owners
 
 ## What database tables does the indexer use?
 
-Both the relayer and the indexer connect to the same PostgreSQL instance (with the `pgvector` extension enabled). Migrations run automatically on boot.
+Both the relayer and the indexer connect to the same PostgreSQL instance (with the `pgvector` extension enabled). Migrations run automatically on boot. The relayer re-runs its migrations in order on every boot, but because each statement is idempotent, reapplying them leaves existing data unchanged.
 
 
 ### `vector_entries`
@@ -84,19 +85,21 @@ Populated by the indexer, maps owner addresses to their MemWalAccount object IDs
 | `owner` | `TEXT` (unique) | Owner's Sui address |
 | `created_at` | `TIMESTAMPTZ` | When this row was indexed |
 
-### `indexer_state`
+### `watermarks`
 
-A legacy table from the event-polling indexer, which stored its position in this table as an event cursor. The relayer's initial migration still creates it, but the current indexer does not write to it. Instead, the current indexer processes Sui checkpoints through the Sui checkpoint-ingestion framework and records its progress as a checkpoint watermark: a marker of the last checkpoint it processed, so it resumes from that point after a restart.
+The indexer runs on `sui-indexer-alt-framework`, which creates and owns this table. The table holds 1 row per indexer pipeline. The indexer has 2 pipelines, `accounts_v1` and `account_owner_deactivations_v1`.
 
 | Column | Type | Description |
 |--------|------|-------------|
-| `key` | `TEXT` (PK) | State key (for example, `"event_cursor"`) |
-| `value` | `TEXT` | JSON-serialized cursor (`txDigest` + `eventSeq`) |
+| `pipeline` | `TEXT` (PK) | Pipeline name (`accounts_v1` or `account_owner_deactivations_v1`) |
+| `checkpoint_hi_inclusive` | `BIGINT` | Highest checkpoint whose rows are all committed. The pipeline resumes at the next checkpoint. |
+
+The relayer's first migration also creates an `indexer_state` table. It belongs to the earlier event-polling indexer, and nothing reads or writes it now.
 
 ## Why does the indexer sync data to PostgreSQL?
 
 - **Constant-time account lookup**, the relayer checks `delegate_key_cache` and `accounts` instead of scanning the onchain registry
-- **Resumable ingestion**, the indexer records its checkpoint watermark, so it picks up where it left off after restarts without re-processing old checkpoints
+- **Resumable ingestion**, the indexer keeps its position in `watermarks`, in the same database, so it picks up where it left off after a restart or a database restore
 - **Reactive cleanup**, when Walrus returns 404 for an expired blob during recall, the relayer deletes the corresponding `vector_entries` rows automatically
 
 ## How does similarity search work?
@@ -122,3 +125,18 @@ The relayer fills `$4` from the request `limit`. The limit defaults to `10`, and
 ## Where migrations live
 
 No migrations table and no manual `sqlx migrate` step exist. The SQL files live in `services/server/migrations`. `VectorDb::new()` in `services/server/src/storage/db.rs` lists each file explicitly and embeds it through `include_str!`. Every listed file re-runs in order on every server boot against `DATABASE_URL`, so restarting the server reapplies them. Because each statement is idempotent and uses `IF NOT EXISTS`, `IF EXISTS`, or a guard query, reapplying a file leaves existing data unchanged. Any new migration file must follow the same pattern, because no migrations table records that a file already ran and the server reapplies the file on every boot. When a file fails, the server reports `Failed to run migration` with the file name.
+
+## Where the indexer stores its checkpoint watermark
+
+The indexer stores its checkpoint watermark in the `watermarks` table, in the same PostgreSQL database as the relayer. `sui-indexer-alt-framework` creates this table with its own migrations, tracked in `__diesel_schema_migrations`, so the relayer's migrations do not create it. The table holds 1 row per pipeline, `accounts_v1` and `account_owner_deactivations_v1`, keyed by the `pipeline` column. `checkpoint_hi_inclusive` holds the highest checkpoint whose rows the indexer has fully committed, and the indexer resumes at the next one. Each pipeline moves on its own, so the 2 rows can differ. Because `watermarks` lives in the same database, a whole-database `pg_dump` carries the indexer's position along with its rows.
+
+## How reactive cleanup deletes rows
+
+Reactive cleanup calls `delete_by_blob_id` in `services/server/src/storage/db.rs`. The delete matches `blob_id`, `owner`, and `namespace` together:
+
+```sql
+                DELETE FROM vector_entries
+                WHERE blob_id = $1 AND owner = $2 AND namespace = $3
+```
+
+It removes every row for that blob within the caller's owner and namespace, and never touches rows in another namespace, even when the owner and `blob_id` are identical. The same statement inserts each removed row into `memory_tombstones`. Cleanup is best-effort: the relayer logs errors, including the `blob_id`, `owner`, and `namespace`, and does not return them to the caller.
