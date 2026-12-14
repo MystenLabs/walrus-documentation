@@ -53,7 +53,7 @@ During this sunset period, you must:
 
 - Update applications or workflows as needed.
 
-## Immediate first steps 
+## What to do first
 
 1. Take note of the sunset window.
    - You have until March 19, 2026 of guaranteed read access through Tusky from the date of their shut down announcement.
@@ -67,7 +67,7 @@ During this sunset period, you must:
 
 3. Request your encryption keys from Tusky now if you use the [password protected keys they store](https://github.com/tusky-io/ts-sdk?tab=readme-ov-file#encryption).
 
-## Important note on encryption (applies to all migration options)
+## How encryption affects all migration options
 
 Tusky supports self-hosted keys and keys supplied by the user but [stored encrypted on Tusky and password protected](https://github.com/tusky-io/ts-sdk?tab=readme-ov-file#encryption). All encryption and decryption of blobs happens on the client side, and Tusky SDK handles it.
 
@@ -78,16 +78,18 @@ Based on your needs for data management going forward, you can choose to encrypt
 ## Migration option 1: Download from Tusky → decrypt → re-upload to Walrus
 
 1. Download your data from Tusky
-  - Use the Tusky app, HTTP API, or SDK for bulk export. [Refer to the Tusky documentation for more information](https://docs.tusky.io/tusky-shutdown/tusky-shutting-down-how-to-retrieve-your-data) or view the [video tutorial](https://www.youtube.com/watch?v=2cur04QKUCA).
+
+   Use the Tusky app, HTTP API, or SDK for bulk export. [Refer to the Tusky documentation for more information](https://docs.tusky.io/tusky-shutdown/tusky-shutting-down-how-to-retrieve-your-data) or view the [video tutorial](https://www.youtube.com/watch?v=2cur04QKUCA).
 
 2. Set up a Walrus client
-  - Install Walrus [CLI](/docs/walrus-client/storing-blobs) or [SDK](/docs/typescript-sdk/sdks), or use the [web API](/docs/http-api/storing-blobs). See [Get started](/docs/getting-started).
+
+   Install Walrus [CLI](/docs/walrus-client/storing-blobs) or [SDK](/docs/typescript-sdk/sdks), or use the [web API](/docs/http-api/storing-blobs). See [Get started](/docs/getting-started).
 
 3. Re-upload to Walrus
-  - Use the [CLI](/docs/walrus-client/storing-blobs), [SDK](/docs/typescript-sdk/sdks), or [web API](/docs/http-api/storing-blobs).
 
-  - For encryption, either:
-    - Use a third-party library (like [CryptoES](https://www.npmjs.com/package/crypto-es) or [Node’s Crypto Module](https://medium.com/@tony.infisical/guide-to-nodes-crypto-module-for-encryption-decryption-65c077176980) for symmetric key based encryption before upload. You can optionally use the keys that you might have retrieved from Tusky.
+   Use the [CLI](/docs/walrus-client/storing-blobs), [SDK](/docs/typescript-sdk/sdks), or [web API](/docs/http-api/storing-blobs).
+
+   For encryption, use a third-party library, like [CryptoES](https://www.npmjs.com/package/crypto-es) or [Node’s Crypto Module](https://medium.com/@tony.infisical/guide-to-nodes-crypto-module-for-encryption-decryption-65c077176980), for symmetric key based encryption before upload. You can optionally use the keys that you might have retrieved from Tusky.
 
 
 ## Migration option 2: Direct Walrus access through blob or quilt patch IDs
@@ -95,13 +97,16 @@ Based on your needs for data management going forward, you can choose to encrypt
 1. Extract blob or patch IDs and metadata from Tusky (through their app, API, or SDK).
 
 2. Fetch blobs or quilt patches directly from Walrus using:
-  - [Walrus CLI](/docs/walrus-client/storing-blobs)
-  - [Walrus HTTP API](/docs/http-api/storing-blobs)
-  - [Walrus SDKs](/docs/typescript-sdk/sdks)
-  - [Walrus Quilt](/docs/system-overview/quilt)
+   - [Walrus CLI](/docs/walrus-client/storing-blobs)
+   - [Walrus HTTP API](/docs/http-api/storing-blobs)
+   - [Walrus SDKs](/docs/typescript-sdk/sdks)
+   - [Walrus Quilt](/docs/system-overview/quilt)
+
+   To download a blob with the Walrus CLI, run `walrus read <BLOB_ID> --out <FILE>`. For quilts, use `walrus read-quilt`.
 
 3. Validate integrity and availability of the data.
-    - Blobs fetched directly from Walrus do not pass through the Tusky SDK, so unlike data downloaded from Tusky through SDK (which should already be decrypted), you must decrypt any encrypted data using encryption keys retrieved from Tusky. Make sure you request these **before** they shut down their service.
+
+   Blobs fetched directly from Walrus do not pass through the Tusky SDK, so unlike data downloaded from Tusky through SDK (which should already be decrypted), you must decrypt any encrypted data using encryption keys retrieved from Tusky. Make sure you request these **before** they shut down their service.
 
 4. Update your application or workflows to reference Walrus directly going forward.
 
@@ -118,30 +123,56 @@ More managed UX options are coming soon.
 :::
 
 1. Export data from Tusky
-  - Use the Tusky app, API, or SDK to download all required data.
-  - With your exported data in hand, evaluate and choose one of the options listed above.
-  - Based on your needs, confirm support for:
-    - Bulk uploads
-    - Large files
-    - Encryption
-    - Long-term maintenance and support
+
+   Use the Tusky app, API, or SDK to download all required data. With your exported data in hand, evaluate and choose one of the managed interfaces: Nami Cloud, Zark Lab, or Pawtato. Based on your needs, confirm support for:
+   - Bulk uploads
+   - Large files
+   - Encryption
+   - Long-term maintenance and support
 
 2. Re-upload data
-  - Upload data through the new interface (relevant UI, API, or SDK).
-  - Re-apply encryption and access controls as needed.
+
+   Upload data through the new interface (relevant UI, API, or SDK). Re-apply encryption and access controls as needed.
 
 3. Validate access and workflows
-  - Confirm reads, permissions, and any application integrations.
 
-## Validate data after re-upload
+   Confirm reads, permissions, and any application integrations.
+
+## How to validate data after re-upload
 
 For the syntax and options of each command in these steps, see the [Walrus CLI](/docs/walrus-client/storing-blobs) documentation.
 
 To validate a re-uploaded blob with the Walrus CLI:
 
-1. Compute the blob ID of your local file with `walrus blob-id <FILE>`. The CLI encodes the file to obtain its blob ID without uploading it. Compare this value with the blob ID that the store operation returns.
-2. Check the blob status with `walrus blob-status --file <FILE>` or `walrus blob-status --blob-id <BLOB_ID>`. The CLI queries storage nodes representing more than a third of the shards and returns the latest status that an onchain event verifies. Status requests to storage nodes time out after 1 second by default. To raise the limit, pass `--timeout`.
-3. Read the blob back with `walrus read <BLOB_ID> --out <FILE>` and compare the output with your original file. Without `--out`, the CLI prints the blob to stdout. For a stricter check, add `--strict-consistency-check`, which fully re-encodes the blob and checks the blob ID. This was the default before v1.37. The current default is faster and sufficient for most cases.
+1. Compute the blob ID of your local file. The CLI encodes the file to obtain its blob ID without uploading it. Compare this value with the blob ID that the store operation returns.
+
+   ```sh
+   $ walrus blob-id <FILE>
+   ```
+
+2. Check the blob status by file or by blob ID. The CLI queries storage nodes representing more than a third of the shards and returns the latest status that an onchain event verifies. Status requests to storage nodes time out after 1 second by default. To raise the limit, pass `--timeout`.
+
+   ```sh
+   $ walrus blob-status --file <FILE>
+   ```
+
+   ```sh
+   $ walrus blob-status --blob-id <BLOB_ID>
+   ```
+
+3. Read the blob back and compare the output with your original file. Without `--out`, the CLI prints the blob to stdout.
+
+   ```sh
+   $ walrus read <BLOB_ID> --out <FILE>
+   ```
+
+   For a stricter check, add `--strict-consistency-check` to fully re-encode the blob and check the blob ID:
+
+   ```sh
+   $ walrus read <BLOB_ID> --out <FILE> --strict-consistency-check
+   ```
+
+   This was the default before v1.37. The current default is faster and sufficient for most cases.
 
 For quilts, use `walrus read-quilt` to fetch the patches into a directory and compare them with your source files. For more on quilts and patches, see [Walrus Quilt](/docs/system-overview/quilt).
 
