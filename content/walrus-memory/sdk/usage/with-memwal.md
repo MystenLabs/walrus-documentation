@@ -114,3 +114,7 @@ The middleware builds on 2 SDK methods that you can call yourself: `recall()` to
 - `requestTimeoutMs`: deadline in milliseconds for a single relayer request. The default is `30000`. `analyze` and `restore` use their own larger deadline instead.
 - `recallTimeoutMs`: deadline in milliseconds for the `/api/recall` request. The default is `15000`.
 - `preflightTimeoutMs`: deadline in milliseconds for each preflight fetch and Seal session build. The default is `5000`.
+
+## What is a Seal session?
+
+The Seal session that `preflightTimeoutMs` bounds is a Seal `SessionKey`. The SDK sends it to the relayer in the `x-seal-session` header, and the relayer uses it for Seal decrypt operations. It replaces the legacy `x-delegate-key` header, which carries the delegate private key itself. Building a Seal session contacts Sui, so the SDK gives that step its own deadline.
