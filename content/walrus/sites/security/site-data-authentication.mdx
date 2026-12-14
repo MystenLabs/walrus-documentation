@@ -58,9 +58,7 @@ When a visitor requests a resource through a [portal](/docs/sites/portals/mainne
 3. Computes the SHA-256 hash of the data it received
 4. Compares the computed hash against the hash stored on Sui
 
-If the hashes match, the portal serves the content to the visitor. If the hashes do not match, the portal displays the following warning page instead of serving potentially tampered content:
-
-![Hash mismatch warning page](./images/walrus-sites-hash-mismatch.png)
+If the hashes match, the portal serves the content to the visitor. If the hashes do not match, the portal displays a warning page instead of serving potentially tampered content.
 
 This mechanism protects against a class of attacks where a malicious aggregator or caching layer intercepts a blob and substitutes different content before returning it to the portal.
 
