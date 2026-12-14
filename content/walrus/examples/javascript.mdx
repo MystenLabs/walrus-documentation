@@ -99,7 +99,7 @@ The following example reads Walrus system state on Sui instead of blob data. The
 
 ## Default storage duration
 
-If you omit `epochs`, the publisher fills in the default of 1 when it parses the query parameters of the store request. The value counts epochs ahead of the current one, and the resulting end epoch is exclusive, so the default stores the blob only until the end of the current epoch.
+If you omit `epochs`, the publisher fills in the default of 1 when it parses the query parameters of the store request. The resulting end epoch is exclusive. To see when storage of your blob ends, check the `endEpoch` field of the store response.
 
 ## What is an upload relay?
 
@@ -125,3 +125,14 @@ A store request to a publisher that doesn't require JWT authentication returns o
 - `504`: The publisher timed out waiting for storage node confirmations. Retry the request.
 
 Most error responses carry a JSON body with an `error` object that holds `code`, `status`, `message`, and a `details` list whose `ErrorInfo` entry has a machine-readable `reason`, such as `INSUFFICIENT_CONFIRMATIONS`. The `413` and `429` responses, a `400` for a query parameter that can't be parsed, and a `500` from the request middleware carry plain text instead. Read the body with `response.text()`, then parse it as JSON only if it starts with `{`.
+
+## How do you store a blob through an upload relay?
+
+An upload relay does not perform any onchain operation. To store a blob through a relay, the client:
+
+1. Encodes the blob locally and registers it on Sui.
+2. Sends the blob to the relay in an HTTP POST request to the `/v1/blob-upload-relay` endpoint.
+3. Receives the storage confirmation certificate that the relay collects from the storage nodes.
+4. Uses the certificate to certify the blob on Sui.
+
+The registration and certification steps are Sui transactions, so plain `fetch` calls cannot complete them alone. The TypeScript SDK builds these transactions for you: in its `writeFilesFlow`, `flow.register()` returns the registration transaction and `flow.certify()` returns the certification transaction, which your wallet signs and executes. See [Walrus Relay](/docs/examples/walrus-relay) for an annotated app that uses this flow.
