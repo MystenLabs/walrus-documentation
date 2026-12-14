@@ -79,7 +79,7 @@ To check whether a blob is still live, read `certified_epoch`, which stays `none
 
 ## How do I manage the blob lifecycle?
 
-The `walrus::system` module exposes lifecycle functions on the shared `System` object:
+The `walrus::system` module exposes lifecycle functions on the shared `System` object. The following list shows simplified call forms, not full function signatures. For exact parameter types and return types, see the `walrus::system` source in the Walrus repository:
 
 - `extend_blob(system, blob, extended_epochs, payment)` extends the blob's storage by `extended_epochs` epochs and draws the storage fee from a `Coin<WAL>`.
 - `extend_blob_with_resource(system, blob, extension)` extends a certified, unexpired blob with a `Storage` resource you already own. The resource must have the same storage size as the blob's storage and must start in the epoch where the blob's storage ends.
@@ -138,3 +138,7 @@ Besides registering a new blob, you can use a `Storage` resource in these ways:
 - Pass it to `create_storage_pool_with_storage` in `walrus::system` to create a `StoragePool` backed by that reservation.
 - Call `split_by_epoch` to split it into 2 resources at a given epoch, or `split_by_size` to split off part of its size.
 - Call `destroy` to delete the `Storage` object when you no longer need it.
+
+## How is the write fee calculated?
+
+One storage unit is `1_024 * 1_024` bytes, the value of the `BYTES_PER_UNIT_SIZE` constant. To get the number of storage units for a blob, divide its encoded size in bytes by `BYTES_PER_UNIT_SIZE` and round up to the next whole unit. The write fee is that number of storage units multiplied by the system's `write_price_per_unit_size`. Unlike the storage price, the write fee does not depend on the number of epochs.
