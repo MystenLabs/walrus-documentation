@@ -1,7 +1,7 @@
 ---
 title: "JSON API Reference"
 description: "The Oyster JSON API reference covers the base URL, Bearer token authentication, error responses, status codes, and cursor-based pagination."
-keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination, InsufficientBalance, CapExceeded ]
+keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination, InsufficientBalance, CapExceeded, cursor-based pagination, 402 Payment Required, 412 Precondition Failed ]
 ---
 
 Oyster serves the JSON API under `/api/v1/`. All requests and responses
@@ -75,7 +75,8 @@ appear once here, and per-route docs link back.
 - **`InsufficientBalance` (402)**: the Pearl-derived wallet
   doesn't hold enough WAL or SUI to fund the onchain action.
   Body carries a `funding_required: { wal_frost, sui_mist }`
-  block (both decimal strings). Currently fires on
+  block (both decimal strings in base token units; see
+  [WAL and SUI amount units](#wal-and-sui-amount-units)). Currently fires on
   `PUT /buckets/{bucket}/blobs/{key}` (see
   [Store Blob](blobs.mdx#store-blob)) and
   `DELETE /buckets/{bucket}/blobs/{key}` (see
@@ -141,6 +142,10 @@ curl -s -H "Authorization: Bearer $API_KEY" \
 curl -s -H "Authorization: Bearer $API_KEY" \
   "$OYSTER_URL/api/v1/buckets?limit=10&cursor=eyJjcmVhdGVk..." | jq
 ```
+
+The first request returns a body in the response format of this section.
+Copy its `next_cursor` value (shortened in the example to `eyJjcmVhdGVk...`)
+into the `cursor` parameter of the second request.
 
 ## Where is the interactive documentation? {#interactive-documentation}
 
