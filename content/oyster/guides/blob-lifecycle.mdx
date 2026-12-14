@@ -279,3 +279,15 @@ Walrus cannot extend storage after its end epoch passes. When the worker claims 
 ## Extension worker metrics endpoint
 
 `OYSTER_EXTENSION_METRICS_BIND_ADDR` defaults to `0.0.0.0:50053`. Set it to change the address where the extension worker serves its Prometheus metrics. The worker's endpoint is separate from the HTTP API's listen address (`BIND_ADDR`, default `0.0.0.0:3000`), so point your Prometheus scrape configuration at the worker's address.
+
+## Uncertified blobs after a failed upload
+
+A `502` on `PUT` can leave a `PooledBlob` registered but uncertified onchain. Walrus does not serve it, and it holds pool capacity until you certify or delete it. A later `PUT` of the same content finishes the upload for that object.
+
+For blobs nobody re-uploads, run `oysterd blobs repair`. It takes candidates from `blobs` rows that reference a `PooledBlob` but have no `certified_epoch`. It also takes them from `--ids-file`, a list of `PooledBlob` object IDs that reaches orphans with no row. For each candidate, the tool:
+
+- Stamps `certified_epoch` when the blob is already certified.
+- Requests a confirmation certificate from the storage nodes without re-uploading, then certifies the blob.
+- Reports `UNRECOVERABLE` when no certificate is available. With `--delete-unrecoverable`, it deletes the `PooledBlob`, returns its capacity to the pool, removes the rows, and prints the keys so you can ask the customer to re-upload.
+
+Every step is idempotent. `--dry-run` reports the outcome for each candidate without submitting anything.
