@@ -80,3 +80,18 @@ The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version
 Delegate keys stay registered while the account is frozen, and the owner can still remove compromised keys. Because deactivation increments the counter, no key holder can obtain a Seal key for the new counter until the owner reactivates the account. This protects memories written during the freeze. Reactivation does not increment the counter again: every key that is still a delegate is authorized for the current counter. To cut off a delegate permanently, remove its key, which also increments the counter.
 
 Rotation is forward-only. Memories written under an older counter stay readable with the older key by any delegate authorized at that time. To retract that access, re-encrypt those memories.
+
+## Encode the owner address in the Seal key ID
+
+The owner segment of the Seal key ID is the hex encoding of the owner's 32 raw address bytes, with no `0x` prefix. On the Move side, `seal_approve` compares the same 32 bytes in raw form.
+
+Normalize the address to its full 32-byte form before you strip `0x`. A short-form address such as `0x1` hex-decodes to fewer than 32 bytes. The onchain suffix check then fails, and the ciphertext becomes permanently undecryptable even though encryption reports success.
+
+The server's `buildSealEncryptId` helper normalizes the owner, strips the prefix, and appends the counter:
+
+```ts
+export function buildSealEncryptId(owner: string, counter: bigint): string {
+  const ownerHex = normalizeSuiAddress(owner).slice(2);
+  return `${ownerHex}${toHex(bcs.u64().serialize(counter).toBytes())}`;
+}
+```
