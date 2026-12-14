@@ -181,13 +181,8 @@ The migration imports existing V1 accounts and their delegate keys into the curr
 3. The worker calls `legacy_import_account` and `legacy_import_delegate_key`, then burns its `MigrationCap`.
 4. The `AdminCap` holder calls `finalize_migration`, which closes imports and makes any surviving `MigrationCap` inert.
 
-Until finalization, account owners cannot call `create_account` or `deactivate_account`. Both abort with `EMigrationInProgress`.
+Until finalization, `create_account`, `add_delegate_key`, `remove_delegate_key`, `deactivate_account`, and `reactivate_account` abort with `EMigrationInProgress`.
 
 ## Frozen account behavior
 
-While an account is frozen and not quarantined:
-
-- `remove_delegate_key` succeeds, so the owner can still revoke compromised keys.
-- `add_delegate_key` rejects new delegate keys.
-- `seal_approve` aborts with `EAccountDeactivated`, so neither the owner nor any delegate can decrypt.
-- `deactivate_account` aborts with `EAccountDeactivated`, which prevents spurious `AccountDeactivated` events.
+For what a frozen account denies and allows, see [Which entry functions does the contract expose?](#which-entry-functions-does-the-contract-expose). A second `deactivate_account` call on a frozen account aborts with `EAccountDeactivated`, so the owner cannot trigger a duplicate `AccountDeactivated` event.
