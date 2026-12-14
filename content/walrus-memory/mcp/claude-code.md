@@ -235,3 +235,11 @@ Walrus Memory stores your memories as encrypted blobs on Walrus and records your
 The one thing that stays local is the delegate key, a key pair your account authorizes to read and write memory on your behalf. A new installation starts without it. Sign in with the same wallet: your account decrypts its memories with any delegate key it registers, so a new key reads the memories you wrote with the old one. You do not need to recover the old key.
 
 Losing a delegate key does not lose your memories. If someone else might hold a key you lost, remove that key from your account on the dashboard so it can no longer act on your behalf.
+
+## How to turn automatic memory on or off
+
+Automatic memory controls whether the agent saves durable facts you did not ask it to save. The agent always stores facts you explicitly ask it to save. Answer this in a terminal, not in chat.
+
+When you sign in from a terminal with `memwal-mcp login`, it asks whether to turn automatic memory on. On a new install, the agent saves nothing unprompted until you answer. To set or change the answer at any time, run `memwal-mcp auto-save on` or `memwal-mcp auto-save off`.
+
+The answer lives in `settings.json` in `~/.memwal`, or in `MEMWAL_CREDS_DIR` when you set it. That location is outside every repository, so a project cannot turn automatic memory on for you.

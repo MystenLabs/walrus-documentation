@@ -57,7 +57,7 @@ The app runs on [localhost:3002](http://localhost:3002).
 
 ## How does zkLogin sign-in work in Noter?
 
-Noter signs users in through Enoki zkLogin, which runs client-side in `app/components/enoki-login-card.tsx` and `sui-providers.tsx`. The Enoki wallet only gives the app a Sui address. To prove control of that address, the client signs a server-issued, single-use challenge, and the server verifies the signature against the address. Noter stores each challenge in Redis and removes it at verification, so nobody can replay a captured signature. On success, the app registers or looks up the user by Sui address and creates a session in the `wallet_sessions` table with `walletType = "enoki"`.
+Noter signs users in through Enoki zkLogin, which runs client-side in `app/components/enoki-login-card.tsx` and `sui-providers.tsx`. The Enoki wallet only gives the app a Sui address. To prove control of that address, the client signs a server-issued, single-use challenge with its zkLogin key, and the server verifies the signature against the address. Noter stores each challenge in Redis and removes it at verification, so nobody can replay a captured signature. On success, the app registers or looks up the user by Sui address and creates a session in the `wallet_sessions` table with `walletType = "enoki"`.
 
 The auth tRPC router (`package/feature/auth/api/route.ts`) also supports sign-in with a Sui wallet (`connectWallet`) and manual login with a delegate private key and account ID (`connectDelegateKey`).
 
@@ -90,6 +90,6 @@ Noter reads its Enoki zkLogin configuration from these variables:
 - `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`
 - `NEXT_PUBLIC_MEMWAL_SERVER_URL`, which defaults to `http://localhost:9000`
 
-## What happens when memory extraction fails
+## What happens when memory extraction fails?
 
 Memory extraction does not decide whether Noter saves a note. The editor autosaves the note content and plain text through the `note.update` mutation, debounced by 3 seconds, separately from memory detection. The `detectMemories` mutation reads a note that already exists in the database and returns memory data for the client to insert as Lexical nodes. When `extractMemories` fails and returns an empty array, `detectMemoriesForLexical` also returns an empty array. The note stays saved and gains no memory nodes.
