@@ -64,7 +64,7 @@ Add the server to `~/.config/opencode/opencode.json` as a local (stdio) MCP serv
 }
 ```
 
-To pin a default namespace, add an `environment` block with `MEMWAL_NAMESPACE` to the `memwal` server entry in `opencode.json`:
+To pin a default namespace, set a `MEMWAL_NAMESPACE` environment variable on the `memwal` server entry in `opencode.json`. The following example uses an `environment` block. Confirm in the OpenCode MCP configuration documentation which key your OpenCode version reads for environment variables.
 
 ```json
 {
