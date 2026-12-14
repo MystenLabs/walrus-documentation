@@ -89,3 +89,7 @@ Noter reads its Enoki zkLogin configuration from these variables:
 - `NEXT_PUBLIC_MEMWAL_PACKAGE_ID`
 - `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`
 - `NEXT_PUBLIC_MEMWAL_SERVER_URL`, which defaults to `http://localhost:9000`
+
+## What happens when memory extraction fails?
+
+Memory extraction does not decide whether Noter saves a note. The editor autosaves the note content and plain text through the `note.update` mutation, debounced by 3 seconds, separately from memory detection. The `detectMemories` mutation reads a note that already exists in the database and returns memory data for the client to insert as Lexical nodes. When `extractMemories` fails and returns an empty array, `detectMemoriesForLexical` also returns an empty array. The note stays saved and gains no memory nodes.
