@@ -125,7 +125,7 @@ Disconnecting takes two steps, because removing the connector does not remove th
 
 ### Remove the connector in Claude
 
-This stops Claude from using it. Claude's documentation does not say whether removal also calls the relayer's revoke endpoint, so do not rely on removal alone to end the grant. On the relayer side, revoking a refresh token ends the whole grant and every access token the relayer issued under it, while revoking an access token ends only that token.
+This stops Claude from using it. Whether removal also calls the relayer's revoke endpoint depends on Claude's client, so do not rely on removal alone to end the grant. On the relayer side, revoking a refresh token ends the whole grant and every access token the relayer issued under it, while revoking an access token ends only that token.
 
 ### Remove the delegate key in the dashboard
 
