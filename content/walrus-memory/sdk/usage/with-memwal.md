@@ -94,3 +94,23 @@ Beyond the `MemWalConfig` fields, `withMemWal` accepts `maxMemories`, `autoSave`
 - `autoSave`: turns saving after generation on or off. The default is `true`.
 
 To choose exactly which text the app stores or how it filters recall results, call the SDK methods directly instead of relying on the middleware.
+
+## Debug logging
+
+When `debug` is `true`, the middleware logs through `console.warn` with a `[Walrus Memory]` prefix: the number of relevant memories when a recall finds any, and each failed auto-save. The default is `false`. Recall failures are logged whether or not `debug` is on.
+
+## Direct SDK methods
+
+The middleware builds on 2 SDK methods that you can call yourself: `recall()` to fetch memories before generation, and `analyze()` to extract and save facts from text you choose. For the manual methods and `analyze()`, see [Advanced Usage](/walrus-memory/sdk/advanced-usage).
+
+## `MemWalConfig` fields accepted by `withMemWal`
+
+`withMemWal` passes these `MemWalConfig` fields to the underlying client:
+
+- `key` (required): Ed25519 delegate private key, as hex (with or without `0x`), a Sui `suiprivkey1...` bech32 string, or raw bytes.
+- `accountId` (required): Walrus Memory account object ID on Sui.
+- `serverUrl`: relayer URL. The default is `https://relayer.memory.walrus.xyz`.
+- `namespace`: default namespace for memory isolation. The default is `"default"`.
+- `requestTimeoutMs`: deadline in milliseconds for a single relayer request. The default is `30000`. `analyze` and `restore` use their own larger deadline instead.
+- `recallTimeoutMs`: deadline in milliseconds for the `/api/recall` request. The default is `15000`.
+- `preflightTimeoutMs`: deadline in milliseconds for each preflight fetch and Seal session build. The default is `5000`.

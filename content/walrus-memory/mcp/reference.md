@@ -541,7 +541,7 @@ Set `MEMWAL_MCP_DEBUG=1` in the client's MCP server config `env` block (or in yo
 
 ## How long does `memwal_remember` wait? {#remember-wait-time}
 
-`MEMWAL_MCP_REMEMBER_WAIT_MS` sets how long `memwal_remember` waits for the Walrus write to finish before it replies. The default is 0: the tool returns at accept with a `job_id`, before the memory is stored. You can raise the value up to the tool's `MAX_REMEMBER_WAIT_MS` cap. The stdio package gives `memwal_remember` a 90_000 ms deadline to match that cap. Setting `MEMWAL_MCP_REMEMBER_WAIT_MS=90000` makes the tool wait for `blob_id`. This requires a client that raises the 60s `tools/call` ceiling.
+`MEMWAL_MCP_REMEMBER_WAIT_MS` sets how long `memwal_remember` waits for the Walrus write to finish before it replies, in milliseconds. The default is 0: the tool returns at accept with a `job_id`, before the memory is stored. You can raise the value up to the tool's `MAX_REMEMBER_WAIT_MS` cap of `90_000` (90 seconds). The server clamps a larger value to `90_000` and logs `remember.wait_budget_clamped`. A negative or non-numeric value falls back to the default of 0 and logs `remember.wait_budget_invalid`. The stdio package gives `memwal_remember` a 90_000 ms deadline to match that cap. Setting `MEMWAL_MCP_REMEMBER_WAIT_MS=90000` makes the tool wait for `blob_id`. This requires a client that raises the 60s `tools/call` ceiling.
 
 ## Settle a remember job with `memwal_remember_status`
 

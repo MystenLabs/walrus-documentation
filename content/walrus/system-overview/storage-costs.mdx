@@ -302,3 +302,16 @@ You can register or certify multiple blobs in a single Sui PTB to reduce latency
 Each stored blob creates a small Sui object. Once a blob expires, burn the object to reclaim most of its Sui storage cost through a [storage rebate](https://docs.sui.io/concepts/sui-architecture/sui-storage#storage-rebates). Burning the object does not delete the blob data on Walrus.
 
 If you no longer need lifecycle operations (extending lifetime, deleting, or adding attributes), burn the blob object through the CLI or a smart contract call to save on Sui storage costs. Depending on the relative costs of SUI and WAL, it might be cheaper to burn a long-lived blob object and re-register and re-certify it near expiration than to hold the object for the full duration.
+
+## How to read `walrus store --dry-run` output
+
+`walrus store --dry-run` prints these fields for each file without submitting any transaction:
+
+- **Path:** The file you passed to the command.
+- **Blob ID:** The ID the blob gets when you store it.
+- **Encoding type:** The encoding the client uses for the blob.
+- **Unencoded size:** The size of your original file.
+- **Encoded size (including replicated metadata):** The size that storage costs are based on. This single figure already combines the erasure-coding overhead and the per-blob metadata.
+- **Cost to store as new blob (excluding gas):** The WAL cost to buy new storage for the requested number of epochs plus the one-time upload fee, both computed from the encoded size. A real store can cost less if it reuses storage resources that your wallet already owns.
+
+The dry run does not estimate SUI gas. It reports the storage fee and the upload fee as one figure, and it does not split the encoded size into coding overhead and metadata.

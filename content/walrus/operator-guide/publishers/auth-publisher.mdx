@@ -99,7 +99,7 @@ Configure the publisher at startup using the following command line arguments:
 
 - `--jwt-decode-secret`: The secret key used to verify JWT signatures. If set, the publisher only stores blobs with valid JWTs.
 - `--jwt-algorithm`: The algorithm used for JWT verification (defaults to HS256).
-- `--jwt-expiring-sec`: Duration in seconds after which the JWT is considered expired. When set to a value greater than 0, the publisher requires both the `iat` and `exp` claims and accepts a token only when `exp - iat` equals exactly this value.
+- `--jwt-expiring-sec`: Duration in seconds after which the JWT is considered expired. When set to a value greater than 0, the publisher accepts a token only when `exp - iat` equals exactly this value. A token without an `iat` claim is checked as if `iat` were 0, so it fails the check unless `exp` equals the configured value.
 - `--jwt-verify-upload`: Enables verification of upload parameters against JWT claims.
 
 ### Set the JWT decode secret
@@ -135,8 +135,8 @@ The publisher supports replay suppression to prevent the malicious reuse of JWT 
 
 Replay suppression supports the following configuration parameters:
 
-- `--jwt-cache-size`: The maximum size of the JWT cache of the publisher, where the `jti` JWT IDs of used JWTs are kept until their expiration. This is a hard upper bound on the number of entries in the cache, after which additional requests to store are rejected. This hard bound prevents denial-of-service (DoS) attacks on the publisher through the cache.
-- `--jwt-cache-refresh-interval`: The interval (in seconds) after which the cache is refreshed and expired JWTs are removed (possibly creating space for additional JWTs).
+- `--jwt-cache-size`: The maximum size of the JWT cache of the publisher, where the `jti` JWT IDs of used JWTs are kept until their expiration. This is a hard upper bound on the number of entries in the cache, after which additional requests to store are rejected. This hard bound prevents denial-of-service (DoS) attacks on the publisher through the cache. The default is 10,000 entries.
+- `--jwt-cache-refresh-interval`: The interval after which the cache is refreshed and expired JWTs are removed, as a duration such as `5s` or `1m`. The default is `5s`.
 
 ## Work with JWTs
 
@@ -149,7 +149,7 @@ The current authenticated publisher implementation does not provide a way to gen
 
 ### Optional fields
 
-- `iat` (issued at): Timestamp when the token was issued. Required when the publisher runs with `--jwt-expiring-sec` greater than 0, because the publisher checks that `exp - iat` equals that value.
+- `iat` (issued at): Timestamp when the token was issued. Set it when the publisher runs with `--jwt-expiring-sec` greater than 0. The publisher checks that `exp - iat` equals that value and treats a missing `iat` as 0.
 - `send_object_to`: Optional Sui address where the newly created `Blob` object should be sent.
 - `epochs`: Optional exact number of epochs the blob should be stored for.
 - `max_epochs`: Optional maximum number of epochs the blob can be stored for.
@@ -195,4 +195,4 @@ let jwt = encode(&Header::default(), &claim, &encode_key).expect("a valid claim 
 
 ## Expiration duration check
 
-The configured expiration duration is a whole number of seconds. The publisher compares it with the difference between the `exp` and `iat` claims using an exact integer comparison, without tolerance or rounding. If the difference is off by even 1 second, the publisher logs an error and rejects the token. Set `iat` and `exp` from the same clock reading when you issue a token, and add exactly the configured number of seconds to compute `exp`.
+The configured expiration duration is a whole number of seconds. The publisher compares it with the difference between the `exp` and `iat` claims using an exact integer comparison, without tolerance or rounding. If the difference is off by even 1 second, the check fails. Set `iat` and `exp` from the same clock reading when you issue a token, and add exactly the configured number of seconds to compute `exp`. The publisher rejects the request with HTTP 400 and the error reason `INVALID_EXPIRATION`, and logs `expiring_sec does not match the difference between exp and iat` with the `exp`, `iat`, and `expiring_sec` values. The check runs only when `--jwt-expiring-sec` is set to a nonzero value.
