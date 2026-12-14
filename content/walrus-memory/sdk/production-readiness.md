@@ -237,3 +237,18 @@ From 0.1.11, for `remember`, `rememberAsync`, and `rememberAndWait`, you can pas
 - [MemWalManual](/walrus-memory/sdk/usage/memwal-manual): client-managed encryption and key custody
 - [Troubleshooting](/walrus-memory/troubleshooting/overview): auth, timeout, and read-after-write symptoms
 - [Public relayer](/walrus-memory/relayer/public-relayer): managed Mainnet and Testnet endpoints
+
+## Create the client
+
+`MemWal.create` returns the client, so you assign its result directly without `await`. The asynchronous methods on that client are the calls you await, such as `health()`, `remember()`, and `waitForRememberJob()`:
+
+```ts
+const memwal = MemWal.create({
+  key: process.env.MEMWAL_PRIVATE_KEY!,
+  accountId: process.env.MEMWAL_ACCOUNT_ID!,
+  serverUrl: process.env.MEMWAL_SERVER_URL,
+  namespace: "demo",
+});
+
+await memwal.health();
+```
