@@ -139,3 +139,14 @@ The relayer caches each successful delegate key verification for up to 30 second
 - The account is active. If you deactivate the account, the policy denies all Seal access.
 
 Delegate authorization is account-wide. A namespace changes the Seal identity, but it does not stop another delegate on the same account from requesting that key.
+
+## Where do you get the registry ID?
+
+The `registryId` parameter is the object ID of the shared onchain `AccountRegistry` for your Walrus Memory deployment. Like `packageId`, its value depends on the network you target. For the network-specific values, see the Contract Overview page.
+
+Browser apps usually read the registry ID from a build-time public variable instead of hard-coding it:
+
+- `VITE_MEMWAL_REGISTRY_ID`: Onchain registry object ID for a Vite app build
+- `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`: Onchain registry object ID for a Next.js app build
+
+The registry ID is a public value, so it is safe to expose in a browser build. Do not reuse the relayer's server variable `MEMWAL_REGISTRY_ID` for this purpose.
