@@ -358,3 +358,13 @@ The API returns `AUTH_TOKEN_EXPIRED` for expired tokens, and also for malformed 
 The submit endpoint returns `RPC_UNAVAILABLE` (HTTP 503) when transaction execution on Sui returns a timeout, a rate-limit response, or another outcome whose onchain result is unknown. The API deliberately leaves the batch in `executing` because it cannot yet tell whether the deletion landed.
 
 When submit reaches execution and returns this code, poll `GET /api/security-deletions/{batchId}` rather than preparing a replacement batch for the same blobs. A server-side reconciler confirms the transaction digest and then finalizes or releases the batch. A batch that is executing or terminal answers further submit calls with `BATCH_ALREADY_RESOLVED`.
+
+## Filter blobs by state
+
+The `state` query parameter on `GET /api/security-deletable-blobs` defaults to `deletable`. Pass one or more comma-separated values from this list:
+
+```text
+deletable,deleting,deleted,deleted_external,not_owner,expired
+```
+
+The `counts` object in each response always covers all states for the authenticated owner, regardless of the current filter. You can use it to check how many blobs are in each state without paging through every state.
