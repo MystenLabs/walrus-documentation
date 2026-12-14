@@ -102,7 +102,7 @@ You can specify whether a newly stored blob is deletable or permanent through th
 - **Permanent:** The blob remains available until its expiry epoch. Not even the uploader can delete it beforehand.
 - **Deletable:** The blob can be deleted at any point during its lifetime by the owner of the corresponding Sui object. See [deletable blobs](/docs/walrus-client/managing-blobs#how-to-delete-blobs) for more details.
 
-Newly stored blobs are deletable by default. To make sure no one can delete a blob before its expiry epoch, pass the `--permanent` option.
+Newly stored blobs are deletable by default starting with Walrus `v1.33`. Earlier releases store blobs as permanent by default. To make sure no one can delete a blob before its expiry epoch, pass the `--permanent` option.
 
 ## Automatic optimizations
 
@@ -167,3 +167,7 @@ When the upload relay is unreachable or misbehaves, the store fails with one of 
 - `upload relay error: blob ID mismatch in update relay response`: the relay responds for a different blob ID than the one you stored.
 
 The tip configuration, tip payment, and request errors end with the underlying cause reported by the HTTP client or the Sui client. The blob ID mismatch error ends with the expected and the returned blob IDs.
+
+## How do I preview the storage cost with a dry run?
+
+To preview the cost before you pay, add `--dry-run` to `walrus store` or `walrus store-quilt`. A dry run performs no onchain actions. For `walrus store`, it reports the blob ID, the unencoded size, the encoded size, the storage cost, and the encoding type for each file. For `walrus store-quilt`, it reports these values for the single quilt blob, plus the quilt index. A dry run assumes `--force`. It does not check whether the blob is already stored, so it does not account for reusing existing blobs or storage resources. For what each field means, see [How to read `walrus store --dry-run` output](/docs/system-overview/storage-costs#how-to-read-walrus-store---dry-run-output).
