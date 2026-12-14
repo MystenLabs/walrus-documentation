@@ -253,3 +253,17 @@ During an epoch, a correct storage node challenges all shards to provide symbols
 - The challenge and response communication uses authentication.
 
 Challenges provide reassurance that the storage node can actually recover shard data in a probabilistic manner, preventing storage nodes from receiving payment without any evidence they can retrieve shard data. The sequential nature of the challenge and a reasonable timeout also ensure that the process is timely.
+
+## Which blob attributes does an aggregator return as headers?
+
+When you read a blob through the `/v1/blobs/by-object-id/{blob_object_id}` aggregator endpoint, the aggregator copies a blob attribute into a response header only if 2 conditions hold: the attribute name is in the aggregator's allow-list, and it is present in the `BlobAttribute` of the requested blob. Matching is case-insensitive. By default, the allow-list contains the following headers:
+
+- `content-type`
+- `authorization`
+- `content-disposition`
+- `content-encoding`
+- `content-language`
+- `content-location`
+- `link`
+
+Aggregator operators can replace this list when they start the aggregator service.
