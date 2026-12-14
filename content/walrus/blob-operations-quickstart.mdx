@@ -269,3 +269,17 @@ New blobs are deletable by default. When you store through a publisher, the `per
 - Use the HTTP API in depth: [Storing blobs with the HTTP API](/docs/http-api/storing-blobs) and [Reading blobs with the HTTP API](/docs/http-api/reading-blobs)
 - Run a publisher that pays for storage on behalf of your users: [Mainnet Publisher Production Guide](/docs/operator-guide/publishers/mainnet-production-guide)
 - Canonical endpoints and IDs: [Network Reference](/docs/network-reference)
+
+## How to call an upload relay
+
+Before you use a relay, encode the blob locally and register it on Sui. `/v1/tip-config` returns the tip address and amount, or `"no_tip"` for a free relay. To pay a tip, send a PTB whose first input is the BCS encoding of `blob_digest || nonce_digest || unencoded_length`, where `blob_digest = SHA256(blob)` and `nonce_digest = SHA256(nonce)` for a random nonce. The same PTB transfers the tip to the relay address.
+
+Next, send a `POST` request to `/v1/blob-upload-relay`. Put the blob bytes in the body and add these query parameters:
+
+- `blob_id`: Always required.
+- `tx_id`: The Base58 ID of the tip transaction. Required when the relay requires a tip.
+- `nonce`: The nonce as a Base64 URL-encoded string without padding. Required when the relay requires a tip.
+- `deletable_blob_object`: The blob object ID. Use it for deletable blobs only.
+- `encoding_type`: Optional. The default is `RS2`.
+
+Use the confirmation certificate that the relay returns to certify the blob on Sui.
