@@ -37,7 +37,7 @@ answer: >-
   onchain actions and only requires specifying the address on which it listens:.
 ---
 
-Run a Walrus aggregator to expose the [HTTP API](/docs/http-api/storing-blobs). The aggregator does not perform any onchain actions and only requires specifying the address on which it listens. The port in the following example (31415) is only illustrative; the `systemd` example later on this page binds the aggregator to port 9000 instead, and also serves the aggregator's metrics endpoint on `127.0.0.1:27182` via `--metrics-address`:
+Run a Walrus aggregator to expose the [HTTP API](/docs/http-api/storing-blobs). The aggregator does not perform any onchain actions and only requires specifying the address on which it listens. The port in the following example (31415) is only illustrative; the `systemd` example later on this page binds the aggregator to port 9000 instead:
 
 ```sh
 $ walrus aggregator --bind-address "127.0.0.1:31415"

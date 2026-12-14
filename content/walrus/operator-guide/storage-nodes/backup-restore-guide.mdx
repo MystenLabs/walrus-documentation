@@ -184,7 +184,7 @@ Assuming the Walrus storage path is `storage_path: /opt/walrus/db`:
 $ sudo -u walrus cp -r /opt/walrus/db /opt/walrus/db.backup.$(date +%Y%m%d-%H%M%S)
 ```
 
-This command saves the main database files, the events database (`/opt/walrus/db/events/`), and event blob data (`/opt/walrus/db/event_blob_writer/`). Because a backup holds only the main database, this copy is the only saved copy of the events database and `event_blob_writer` data that Step 3 removes.
+This command saves the main database files, the events database (`/opt/walrus/db/events/`), and event blob data (`/opt/walrus/db/event_blob_writer/`).
 
 ##### Step 3: Clear existing data (if performing a clean restore)
 
@@ -194,7 +194,7 @@ Remove all existing database files to ensure a clean restore. Assuming the Walru
 $ sudo -u walrus rm -rf /opt/walrus/db/*
 ```
 
-This command removes the main database files, the events database (`/opt/walrus/db/events/`), and event blob data (`/opt/walrus/db/event_blob_writer/`). Clearing the events database and `event_blob_writer` data is expected: the node recreates them on startup by catching up on events.
+This command removes the main database files, the events database (`/opt/walrus/db/events/`), and event blob data (`/opt/walrus/db/event_blob_writer/`).
 
 ##### Step 4: Restore the main database
 

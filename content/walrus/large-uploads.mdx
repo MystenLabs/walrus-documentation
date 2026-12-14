@@ -38,7 +38,7 @@ The maximum blob size on Walrus is approximately 13.6 GiB. Uploading large data 
 
 ## Estimate storage duration and costs
 
-After you plan your upload strategy, estimate the storage costs for your data. When you use the Walrus [cost calculator](https://costcalculator.wal.app/) or `walrus info`, calculate storage duration in months rather than epochs. An epoch on Mainnet is 14 days. Convert epoch counts to months using the current network epoch duration to avoid incorrect projections, then convert the planned duration back to epochs before you store, because the `walrus` CLI does not accept months as a duration.
+After you plan your upload strategy, estimate the storage costs for your data. When you use the Walrus [cost calculator](https://costcalculator.wal.app/) or `walrus info`, calculate storage duration in months rather than epochs. An epoch on Mainnet is 14 days. Convert epoch counts to months using the current network epoch duration to avoid incorrect projections. The `walrus` CLI does not take months: pass the converted count with `--epochs`, or pass a date with `--earliest-expiry-time`.
 
 - Validate cost assumptions against the current output of `walrus info`, which shows the price per encoded storage unit and the write fee.
 

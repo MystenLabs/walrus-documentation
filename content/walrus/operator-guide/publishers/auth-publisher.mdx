@@ -99,7 +99,7 @@ Configure the publisher at startup using the following command line arguments:
 
 - `--jwt-decode-secret`: The secret key used to verify JWT signatures. If set, the publisher only stores blobs with valid JWTs.
 - `--jwt-algorithm`: The algorithm used for JWT verification (defaults to HS256).
-- `--jwt-expiring-sec`: Duration in seconds after which the JWT is considered expired. When set to a value greater than 0, the publisher accepts a token only when `exp - iat` equals exactly this value. The comparison is exact, so a difference that is off by even 1 second fails, and a token without an `iat` claim is checked as if `iat` were 0. See [Expiration duration check](#expiration-duration-check) for details.
+- `--jwt-expiring-sec`: Duration in seconds after which the JWT is considered expired. When set to a value greater than 0, the publisher accepts a token only when `exp - iat` equals exactly this value. A token without an `iat` claim is checked as if `iat` were 0, so it fails the check unless `exp` equals the configured value.
 - `--jwt-verify-upload`: Enables verification of upload parameters against JWT claims.
 
 ### Set the JWT decode secret
@@ -114,7 +114,7 @@ The following algorithms are supported: HS256, HS384, HS512, ES256, ES384, RS256
 
 ### Configure JWT expiration
 
-If this parameter is set and greater than 0, the publisher compares the configured duration with the difference between the `exp` and `iat` claims using an exact integer comparison, without tolerance or rounding.
+If this parameter is set and greater than 0, the publisher checks whether the JWT token has expired based on the issued-at (`iat`) value in the JWT token.
 
 ### Verify upload parameters
 
