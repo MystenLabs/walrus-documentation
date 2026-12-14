@@ -262,3 +262,38 @@ The plugin normalizes the agent name in the session key to a canonical lowercase
 When the agent name as written differs from the canonical form because of uppercase letters or surrounding whitespace, the plugin keeps the original name as the agent's legacy namespace. For `agent:Researcher:uuid-1`, the legacy namespace is `Researcher`. An agent name that is already canonical has no legacy namespace.
 
 The legacy namespace lets recall still read memories that the agent stored under its original name. A tool call can pass the legacy namespace explicitly, while a `memory_store` call that omits the namespace writes to the canonical namespace. A sub-agent's legacy namespace never equals `defaultNamespace`.
+
+## How `memory_store` saves information
+
+`memory_store` sends its `text` to the server's `analyze()` function, the same function auto-capture uses. The server-side LLM splits the text into individual facts and stores each one. Before the tool sends anything, it rejects prompt injection patterns and text shorter than 3 characters. The tool returns the number of stored facts and a preview to the LLM:
+
+```
+Stored 2 facts: User prefers dark mode; User works in TypeScript
+```
+
+## Configure auto-capture in `openclaw.json`
+
+`plugins.entries` is an object keyed by the plugin's manifest id, `memory-memwal`. Add `autoCapture` and `captureMaxMessages` to the `config` object of that entry, next to `privateKey`, `accountId`, and `serverUrl`:
+
+```jsonc
+    {
+      "plugins": {
+        "slots": { "memory": "memory-memwal" },
+        "entries": {
+          "memory-memwal": {
+            "enabled": true,
+            // Required for auto-capture. OpenClaw blocks the agent_end hook for
+            // non-bundled plugins unless conversation access is granted here.
+            "hooks": { "allowConversationAccess": true },
+            "config": {
+              "privateKey": "${MEMWAL_PRIVATE_KEY}",           // References the env var
+              "accountId": "0x3247e3da...",                     // Your account ID from the dashboard
+              "serverUrl": "https://relayer.dev.memwal.ai"     // Or your self-hosted relayer
+            }
+          }
+        }
+      }
+    }
+```
+
+When `autoCapture` is `false`, the plugin does not register the `agent_end` hook.
