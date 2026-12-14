@@ -67,7 +67,7 @@ result = await memwal.recall(RecallParams(query="preferences"))
 await memwal.close()
 ```
 
-`MemWalSync` wraps it through `asyncio.run()` with the same methods and no `await`. It also works in notebooks: when an event loop is already running, it runs each call in a worker thread:
+`MemWalSync` wraps it through `asyncio.run()` with the same methods and no `await`. It also works in notebooks, where an event loop is already running:
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/python-sdk/usage.md" target="_blank" className="code-source-link">Source: python-sdk/usage.md</a>
 
@@ -109,3 +109,7 @@ done = await memwal.wait_for_remember_job(accepted.job_id)
 ```
 
 Bulk (up to 20 items per call) follows the same pattern with `remember_bulk_async`, `wait_for_remember_jobs`, and `remember_bulk_and_wait`. Polling starts immediately, then grows 1.5× toward a 5s cap with ±25% jitter. Backoff is disabled above the cap.
+
+## Bulk remember limits
+
+A bulk call accepts at most 20 items. The relayer rejects a larger batch instead of truncating it or splitting it for you, so chunk longer lists yourself and call `remember_bulk_and_wait` once for each chunk of 20 or fewer. To fan out without blocking, call `remember_bulk_async` for each chunk and collect the returned `job_ids` to confirm later.
