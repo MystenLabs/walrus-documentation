@@ -175,3 +175,9 @@ To validate a re-uploaded blob with the Walrus CLI:
    This was the default before v1.37. The current default is faster and sufficient for most cases.
 
 For quilts, use `walrus read-quilt` to fetch the patches into a directory and compare them with your source files. For more on quilts and patches, see [Walrus Quilt](/docs/system-overview/quilt).
+
+## How to fetch individual quilt patches
+
+You do not need to download a full quilt to read one file from it. An aggregator returns a single patch by its quilt patch ID at `/v1/blobs/by-quilt-patch-id/{quilt_patch_id}`, or by the quilt ID and the patch identifier at `/v1/blobs/by-quilt-id/{quilt_id}/{identifier}`. The response body holds the raw patch bytes, and the patch identifier is in the `X-Quilt-Patch-Identifier` response header. Pass the quilt patch ID as a URL-safe base64 string without the trailing equal signs.
+
+With the CLI, `walrus read-quilt` reads patches directly by their quilt patch IDs. Pass `--quilt-patch-ids` on its own, because it conflicts with `--quilt-id`, `--identifiers`, and `--tag`.
