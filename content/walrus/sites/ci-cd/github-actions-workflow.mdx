@@ -167,7 +167,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy to Walrus
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
@@ -213,7 +213,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Walrus
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
@@ -230,7 +230,7 @@ To target Testnet instead of Mainnet, set `SUI_NETWORK` to `testnet`. Make sure 
 
 ```yaml
       - name: Deploy to Walrus (Testnet)
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
