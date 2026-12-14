@@ -120,3 +120,10 @@ The script proceeds in three steps:
 3. Queries the latest 100 events emitted by the package's `blob` module with `suix_queryEvents`, then prints each event's timestamp, type, size (for registrations), blob ID, and transaction digest.
 
 <ImportContent source="examples/python/track_walrus_events.py" mode="code" />
+
+## How does the local daemon serve both store and read requests?
+
+The `daemon` subcommand runs a single client daemon at the bind address. It combines the functionality of an aggregator and a publisher, so the same address serves both the `PUT /v1/blobs` store requests and the `GET /v1/blobs/<blob_id>` read requests that the script sends. The daemon accepts the publisher arguments as well as the aggregator arguments:
+
+- `--sub-wallets-dir`: The directory where the publisher stores the sub-wallets it uses for client multiplexing.
+- `--n-clients`: The number of clients the publisher uses to publish blobs concurrently.
