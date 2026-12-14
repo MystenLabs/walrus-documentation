@@ -108,3 +108,20 @@ The repository includes ready-to-run apps in `apps/` that show these integration
 
 - **Chatbot:** [An AI chat app](/walrus-memory/examples/chatbot) wraps its model with `withMemWal`, so recall runs before each generation and new context saves automatically.
 - **Noter:** [A note-taking app](/walrus-memory/examples/noter) with zkLogin sign-in turns note content into structured, searchable facts through `analyze`.
+
+## Ranking manual recall with `scoringWeights`
+
+`scoringWeights` changes the order of the hits that `recallManual()` returns. The relayer passes the hits through the same composite ranker that it uses for other recall paths. That ranker scores each hit on semantic distance, recency, and importance, and then returns the same hits in the new order. Recency decays over a half-life: a memory exactly one half-life old contributes half of the recency weight. A hit without a write time gets no recency contribution. With default weights, the ranker short-circuits and hits keep their cosine order. The SDK rejects weights that are not finite numbers before it signs the request.
+
+## `withMemWal` options
+
+`withMemWal(model, options)` takes the model to wrap and an options object. The options object accepts every `MemWalConfig` field (for example `key`, `accountId`, `serverUrl`, and `namespace`) plus these optional fields:
+
+- `maxMemories`: maximum memories to recall before generation. Default: `5`.
+- `autoSave`: save new context after generation. Default: `true`.
+- `minRelevance`: relevance threshold for recalled memories. Default: `0.3`.
+- `debug`: log middleware activity. Default: `false`.
+
+## How scoring weights affect manual recall
+
+`scoringWeights` changes the order of `recallManual()` hits, not their shape. The relayer ranks the search hits with the same composite ranker that `recall()` uses, then returns the original hits in the new order. It does not fetch from Walrus or decrypt with Seal. Each hit still contains only `blob_id` and `distance`. At default weights, the relayer returns hits in cosine-distance order.
