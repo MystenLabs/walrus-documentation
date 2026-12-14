@@ -199,3 +199,11 @@ If `memwal_recall` returns nothing although you saved before (a new machine, a f
 Use the namespace that your client config sets with `--namespace` or `MEMWAL_NAMESPACE`. When the agent calls `memwal_restore` without a namespace, the package fills in that configured default. If you set neither, the agent must pass `namespace` in the call, because `memwal_restore` has no fallback namespace.
 
 To see which namespaces hold memories, call `memwal_namespaces`. It lists each populated namespace with its `memory_count`. A mistyped namespace reads as empty, and when `memwal_recall` or `memwal_restore` sees 0 memories, it suggests close matches.
+
+## Install the plugin in Antigravity
+
+The `~/.gemini/config/plugins/memwal` target is Antigravity's plugin directory. After the copy finishes, restart Antigravity, then ask the agent to run `memwal_login` on first use.
+
+## Turn off automatic saving for one client
+
+`MEMWAL_AUTO_SAVE=0` overrides a stored `{"autoSave": true}` for that one MCP server process. It does not change your stored answer in `~/.memwal/settings.json` (or `$MEMWAL_CREDS_DIR/settings.json`), so other clients keep saving automatically. To check the current state and where it comes from, run `memwal-mcp auto-save` with no argument.
