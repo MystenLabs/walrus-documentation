@@ -1,6 +1,6 @@
 ---
 title: "S3 Setup"
-description: Configure the AWS CLI and AWS SDKs to use the Oyster S3-compatible API with S3 access keys, including path-style addressing for AWS SDKs.
+description: Create S3 access keys, configure the AWS CLI with a named profile, and set up boto3, the AWS SDK for JavaScript, and the Rust aws-sdk-s3 client to use Oyster's S3-compatible API with path-style addressing and a custom endpoint.
 keywords:
   - Oyster
   - S3
@@ -17,6 +17,9 @@ keywords:
   - aws-sdk-s3
   - SigV4
   - named profile
+  - region
+  - endpoint URL
+  - credentials
 ---
 
 To use Oyster's S3-compatible API, you create S3 access keys, configure the AWS CLI or an AWS SDK with a custom endpoint and path-style addressing, and verify connectivity.
