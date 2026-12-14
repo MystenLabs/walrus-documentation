@@ -120,3 +120,7 @@ Restore inspects your onchain blobs newest-first, up to `limit` (default 10), so
 ## How to estimate when a memory expires
 
 The epoch lengths above for Mainnet and Testnet are approximate. The authoritative value is onchain: the inner state of the Walrus `Staking` object stores the epoch length in milliseconds as `epoch_duration`. To estimate when a memory expires, subtract the current Walrus epoch from the blob's expiry epoch (`Blob.storage.end_epoch`), multiply the result by `epoch_duration`, and add it to the current time. The Walrus epoch runs on its own clock, separate from the Sui epoch, so compare a memory's expiry epoch against the current Walrus epoch, not the Sui epoch.
+
+## List the namespaces on an account
+
+To discover the namespaces on an account, call `listNamespaces` from the SDK (`list_namespaces` in the Python SDK, or the `memwal_namespaces` MCP tool). It returns metadata only, with no blob fetch or decryption: each namespace's name, `memory_count`, `storage_used`, and `updated_at`. Results come in pages. Pass the previous page's `next_cursor` as `cursor`, and keep paging while `has_more` is true. Namespaces are flat and exact-match, so to work with a prefix such as `proj/`, filter the names client-side and recall each one.
