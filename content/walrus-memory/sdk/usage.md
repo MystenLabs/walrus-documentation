@@ -76,3 +76,25 @@ const manual = MemWalManual.create({
 ```
 
 `withMemWal` wraps an existing AI SDK model. Pass the model as the first argument and an options object with `key`, your Ed25519 delegate private key, and `accountId`, your Walrus Memory account object ID. Use the returned model with AI SDK functions such as `generateText`.
+
+## Use `withMemWal` as AI SDK middleware
+
+At runtime, `withMemWal` searches your memories before each generation, injects the relevant ones as context, and can save new facts after the generation. The rest of your AI SDK code stays the same.
+
+```ts
+const model = withMemWal(openai("gpt-4o"), {
+  key: "<your-ed25519-private-key>",
+  accountId: "<your-memwal-account-id>",
+  serverUrl: "https://your-relayer-url.com",
+  namespace: "chatbot-prod",
+  maxMemories: 5,
+  autoSave: true,
+});
+```
+
+The options object accepts all `MemWalConfig` fields plus these optional fields:
+
+- `maxMemories`: Default `5`.
+- `autoSave`: Default `true`.
+- `minRelevance`: Default `0.3`.
+- `debug`: Default `false`.
