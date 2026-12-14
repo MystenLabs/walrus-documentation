@@ -43,7 +43,14 @@ Walrus Memory keeps the `AccountRegistry` permanent and append-only so that each
 
 The `AccountRegistry` shared object in Walrus Memory is a permanent append-only mapping of `owner_address -> account_id`. Even if you deactivate or delete your account, your address remains in the registry, because deletion is treated as deactivation (freezing) rather than true erasure.
 
-**Design rule:** The contract never removes or replaces an `AccountRegistry` entry. When you design account and key lifecycle flows, deactivate an account instead of deleting it, and expect the address to keep its original account ID.
+**Design rules:** Apply these constraints when you design account and key lifecycle flows:
+
+1. The contract never removes or replaces an `AccountRegistry` entry.
+2. Deactivate an account instead of deleting it.
+3. Expect the address to keep its original account ID.
+4. Read `access_counter_version` fresh from chain immediately before you encrypt.
+5. To cut off a delegate from future memories, remove its key.
+6. To retract a delegate's access to memories written under an older counter, re-encrypt those memories.
 
 ## Security and architecture rationale
 1. **Preventing duplicate Sybil accounts:**
@@ -71,12 +78,12 @@ In every case, the registry entry for the address stays in place.
 
 ## Seal key ID construction
 
-The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version)`. That tail is the owner's 32 bytes followed by the account's 8-byte little-endian rotation counter. Any bytes can precede the tail. The SDK puts a namespace there, so its full layout is `id = hex(utf8(namespace)) || hex(ownerAddress[2:]) || hex(u64le(counter))`. The Seal SDK adds the package ID prefix automatically.
+The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version)`. That tail is the owner's 32 bytes followed by `access_counter_version`, the account's 8-byte little-endian rotation counter. Any bytes can precede the tail. The SDK puts a namespace there, so its full layout is `id = hex(utf8(namespace)) || hex(ownerAddress[2:]) || hex(u64le(counter))`. The Seal SDK adds the package ID prefix automatically.
 
 `seal_approve` applies the tail check to owners and delegates alike, and it rejects any counter above the account's current one. Read the counter fresh from chain immediately before you encrypt. If you encrypt under a stale counter, a delegate you just removed can still decrypt the data.
 
 ## Delegate keys after deactivation and reactivation
 
-Delegate keys stay registered while the account is frozen, and the owner can still remove compromised keys. Because deactivation increments the counter, no key holder can obtain a Seal key for the new counter until the owner reactivates the account. This protects memories written during the freeze. Reactivation does not increment the counter again: every key that is still a delegate is authorized for the current counter. To cut off a delegate permanently, remove its key, which also increments the counter.
+Delegate keys stay registered while the account is frozen, and the owner can still remove compromised keys. Because deactivation increments the counter, no key holder can obtain a Seal key for the new counter until the owner reactivates the account. This protects memories written during the freeze. Reactivation does not increment the counter again: every key that is still a delegate is authorized for the current counter. To cut off a delegate from future memories, remove its key, which also increments the counter. The removed delegate can no longer obtain a Seal key for the new counter, but it can still decrypt data already encrypted under an older counter.
 
 Rotation is forward-only. Memories written under an older counter stay readable with the older key by any delegate authorized at that time. To retract that access, re-encrypt those memories.
