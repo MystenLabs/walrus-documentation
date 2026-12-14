@@ -128,6 +128,8 @@ The system constructs a Merkle tree for each sliver, primary or secondary.
 
 The system constructs the tree over all $N$ symbols of the fully expanded sliver. The root node of the Merkle tree (the sliver hash) appears in the metadata for the blob. To prove that a symbol is part of a sliver, the prover supplies the symbol alongside the Merkle path to the root hash, which every node has as part of the metadata.
 
+A fully expanded sliver is the set of all $N$ symbols that the orthogonal encoding produces from the sliver, including the source symbols and the repair symbols. To obtain them, the system encodes a primary sliver with the secondary encoding, and a secondary sliver with the primary encoding.
+
 The system then computes a Merkle tree over the sliver hashes to obtain a blob hash. It concatenates primary and secondary sliver hashes for each sliver pair, and then constructs the Merkle tree over the concatenations ($c_i$ in the figure). This construction reduces the number of hashing operations compared to hashing each sliver Merkle root individually.
 
 ![Merkle tree over sliver hashes producing a blob hash](./images/blob-hash.png)
@@ -175,9 +177,3 @@ For realistic node counts and small blob sizes, the total metadata overhead can 
 ## How the encoder rounds the symbol size
 
 To compute the symbol size, the encoder divides the blob length by the number of source symbols in the message matrix and rounds up. It then rounds up again to the next multiple of the alignment that the encoding type requires. A blob whose natural symbol size is odd therefore gets the next even symbol size instead of an error. The encoder treats an empty blob as 1 byte long before it rounds. The encoder rejects a blob with `DataTooLargeError` only when the rounded symbol size does not fit in 16 bits.
-
-## What is a fully expanded sliver?
-
-A fully expanded sliver is the set of all $N$ symbols that the orthogonal encoding produces from the sliver. These include the source symbols and the repair symbols. The system encodes a primary sliver with the secondary encoding, and a secondary sliver with the primary encoding, to obtain them. The sliver hash is the Merkle root over these $N$ symbols.
-
-The same $N$ symbols act as the recovery symbols that other shards use to rebuild their slivers. Each recovery symbol carries a Merkle proof against the source sliver's hash in the metadata, so the receiving shard can verify it before decoding.
