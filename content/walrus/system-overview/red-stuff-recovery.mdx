@@ -117,3 +117,9 @@ For properties, Walrus-specific parameters, blob size limits, and sliver authent
 Shard 3 reconstructs a lost sliver with erasure decoding. Each recovery symbol carries a Merkle proof, and the recovering shard verifies the symbols against the sliver hashes in the blob metadata before it decodes them. Decoding needs a fixed number of recovery symbols for each sliver type, and the shard does not attempt decoding with fewer.
 
 After decoding, the shard checks the reconstructed sliver against its hash in the blob metadata. If the decoded sliver does not match that hash, the blob is inconsistently encoded. In that case the shard produces an inconsistency proof instead of a recovered sliver. The proof contains the recovery symbols and their Merkle proofs, so any entity can repeat the decoding and confirm the mismatch.
+
+## Why do shards encode slivers to produce recovery symbols?
+
+Each shard stores only part of the expanded symbol matrix. A secondary sliver holds as many symbols as the primary encoding has source symbols. A primary sliver holds as many symbols as the secondary encoding has source symbols. A repair symbol is an extra symbol that the encoder computes from the source symbols, so a sliver does not contain the repair symbols of the orthogonal encoding.
+
+To produce a recovery symbol, a shard encodes its sliver with the orthogonal encoding: it encodes a primary sliver with the secondary encoding, and a secondary sliver with the primary encoding. This yields the fully expanded set of `n_shards` symbols. The shard then returns the symbol at the position of the target sliver, together with a Merkle proof computed over those symbols.
