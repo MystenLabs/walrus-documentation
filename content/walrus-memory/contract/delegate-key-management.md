@@ -142,7 +142,7 @@ Delegate authorization is account-wide. A namespace changes the Seal identity, b
 
 ## Where do you get the registry ID?
 
-The `registryId` parameter is the object ID of the shared onchain `AccountRegistry` for your Walrus Memory deployment. Like `packageId`, its value depends on the network you target. For the network-specific values, see the Contract Overview page.
+The `registryId` parameter is the object ID of the shared onchain `AccountRegistry` for your Walrus Memory deployment. Like `packageId`, its value depends on the network you target. For the network-specific values, see [Network IDs](/walrus-memory/contract/overview#network-ids).
 
 Browser apps usually read the registry ID from a build-time public variable instead of hard-coding it:
 
