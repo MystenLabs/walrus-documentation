@@ -68,7 +68,7 @@ Lifecycle hooks are commands that Codex runs at set points in a session: when th
 
       ### Trust the plugin hooks
 
-Codex loads plugin-bundled hooks but does not run them until you trust the definition. Run `/hooks` (or follow the startup review prompt) and trust the Walrus Memory hook commands. The exact prompts and input that Codex asks for depend on your Codex CLI version.
+Codex loads plugin-bundled hooks but does not run them until you trust the definition. Run `/hooks` (or follow the startup review prompt) and trust the Walrus Memory hook commands.
 
       ### Restart and sign in
 
