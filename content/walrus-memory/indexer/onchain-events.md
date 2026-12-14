@@ -72,3 +72,7 @@ While quarantine is active, the owner cannot reactivate the account. `admin_clea
 ## How the indexer uses `AccountCreated`
 
 The indexer runs on the Sui checkpoint-ingestion framework. It reads checkpoints from a remote checkpoint store and picks out `AccountCreated` events from the Walrus Memory package. For each event, it inserts an `account_id → owner` mapping into the `accounts` table. The relayer uses this same PostgreSQL database, so it can resolve accounts quickly. The framework records the indexer's checkpoint watermark, which lets it resume after restarts.
+
+## Repeat admin deactivation calls
+
+The early return in `admin_deactivate_account` checks only the `admin_quarantined` flag. When an account is already quarantined, the call emits neither `AccountQuarantined` nor `AccountDeactivated`, whatever the value of the `active` flag. It also does not rotate the access counter again.
