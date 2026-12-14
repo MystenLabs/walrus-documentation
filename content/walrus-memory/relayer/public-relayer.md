@@ -74,3 +74,13 @@ If you need full control over the trust boundary or your own dedicated instance,
 With the default `MemWal` client, the managed relayer receives your plaintext and performs the embedding and Seal encryption itself, server-side, before storing each item on Walrus; it also decrypts with Seal on every recall, so it sees your data in plaintext on both paths. You do not manage keys in this flow.
 
 To keep plaintext on the client, use `MemWalManual` from `@mysten-incubation/memwal/manual`. The client generates embeddings and performs Seal encryption locally, and the relayer only receives encrypted payloads and precomputed vectors. See [MemWalManual](/walrus-memory/sdk/usage/memwal-manual) for the client-managed flow.
+
+## Managed relayer usage limits
+
+The relayer counts requests as weighted points. The relayer code ships with these default limits; a deployment, including the managed relayer, can set different values:
+
+- **Per account:** 60 points per minute (burst) and 500 points per hour (sustained).
+- **Per delegate key:** 30 points per minute. Requests made with a delegate key also count toward the account limits.
+- **Storage quota:** 1 GB of storage per account.
+
+A [self-hosted relayer](/walrus-memory/relayer/self-hosting) lets you set each of these limits through environment variables.
