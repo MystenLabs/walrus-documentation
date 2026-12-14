@@ -1,7 +1,7 @@
 ---
 title: "Infrastructure"
 description: Health, readiness, metrics, and API documentation endpoints for monitoring and observing the Oyster server.
-keywords: [ health check, readiness check, liveness probe, Prometheus, metrics, OpenAPI, observability, Kubernetes, Pearl, Scalar, Grafana ]
+keywords: [ health check, readiness check, liveness probe, Prometheus, metrics, OpenAPI, observability, Kubernetes, Pearl, Scalar, Grafana, oyster_delete_db_only_total, track_http_metrics ]
 ---
 
 Use these endpoints for health monitoring and observability. They do
@@ -73,7 +73,7 @@ curl -s "$OYSTER_URL/ready" | jq
 | `pearl` | string or absent | `"unreachable"` if the Pearl wallet service is down |
 
 The `database` and `pearl` fields are only present when the corresponding
-service is unhealthy.
+service is unhealthy: if only the database is down, the response contains `ready` and `database` but no `pearl` field.
 
 ## How to scrape Prometheus metrics {#prometheus-metrics}
 

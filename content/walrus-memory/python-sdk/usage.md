@@ -67,7 +67,7 @@ result = await memwal.recall(RecallParams(query="preferences"))
 await memwal.close()
 ```
 
-`MemWalSync` wraps it through `asyncio.run()`, identical methods, no `await`. It is notebook-safe (detects a running loop and offloads to a worker thread):
+`MemWalSync` wraps it through `asyncio.run()` with the same methods and no `await`. It also works in notebooks: when an event loop is already running, it runs each call in a worker thread:
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/python-sdk/usage.md" target="_blank" className="code-source-link">Source: python-sdk/usage.md</a>
 

@@ -113,3 +113,7 @@ Rotation is forward-only. Memories written under an older counter stay readable 
 Create the account and a delegate key on the [Walrus Memory dashboard](https://memory.walrus.xyz). To register a delegate programmatically, the owner calls `addDelegateKey` with the delegate public key. To remove a delegate, use the dashboard or call `removeDelegateKey` from `@mysten-incubation/memwal/account` with the **owner** credentials. Keep the owner key offline, not on your application server.
 
 The relayer rejects a delegate key that exists locally but is not registered on the selected account, or that is registered on a different account or network. For the full lifecycle, see [Delegate key management](/walrus-memory/contract/delegate-key-management).
+
+## How is the one-account-per-address limit enforced?
+
+The `memwal::account` smart contract enforces the one-account limit onchain through the `AccountRegistry`, not through the relayer or SDK. `create_account(registry, clock)` creates one `MemWalAccount` per address. To check whether an address already has an account before you create one, call `has_account(registry, addr)`.

@@ -45,7 +45,7 @@ Use these when you want to control indexing or do your own vector math. For the 
 
 ## `embed`
 
-Compute the embedding vector for text without storing anything.
+Compute the embedding vector for text without storing anything. The relayer embeds with `openai/text-embedding-3-small`, so the vector has 1536 dimensions. A vector you pass to `remember_manual` must have the same length.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/python-sdk/usage/memwal-manual.md" target="_blank" className="code-source-link">Source: python-sdk/usage/memwal-manual.md</a>
 
@@ -129,7 +129,7 @@ The relayer's `/api/recall/manual` endpoint returns the hits in `results` togeth
 
 The relayer checks every vector you supply to `remember_manual` and `recall_manual`. For `remember_manual`, it runs this check before it makes any paid upload to Walrus. The relayer rejects the request with a `BadRequest` error in these cases:
 
-- The vector length differs from the fixed embedding width (`EMBEDDING_DIMS`). The error message has the form `vector must have exactly {EMBEDDING_DIMS} dimensions, got {}`, with the length you sent filled in.
+- The vector does not have exactly 1536 dimensions. The error message reads `vector must have exactly 1536 dimensions, got <length>`, where `<length>` is the length you sent.
 - A component is not finite (NaN or infinity). The error message names the index of the first such component.
 
 To avoid both errors, pass the vector that `embed` returns.
