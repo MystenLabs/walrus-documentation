@@ -38,7 +38,7 @@ Advanced Walrus Memory features include manual registration (`rememberManual()` 
 ## When to use advanced features
 
 - you already have a vector or encrypted payload
-- you want fact extraction with `analyze()`
+- you want LLM-based fact extraction from longer text with `analyze()`, which has the relayer extract structured facts and store them as memories
 - you want memory inside an AI SDK pipeline
 
 ## How to use manual registration and recall
@@ -46,7 +46,7 @@ Advanced Walrus Memory features include manual registration (`rememberManual()` 
 Use:
 
 - `rememberManual({ encryptedData, vector, namespace? })` when you already have encrypted payload plus vector; the result contains `id`, `blob_id`, `owner`, and `namespace`
-- `recallManual()` when you already have a query vector
+- `recallManual({ vector, limit?, namespace? })` when you already have a query vector; each hit contains `blob_id` and `distance`, with no decrypted text
 
 ## How does `analyze()` extract facts?
 

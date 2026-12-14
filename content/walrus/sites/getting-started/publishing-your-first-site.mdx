@@ -145,7 +145,7 @@ Because you cannot update a single file within a quilt, if any file changes you 
 
 To update the example `walrus-snake` site, like changing the title from `eat all the blobs!` to `Glob all the Blobs!`, make the edit in the `./walrus-snake/index.html` file.
 
-You can then update the existing site by running the `deploy` command again:
+You can then update the existing site by running the `deploy` command again. Flags such as `--epochs` can appear either after the site directory, as in the initial deployment (`deploy ./walrus-snake --epochs 1`), or before it, as in the following command:
 
 ```sh
 $ site-builder --context=testnet deploy --epochs 1 ./walrus-snake
