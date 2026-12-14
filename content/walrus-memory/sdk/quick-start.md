@@ -197,7 +197,7 @@ The `serverUrl` value `https://your-relayer-url.com` is a placeholder. To use th
 
 The example sets `namespace` to `demo`. Recall is scoped per account and namespace, so `recall()` searches only the memories stored under that namespace. If you omit `namespace`, the client uses `"default"`. For namespace rules, see [Usage](/walrus-memory/sdk/usage).
 
-## Delegate key format
+## Delegate key and account ID formats
 
 The `key` value is the delegate private key: the 32-byte Ed25519 seed as a 64-character hex string. The SDK also accepts the same hex with a `0x` prefix, or a Sui private key that starts with `suiprivkey1`. Do not substitute these other values:
 
@@ -207,13 +207,11 @@ The `key` value is the delegate private key: the 32-byte Ed25519 seed as a 64-ch
 
 Always copy `accountId` and `key` from the dashboard.
 
+You can find your `accountId`, the Sui object ID of your `MemWalAccount`, in the credentials panel of the Walrus Memory dashboard or in the object view of a Sui explorer.
+
+`health()` does not validate your account ID or delegate key. It only confirms that the relayer is reachable. A bad account ID surfaces on the first authenticated call, such as `remember()` or `recall()`. To validate credentials at startup, make a cheap authenticated call, for example a `recall()` with a trivial query, and handle its error.
+
 ## Next steps
 
 - [Usage](/walrus-memory/sdk/usage), all three clients in detail, namespace rules, and restore
 - [API Reference](/walrus-memory/sdk/api-reference), full method signatures and config fields
-
-## Account ID format
-
-The `accountId` is the Sui object ID of your `MemWalAccount`: `0x` followed by 64 hex characters. You can find it in the Walrus Memory dashboard header or in the object view of a Sui explorer. The delegate private `key` is a different value, a 64-character hex string.
-
-`health()` does not validate your account ID or delegate key. It only confirms that the relayer is reachable. A bad account ID surfaces on the first authenticated call, such as `remember()` or `recall()`. To validate credentials at startup, make a cheap authenticated call, for example a `recall()` with a trivial query, and handle its error.
