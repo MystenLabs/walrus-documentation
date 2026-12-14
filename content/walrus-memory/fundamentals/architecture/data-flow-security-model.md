@@ -141,3 +141,9 @@ The reference files in `services/server/deploy/nautilus` are not a complete Naut
 3. Require clients, gateway policy, or Move-side verification to check that identity before trusting the endpoint.
 
 Local Docker smoke tests do not produce a Nautilus attestation, so they do not prove the relayer runs inside a TEE. Without verification, users still trust that the advertised endpoint is the enclave deployment. See [Nautilus TEE](/walrus-memory/relayer/nautilus-tee) for the full operator guide.
+
+## Nonce retention and replay protection
+
+The relayer stores each `x-nonce` in Redis with an expiry derived from the timestamp window, so the record outlives the full span in which a signature stays fresh. That span includes requests signed with a future timestamp. With the default drift window of 300 seconds, the nonce TTL is 900 seconds (2 × 300 + 300). At the maximum configurable drift, the TTL is 2100 seconds.
+
+The relayer writes the nonce only after the signature verifies. It rejects any request whose nonce already exists. If Redis is unavailable, the relayer rejects all signed requests instead of skipping the replay check.

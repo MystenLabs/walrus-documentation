@@ -192,4 +192,4 @@ Seal is the encryption service that protects memory content. When the relayer st
 
 The sidecar endpoints `/metrics/wallet` and `/metrics/uploads` return JSON objects, not Prometheus text exposition format. A standard Prometheus scrape job cannot read them directly. Instead, poll them with a custom check or an agent that parses JSON.
 
-The `/metrics/wallet` counters are integers that only increase, so compute deltas between polls rather than reading absolute values. The response also includes wallet balance fields when the sidecar can fetch them. If the balance lookup fails, the sidecar logs a `wallet_balance_metrics_failed` warning and returns only the counter snapshot.
+In `/metrics/wallet`, the `wallet*Total` fields are counters that only increase, so compute deltas between polls. The other fields, such as memory and queued uploads, are point-in-time values. The response also includes wallet balance fields when the sidecar can fetch them. If the balance lookup fails, the sidecar logs a `wallet_balance_metrics_failed` warning and returns the snapshot without balance fields.

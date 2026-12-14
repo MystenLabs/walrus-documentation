@@ -86,3 +86,13 @@ For server-side applications, direct node communication offers full control over
 ## Where does blob encoding happen?
 
 When you use a relay, your client does not encode the blob into slivers. The client computes the blob metadata, including the blob ID, from the raw data. It then sends the unencoded blob bytes to the relay, which encodes them, distributes the slivers to storage nodes, and returns the certificate. Without a relay, the client encodes the blob into sliver pairs itself and sends them directly to the storage nodes.
+
+## Blob upload request format
+
+Register the blob on Sui first. Then send the unencoded blob bytes as the body of a POST request to `/v1/blob-upload-relay` with content type `application/octet-stream`, and pass `blob_id` (plus `tx_id` and `nonce` when the relay requires a tip) in the query string. On success, the relay returns status 200 with a JSON body that contains `blob_id` and `confirmation_certificate`. For every query parameter, see [How to send data to the upload relay](/docs/operator-guide/upload-relay#how-to-send-data-to-the-upload-relay). The relay serves its OpenAPI docs at `/v1/api`.
+
+## How does the relay batch uploads?
+
+Each POST to `/v1/blob-upload-relay` carries the unencoded bytes of one blob, which the `blob_id` query parameter identifies. The relay handles each request on its own. It encodes that blob into sliver pairs and fans the slivers out to the storage nodes. It then returns a response that contains the blob ID and the confirmation certificate for that blob.
+
+The relay does not merge blobs from separate requests or separate clients into one round of node writes. Batching here means the relay does the per-node writes for a blob on your behalf. To upload many files, send one request per blob.
