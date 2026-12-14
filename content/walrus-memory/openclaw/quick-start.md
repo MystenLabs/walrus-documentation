@@ -217,7 +217,7 @@ If all three steps work, the plugin is fully operational.
 
 ### Enable LLM tools (optional)
 
-By default, the plugin works entirely through hooks, and the large language model (LLM) doesn't know about memory tools. To give the LLM explicit control, add tools to your agent profile:
+By default, the plugin works entirely through hooks, and the large language model (LLM) doesn't know about memory tools. To give the LLM explicit control, add both tools to the `tools.allow` list in your OpenClaw agent profile:
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/openclaw/quick-start.md" target="_blank" className="code-source-link">Source: openclaw/quick-start.md</a>
 

@@ -33,6 +33,8 @@ await memwal.waitForRememberJob(job.job_id);
 const { results } = await memwal.recall({ query, limit: 5 });
 ```
 
+The app runs this recall when a fresh session starts. [How Researcher generates recall queries](#how-researcher-generates-recall-queries) describes how it builds each `query`.
+
 The structured report format matters: because the whole sprint lives in one memory, recall returns complete findings with their references and sources attached, and the assistant can cite where earlier conclusions came from.
 
 ## Run it locally
@@ -62,3 +64,7 @@ The [researcher source](https://github.com/MystenLabs/MemWal/tree/main/apps/rese
 ## How Researcher generates recall queries
 
 Before a fresh session starts, Researcher asks an LLM to read each sprint's metadata (title, summary, source titles, and tags) and generate 3-5 diverse search queries. The prompt requires the queries to cover different aspects of the sprint, use terms from the summary and tags, and be phrased as semantic search queries rather than questions. The app then runs every query through `recallFromMemWal` with a limit of 5 results, deduplicates the returned texts, and assembles them into a context block for that sprint. `recallFromMemWal` reports each result with a relevance score of `1 - r.distance`.
+
+## How recall relevance scores work
+
+`r.distance` is the cosine distance that the SDK `recall` call returns, and a lower value means a closer match. A score of `1 - distance` reverses that polarity, so a higher score means a closer match. Cosine distance ranges over [0, 2], so a raw `1 - r.distance` score drops to zero or below for orthogonal or opposite hits. Clamp the score if you display it as a percentage. Do not apply an SDK `maxDistance` threshold to these scores, because the polarities are inverted.
