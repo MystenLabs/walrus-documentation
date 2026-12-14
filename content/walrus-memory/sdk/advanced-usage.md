@@ -45,8 +45,8 @@ Advanced Walrus Memory features include manual registration (`rememberManual()` 
 
 Use:
 
-- `rememberManual({ encryptedData, vector, namespace? })` when you already have encrypted payload plus vector; the result contains `id`, `blob_id`, `owner`, and `namespace`
-- `recallManual({ vector, limit?, namespace? })` when you already have a query vector; each hit contains `blob_id` and `distance`, with no decrypted text
+- `rememberManual({ encryptedData, vector, namespace? })` when you already have an encrypted payload plus vector: `encryptedData` is a base64-encoded string of Seal-encrypted bytes that the relayer uploads to Walrus, `vector` is your precomputed embedding (`number[]`), and `namespace` defaults to the config namespace or `default`; the result contains `id`, `blob_id`, `owner`, and `namespace`
+- `recallManual({ vector, limit?, namespace? })` when you already have a query vector: `vector` is your precomputed query embedding (`number[]`), `limit` must be a positive integer (default 10, relayer caps at 100), and you can also pass optional `scoringWeights`; each hit contains only `blob_id` and `distance`, with no decrypted text
 
 ## How does `analyze()` extract facts?
 
@@ -58,7 +58,7 @@ memories.
 Wire up the `withMemWal` middleware for automatic recall in AI generation pipelines when you want:
 
 - recall before generation
-- auto-save after generation (on by default; set `autoSave: false` to turn it off)
+- auto-save after generation, which the middleware's `autoSave` option turns on by default; set `autoSave: false` to turn it off
 
 ## Read next
 
