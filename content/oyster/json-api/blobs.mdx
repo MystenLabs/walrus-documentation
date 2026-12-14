@@ -638,3 +638,16 @@ A `StoragePool` is a Sui object that Oyster creates for your account on the firs
 Walrus storage is epoch-scoped, not time-scoped. The pool's `end_epoch` defines the lifetime of every blob it holds, and Oyster records it as the account's `pool_end_epoch`. A new pool starts with `POOL_INITIAL_EPOCHS_AHEAD` of runway (default `5`).
 
 The background extension worker (`oysterd extend`) keeps each pool ahead of expiration. Your blobs persist as long as the worker runs and the account's Pearl-derived wallet has WAL and SUI to spend.
+
+## How Oyster compares encoded usage with the cap
+
+`used_encoded_bytes` reports the account pool's onchain usage in **encoded** bytes. Oyster does not convert it back to unencoded bytes before the comparison. Instead, Oyster rejects the upload when either of these conditions holds:
+
+- `new_unencoded > max_unencoded`
+- `used_encoded > f(max_unencoded − new_unencoded)`
+
+Here `f` is `encoded_blob_length_for_n_shards`. To compare the fields in a `cap_exceeded` block yourself, forward-encode the remaining unencoded budget and compare the result with `used_encoded_bytes`. Because each blob pays its own metadata overhead, an account that stores many small blobs can hit the cap before its stored unencoded bytes reach `max_unencoded_bytes`.
+
+## Blob ID format
+
+The format of `blob_id` depends on the storage backend. The local store returns a hex-encoded BLAKE2s-256 hash of the content, like the example IDs in the responses on this page. Blobs that Oyster stores on Walrus carry the Walrus blob ID, which is a URL-safe base64 string. Treat `blob_id` as an opaque string and pass it unchanged to `GET /api/v1/blobs/by-blob-id/{blob_id}`.
