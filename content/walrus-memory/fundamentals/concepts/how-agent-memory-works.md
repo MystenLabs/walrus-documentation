@@ -105,3 +105,35 @@ Stored memories have a lifecycle that you manage. You can renew memories before 
 ## What happens when a memory expires?
 
 A memory lives only for the epochs you pay for. An epoch is about 2 weeks on Mainnet and about 1 day on Testnet. If a memory reaches its expiry epoch and you do not renew it, the network drops the underlying blob and no one can recover its content. To keep a memory, extend it before it expires, and track each memory's expiry epoch so you can act in time. The memory read API reports a memory's `status` as `"expired"` once its `expires_at` time is in the past, and `"active"` otherwise.
+
+## Memory read API response
+
+A memory read API response lists active and expired memories in `memories` and returns sync metadata alongside them:
+
+```json
+{
+  "memories": [
+    {
+      "memory_id": "abc123",
+      "namespace_id": "work",
+      "blob_id": "blob-xyz",
+      "created_at": "2026-08-04T10:00:00Z",
+      "updated_at": "2026-08-04T11:30:00Z",
+      "size": 2048,
+      "agent_id": "agent-abc",
+      "package_id": "0xpkg",
+      "status": "active",
+      "end_epoch": 900,
+      "expires_at": "2026-09-15T00:00:00Z",
+      "importance": 0.5
+    }
+  ],
+  "deleted": [],
+  "must_resync": false,
+  "next_cursor": "eyJ1cGRhdGVkX2F0IjouLi59",
+  "has_more": false,
+  "snapshot_version": 2
+}
+```
+
+`end_epoch` and `expires_at` can be null until the expiry sweep runs, and `status` reports `active` in that case. The API has no deleted status. A deleted memory leaves `memories` and appears once in `deleted`, the only deletion signal on this endpoint.
