@@ -269,3 +269,12 @@ note "✓ all chunks stored successfully"
 </details>
 
 For more information about maximum blob sizes, run `walrus info`.
+
+## Read sliced files through the concat endpoint
+
+Both read paths of the `/v1alpha/blobs/concat` endpoint accept blob IDs or object IDs. The aggregator streams the blobs concatenated in the order you list them, so pass the IDs in slice order:
+
+- **GET:** Set the `ids` query parameter to a comma-separated list of IDs. The aggregator trims whitespace around each ID and ignores empty entries.
+- **POST:** Send a JSON body with an `ids` field that holds an array of ID strings. The body also accepts the optional booleans `strict_consistency_check` and `skip_consistency_check`, which both default to `false`. The body rejects unknown fields.
+
+The aggregator loads, streams, and frees each blob from memory before it processes the next one.
