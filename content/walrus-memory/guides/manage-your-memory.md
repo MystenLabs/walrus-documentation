@@ -93,6 +93,10 @@ Storing into one namespace never affects another, and recall in `personal` never
 Choose namespaces before you write at scale. Because recall and restore match a namespace exactly, splitting or merging memories across namespaces later means re-writing them. A small, stable set of namespaces is easier to manage than many overlapping ones.
 :::
 
+## How to list the namespaces on an account
+
+To discover the namespaces on an account, call `listNamespaces` from the SDK (`list_namespaces` in the Python SDK, or the `memwal_namespaces` MCP tool). It returns metadata only, with no blob fetch or decryption: each namespace's name, `memory_count`, `storage_used`, and `updated_at`. Results come in pages. Pass the previous page's `next_cursor` as `cursor`, and keep paging while `has_more` is true. Namespaces are flat and exact-match, so to work with a prefix such as `proj/`, filter the names client-side and recall each one.
+
 ## How to renew memories
 
 A memory persists on Walrus for the number of epochs you paid for. An epoch is about 2 weeks on Mainnet and about 1 day on Testnet. When the epochs run out, Walrus drops the blob and the memory disappears. Renewal extends the memory's underlying Walrus `Blob` object for more epochs: the blob keeps its blob ID and its place in the index on the [relayer](/walrus-memory/relayer/overview), and only its expiry epoch moves forward, so renewal never re-uploads the content.
