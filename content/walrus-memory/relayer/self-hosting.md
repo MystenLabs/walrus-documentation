@@ -116,6 +116,7 @@ The relayer reads its configuration from environment variables, grouped by how l
 - `MEMWAL_PACKAGE_ID`
 - `MEMWAL_REGISTRY_ID`
 - `SERVER_SUI_PRIVATE_KEY` or `SERVER_SUI_PRIVATE_KEYS`
+- `SUI_GRPC_URL`
 - `SIDECAR_AUTH_TOKEN`: Shared secret for Rust-to-sidecar calls. The sidecar refuses to start without it.
 
 ### Recommended

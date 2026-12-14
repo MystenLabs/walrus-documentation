@@ -139,7 +139,7 @@ Both wrappers accept the same keyword arguments:
 | `key` | Required | Ed25519 delegate key (hex); the examples read it from `MEMWAL_PRIVATE_KEY` |
 | `account_id` | Required | Walrus Memory account object ID; the examples read it from `MEMWAL_ACCOUNT_ID` |
 | `server_url` | `https://relayer.memory.walrus.xyz` | Explicit relayer URL (wins over `env`) |
-| `env` | | Hosted relayer preset: `staging` for testing or `prod` for production |
+| `env` | | Hosted relayer preset: `prod`, `dev`, `staging`, or `local` (see the presets table) |
 | `namespace` | `"default"` | Memory namespace |
 | `max_memories` | `5` | Max memories injected per request |
 | `auto_save` | `True` | Auto-save new facts from the conversation |
