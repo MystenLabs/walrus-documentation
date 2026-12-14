@@ -102,3 +102,5 @@ Restore results also include `source_capped`, which is `true` when the sidecar's
 - When both fields are `false`, the restore page is finished.
 
 `total` counts only blobs inside the candidate fetch for that call. When you need an exact, unbounded count, query the chain directly for the `Blob` objects the address owns.
+
+The relayer clamps `limit` to 1 to 100, and the TypeScript SDK rejects a `limit` that is not a positive integer. Older relayers might omit `source_capped`, and the SDKs then report `false`, so a `false` from an older relayer does not prove the candidate fetch stayed under the cap.

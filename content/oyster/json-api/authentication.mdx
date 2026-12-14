@@ -144,3 +144,13 @@ curl -s "$OYSTER_URL/api/v1/buckets/my-bucket/blobs/hello.txt"
 ## What is `oysterd`?
 
 `oysterd` is the Oyster server binary. It runs the HTTP and S3 server (`oysterd serve`, the default when you give no subcommand). It also provides the `oysterd app` subcommands for managing apps and admin keys. These subcommands work through direct database access, so the server operator runs them on the server side. For the full `oysterd` command reference, read [Admin](admin.mdx). For the environment variables that configure the server, read the [Oyster README](https://github.com/MystenLabs/oyster#configuration).
+
+## How do you get your first API key?
+
+An app owns one or more accounts, and each account holds its own API keys. To get a first working API key:
+
+1. The server operator creates an app with `oysterd app new`. By default, this command also issues a first admin key for the app (pass `--no-key` to opt out).
+2. You use that admin key to create an account with `POST /api/v1/accounts`. The response contains the `account_id` and an initial API key, with the secret in `bearer_token`.
+3. You send the `bearer_token` value as your API key on data routes.
+
+One app can create and manage many accounts. Each account can have up to 3 active API keys at a time.

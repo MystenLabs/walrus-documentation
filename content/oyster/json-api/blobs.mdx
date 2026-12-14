@@ -629,7 +629,7 @@ Reads by blob ID always return `Content-Type: application/octet-stream`, whateve
 
 ## How Oyster computes the blob ID
 
-Oyster uses the Walrus blob ID. It erasure-encodes the uploaded bytes and derives the blob ID from the encoding metadata: the Merkle root of the encoded slivers, the encoding type and the unencoded length. The blob ID is a URL-safe base64 string. The same data always produces the same blob ID, regardless of which bucket or key holds it, so you can pass the value from an upload response directly to `GET /api/v1/blobs/by-blob-id/{blob_id}`.
+Oyster uses the Walrus blob ID. It erasure-encodes the uploaded bytes and derives the blob ID from the encoding metadata: the Merkle root of the encoded slivers, the encoding type and the unencoded length. On Walrus the blob ID is a URL-safe base64 string; the local store returns a hex-encoded BLAKE2s-256 hash instead, like the example IDs in the responses on this page. Treat `blob_id` as opaque. The same data always produces the same blob ID, regardless of which bucket or key holds it, so you can pass the value from an upload response directly to `GET /api/v1/blobs/by-blob-id/{blob_id}`.
 
 ## What is a `StoragePool`?
 
@@ -638,3 +638,12 @@ A `StoragePool` is a Sui object that Oyster creates for your account on the firs
 Walrus storage is epoch-scoped, not time-scoped. The pool's `end_epoch` defines the lifetime of every blob it holds, and Oyster records it as the account's `pool_end_epoch`. A new pool starts with `POOL_INITIAL_EPOCHS_AHEAD` of runway (default `5`).
 
 The background extension worker (`oysterd extend`) keeps each pool ahead of expiration. Your blobs persist as long as the worker runs and the account's Pearl-derived wallet has WAL and SUI to spend.
+
+## How Oyster compares encoded usage with the cap
+
+`used_encoded_bytes` reports the account pool's onchain usage in **encoded** bytes. Oyster does not convert it back to unencoded bytes before the comparison. With `avg_blob_size = 0`, Oyster rejects the upload when either of these conditions holds:
+
+- `new_unencoded > max_unencoded`
+- `used_encoded > f(max_unencoded − new_unencoded)`
+
+Here `f` is `encoded_blob_length_for_n_shards`. To compare the fields in a `cap_exceeded` block yourself, forward-encode the remaining unencoded budget and compare the result with `used_encoded_bytes`. Because each blob pays its own metadata overhead, an account that stores many small blobs can hit the cap before its stored unencoded bytes reach `max_unencoded_bytes`. A non-zero `avg_blob_size` raises the budget; see [Lower-bound semantics](admin.mdx#lower-bound-semantics-avg_blob_size).

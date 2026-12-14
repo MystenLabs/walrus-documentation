@@ -60,10 +60,18 @@ Wire up the `withMemWal` middleware for automatic recall in AI generation pipeli
 - recall before generation
 - auto-save after generation (on by default; set `autoSave: false` to turn it off)
 
-## Read next
+The following call wraps an OpenAI model with a namespace, a memory cap, and auto-save. For every option and its default, see [AI Integration](/walrus-memory/sdk/ai-integration).
 
-- [SDK Usage](/walrus-memory/sdk/usage)
-- [AI Integration](/walrus-memory/sdk/ai-integration)
+```ts
+const model = withMemWal(openai("gpt-4o"), {
+  key: process.env.MEMWAL_PRIVATE_KEY!,
+  accountId: process.env.MEMWAL_ACCOUNT_ID!,
+  serverUrl: process.env.MEMWAL_SERVER_URL,
+  namespace: "chatbot-prod",
+  maxMemories: 5,
+  autoSave: true,
+});
+```
 
 ## What parameters do the manual methods take?
 
@@ -73,3 +81,21 @@ Both manual methods take an options object:
 - `recallManual({ vector, limit?, namespace? })`: `vector` is your precomputed query embedding (`number[]`). `limit` must be a positive integer (default 10, relayer caps at 100). You can also pass optional `scoringWeights`. Each hit contains only `blob_id` and `distance`, with no decrypted text.
 
 Both methods reject an empty or non-finite `vector` before signing. `rememberManual` rejects a missing or blank `encryptedData` string with `TypeError`.
+
+## How scoring weights affect manual recall
+
+`scoringWeights` changes the order of `recallManual()` hits, not their shape. The relayer ranks the search hits with the same composite ranker that `recall()` uses, then returns the original hits in the new order. It does not fetch from Walrus or decrypt with Seal. Each hit still contains only `blob_id` and `distance`. At default weights, the relayer returns hits in cosine-distance order.
+
+In the SDK, `scoringWeights` takes `semantic`, `recency`, `recencyHalfLifeDays`, and `importance`. The SDK sends them to the relayer as `semantic`, `recency`, `recency_half_life_days`, and `importance`. It rejects a non-finite weight (`NaN` or `Infinity`) before signing, with the error `scoringWeights.<name> must be a finite number`.
+
+## Example apps
+
+The repository includes ready-to-run apps in `apps/` that show these integration patterns:
+
+- **Chatbot:** [An AI chat app](/walrus-memory/examples/chatbot) wraps its model with `withMemWal`, so recall runs before each generation and new context saves automatically.
+- **Noter:** [A note-taking app](/walrus-memory/examples/noter) with zkLogin sign-in turns note content into structured, searchable facts through `analyze`.
+
+## Read next
+
+- [SDK Usage](/walrus-memory/sdk/usage)
+- [AI Integration](/walrus-memory/sdk/ai-integration)

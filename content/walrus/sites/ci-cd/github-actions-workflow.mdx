@@ -102,7 +102,7 @@ Only choose 1 of the following authentication methods. Providing more than 1 cau
 
 The `site-builder` tool uses a file called `ws-resources.json` to track the Sui object ID of your deployed site. This file determines whether a deployment creates a new site or updates an existing one.
 
-**First deployment (no `ws-resources.json`):** The action creates a new Walrus Site object on Sui and writes `ws-resources.json` to your `DIST` directory. If you provide `GITHUB_TOKEN` with the correct permissions, the action opens a pull request containing this new file.
+**First deployment (no `ws-resources.json`):** The action creates a new Walrus Site object on Sui and writes `ws-resources.json` to your `DIST` directory. If you provide `GITHUB_TOKEN` and the workflow has `contents: write` and `pull-requests: write` permissions, the action opens a pull request containing this new file.
 
 **Subsequent deployments (existing `ws-resources.json`):** The action reads the `object_id` from the file and updates the same site in place. The action re-uploads only changed resources.
 
@@ -167,7 +167,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy to Walrus
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
@@ -213,7 +213,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Walrus
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
@@ -230,7 +230,7 @@ To target Testnet instead of Mainnet, set `SUI_NETWORK` to `testnet`. Make sure 
 
 ```yaml
       - name: Deploy to Walrus (Testnet)
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}

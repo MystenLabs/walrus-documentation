@@ -1,7 +1,22 @@
 ---
 title: Manage Your Memory
 description: Browse, search, organize, renew, and delete the memories your Walrus Memory account holds, from the dashboard and through the SDK.
-keywords: [manage memory, browse, search, delete, namespace, epoch, renew, extend, dashboard, Walrus Memory, Walrus]
+keywords:
+  - manage memory
+  - browse
+  - search
+  - delete
+  - namespace
+  - epoch
+  - renew
+  - extend
+  - dashboard
+  - Walrus Memory
+  - Walrus
+  - recall
+  - distance
+  - blob
+  - memory space
 ---
 
 Your Walrus Memory account accumulates memories over time. See what you have stored, organize it with namespaces, renew memories before they expire, and delete the ones you no longer want, from the dashboard or through the SDK.
@@ -77,6 +92,10 @@ Storing into one namespace never affects another, and recall in `personal` never
 :::tip
 Choose namespaces before you write at scale. Because recall and restore match a namespace exactly, splitting or merging memories across namespaces later means re-writing them. A small, stable set of namespaces is easier to manage than many overlapping ones.
 :::
+
+## How to list the namespaces on an account
+
+To discover the namespaces on an account, call `listNamespaces` from the SDK (`list_namespaces` in the Python SDK, or the `memwal_namespaces` MCP tool). It returns metadata only, with no blob fetch or decryption: each namespace's name, `memory_count`, `storage_used`, and `updated_at`. Results come in pages. Pass the previous page's `next_cursor` as `cursor`, and keep paging while `has_more` is true. Namespaces are flat and exact-match, so to work with a prefix such as `proj/`, filter the names client-side and recall each one.
 
 ## How to renew memories
 

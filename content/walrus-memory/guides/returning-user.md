@@ -110,3 +110,7 @@ async restore(namespace: string, limit: number = 10): Promise<RestoreResult>
 ```
 
 The relayer clamps `limit` to `[1, 100]`, so a single call never inspects more than 100 missing blobs. `limit` caps the number of missing blobs the relayer selects from the candidates it sees, in unspecified order. It does not cap `restored` directly.
+
+## Restore candidate order
+
+The relayer's sidecar lists the `Blob` objects your account owns in unspecified order, not newest-first. The owner-wide candidate cap and `limit` both bound how much work a single restore call does. Neither one prioritizes recent blobs. A restore call therefore does not necessarily inspect your newest blobs, and you cannot rely on a repeated call at the same `limit` to reach blobs that an earlier call did not inspect.

@@ -110,3 +110,11 @@ deleted, for example **Deleted 4 memories.** The deleted memories now show the `
 
 Check the **Deleted** count in the count line at the top of the panel. It includes the
 memories you removed. Each removed memory also shows `deleted` in its **State** column.
+
+## Memory states
+
+The **State** column shows one of these values: `deletable`, `deleting`, `deleted`, `deleted_external`, `not_owner`, or `expired`.
+
+- Recall no longer returns memories in the `deleting`, `deleted`, or `deleted_external` state.
+- Memories in the `deletable`, `not_owner`, or `expired` state remain live and readable, and recall still returns them.
+- `deleted`, `deleted_external`, `not_owner`, and `expired` are terminal states. The panel no longer offers those memories for deletion.

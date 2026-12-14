@@ -222,3 +222,7 @@ Specify a different directory by passing the `--config` flag to any `site-builde
 ```sh
 $ site-builder --config /path/to/sites-config.yaml deploy <build-directory-of-a-site>
 ```
+
+## Difference between `deploy` and `publish`
+
+The `deploy` command consolidates the `publish` and `update` commands. Use `deploy` both to publish a new site and to update an existing site. The `publish` and `update` commands still appear in the help output as separate commands.

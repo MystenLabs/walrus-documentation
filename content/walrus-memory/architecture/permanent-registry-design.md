@@ -79,7 +79,7 @@ The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version
 
 Delegate keys stay registered while the account is frozen, and the owner can still remove compromised keys. Because deactivation increments the counter, no key holder can obtain a Seal key for the new counter until the owner reactivates the account. This protects memories written during the freeze. Reactivation does not increment the counter again: every key that is still a delegate is authorized for the current counter. To cut off a delegate permanently, remove its key, which also increments the counter.
 
-Rotation is forward-only. Memories written under an older counter stay readable with the older key by any delegate authorized at that time. To retract that access, re-encrypt those memories.
+Rotation is forward-only. Memories written under an older counter stay readable with the older key by any delegate authorized at that time, including a delegate you have since removed: removing a key increments the counter but does not take back an older Seal key the delegate already fetched, so it can still decrypt data encrypted under that older counter. To retract that access, re-encrypt those memories.
 
 ## Encode the owner address in the Seal key ID
 

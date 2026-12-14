@@ -146,4 +146,10 @@ Local Docker smoke tests do not produce a Nautilus attestation, so they do not p
 
 The relayer stores each `x-nonce` in Redis with an expiry derived from the timestamp window, so the record outlives the full span in which a signature stays fresh. That span includes requests signed with a future timestamp. With the default drift window of 300 seconds, the nonce TTL is 900 seconds (2 × 300 + 300). At the maximum configurable drift, the TTL is 2100 seconds.
 
+The relayer computes the TTL as `2 * drift + NONCE_TTL_BUFFER_SECS`, where `NONCE_TTL_BUFFER_SECS` is 300 seconds. You set the drift window with `AUTH_MAX_CLOCK_DRIFT_SECS`, from 0 to 900 seconds (`MAX_AUTH_CLOCK_DRIFT_SECS`). For an out-of-range or unparseable value, the relayer logs a warning and uses the default of 300 seconds.
+
 The relayer writes the nonce only after the signature verifies. It rejects any request whose nonce already exists. If Redis is unavailable, the relayer rejects all signed requests instead of skipping the replay check.
+
+## Stale delegate-key cache entries
+
+The relayer populates the delegate-key cache lazily during authentication and does not trust it on its own. After an owner removes a delegate key onchain, the relayer can keep accepting it until its cached verification expires (up to 30 seconds, longer while the relayer cannot read the chain; see [how quickly delegate key removal takes effect](/walrus-memory/contract/delegate-key-management#how-quickly-does-delegate-key-removal-take-effect)). The next onchain check then fails and the relayer evicts the cached entry. It does not fall back to scanning `AccountRegistry`. When verification fails, the relayer returns `401` after a constant 100 ms delay, so response timing does not reveal whether the account exists.

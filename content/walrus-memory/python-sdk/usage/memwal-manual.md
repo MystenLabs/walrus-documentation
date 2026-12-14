@@ -112,7 +112,7 @@ All four manual entry points exist on both `MemWal` (async) and `MemWalSync` (sy
 
 ## Fields in the remember_manual result
 
-In the result, `id` is a UUID that the relayer assigns to the stored memory record. `blob_id` is the Walrus blob ID of the uploaded ciphertext, `owner` is the owner address, and `namespace` is the namespace the relayer used.
+The result carries four fields: `id` (a UUID that the relayer assigns to the stored memory record), `blob_id` (the Walrus blob ID of the uploaded ciphertext), `owner` (the owner address), and `namespace` (the namespace the relayer used).
 
 ## Fields in the `recall_manual` result
 
@@ -124,3 +124,12 @@ Each hit in `hits.results` carries these fields. None of them contain decrypted 
 - `importance`: The importance score stored with the memory.
 
 The relayer's `/api/recall/manual` endpoint returns the hits in `results` together with a `total` count.
+
+## Vector validation errors
+
+The relayer checks every vector you supply to `remember_manual` and `recall_manual`. For `remember_manual`, it runs this check before it makes any paid upload to Walrus. The relayer rejects the request with a `BadRequest` error in these cases:
+
+- The vector does not have exactly 1536 dimensions. The error message reads `vector must have exactly 1536 dimensions, got <length>`, where `<length>` is the length you sent.
+- A component is not finite (NaN or infinity). The error message names the index of the first such component.
+
+To avoid both errors, pass the vector that `embed` returns.
