@@ -1,7 +1,19 @@
 ---
 title: "oyster-cli Quick Start"
 description: Use oyster-cli to manage Oyster buckets, blobs, tags, app admin keys, and accounts from the command line.
-keywords: [ oyster-cli, Oyster, CLI, buckets, blobs, blob tags, admin keys, accounts, webhooks ]
+keywords:
+  - oyster-cli
+  - Oyster
+  - CLI
+  - buckets
+  - blobs
+  - blob tags
+  - admin keys
+  - accounts
+  - webhooks
+  - oysterd
+  - client.yaml
+  - content-type detection
 ---
 
 `oyster-cli` is a command-line tool for interacting with Oyster. It wraps
@@ -20,7 +32,7 @@ cargo install --path crates/oyster-cli
 
 The package installs a binary named `oyster`. `oysterd` is the Oyster server binary. Operators run it, and it also provides the `oysterd app` subcommands for managing apps and admin keys. To work with an existing deployment, you need only `oyster`.
 
-## Configuration
+## How to configure the CLI {#configuration}
 
 The CLI looks for a config file in this order:
 
@@ -85,7 +97,7 @@ oyster --url http://localhost:3000/api/v1 --api-key "your-key" list-buckets
 | `--api-key <KEY>` | API key (overrides the context's `api_key`) |
 | `--json` | Output JSON instead of human-readable format |
 
-## Bucket management
+## How to manage buckets {#bucket-management}
 
 Use the following commands to create, list, and delete buckets.
 
@@ -116,7 +128,7 @@ oyster delete-bucket my-bucket
 The bucket must be empty. Delete all blobs first, or the server returns
 an error.
 
-## Storing and reading blobs
+## How to store and read blobs {#storing-and-reading-blobs}
 
 Use the following commands to upload, download, list, and delete blobs.
 
@@ -257,9 +269,9 @@ oyster info
 
 Shows which config file the CLI loads, the server URL, and the API key prefix.
 
-## App admin-key management
+## How to manage app admin keys {#app-admin-key-management}
 
-Apps are first-class principals that authenticate admin app-management calls
+Apps are first-class principals that authenticate [admin app-management calls](../json-api/admin.mdx)
 (creating accounts, issuing API keys and S3 access keys) independently of
 end-user API keys. They need a way to store the per-app admin key without
 leaking it through shell history. The CLI persists admin keys under
@@ -322,7 +334,7 @@ oyster app webhook clear
 
 See [Webhooks](webhooks.mdx) for the delivery signature format.
 
-## Account management
+## How to manage accounts {#account-management}
 
 Once a context has at least one app with an `admin_key`, the
 `oyster app account` subcommand tree manages the accounts that app
@@ -477,7 +489,7 @@ the file extension:
 
 ## Where does the --app flag go?
 
-`--app <name>` is not one of the top-level global flags (`--config`, `--context`, `--url`, `--api-key`, and `--json`). It is scoped to the `oyster app account` subcommand tree. Use it only with `oyster app account` commands, and only when the active context defines more than one app.
+`--app <name>` is not one of the top-level global flags (`--config`, `--context`, `--url`, `--api-key`, and `--json`). It applies to the `oyster app` subcommands, such as `oyster app account` and `oyster app webhook`, and you need it only when the active context defines more than one app.
 
 ## How do you get an API key?
 

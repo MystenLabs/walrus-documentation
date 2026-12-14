@@ -178,3 +178,7 @@ The first time you run `memwal-mcp login` in a terminal, it asks whether to turn
 To turn automatic memory off for one server process only, set `MEMWAL_AUTO_SAVE=0`. Turning it on requires `memwal-mcp auto-save on` or the login prompt.
 
 The MCP server has no delete tool, so the agent cannot remove a memory it already saved. To delete saved memories, use the dashboard delete flow in [Delete old memories](/walrus-memory/guides/delete-old-memories) or the Security Delete API in [Delete memories programmatically](/walrus-memory/guides/delete-memories-programmatically). Deletion is permanent.
+
+## Node.js version requirements
+
+The Node.js minimums are security-patch levels, not API requirements. Use 22.23.4+ within 22.x, 24.22.1+ within 24.x, or 26.12.1+ within 26.x. The package `engines` field describes API compatibility, not the minimum security patch. For the reason behind these versions, see the [October 2026 Node.js security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).

@@ -129,7 +129,7 @@ This is useful as an emergency kill switch if a key is compromised.
 
 ## How quickly does delegate key removal take effect?
 
-The relayer caches each successful delegate key verification for up to 30 seconds, keyed by account and public key. After you remove a key onchain, that key can keep authenticating at the relayer for at most 30 seconds, until its cached verification expires. While the relayer cannot read the chain, it keeps serving a cached verification for up to 10 minutes past that window, so a removed key can authenticate for up to about 10.5 minutes during an outage. Removal also does not take back plaintext the delegate already read or decryption keys it already obtained.
+The relayer caches each successful delegate key verification for up to 30 seconds, keyed by account and public key. After you remove a key onchain, that key can keep authenticating at the relayer for at most 30 seconds, until its cached verification expires. While the relayer cannot read the chain, it keeps serving a cached verification for up to 10 minutes past that 30-second window, so a removed key can authenticate for up to about 10.5 minutes in total during an outage. Removal also does not take back plaintext the delegate already read or decryption keys it already obtained.
 
 ## How Seal controls decryption access
 
@@ -139,3 +139,14 @@ The relayer caches each successful delegate key verification for up to 30 second
 - The account is active. If you deactivate the account, the policy denies all Seal access.
 
 Delegate authorization is account-wide. A namespace changes the Seal identity, but it does not stop another delegate on the same account from requesting that key.
+
+## Where do you get the registry ID?
+
+The `registryId` parameter is the object ID of the shared onchain `AccountRegistry` for your Walrus Memory deployment. Like `packageId`, its value depends on the network you target. For the network-specific values, see [Network IDs](/walrus-memory/contract/overview#network-ids).
+
+Browser apps usually read the registry ID from a build-time public variable instead of hard-coding it:
+
+- `VITE_MEMWAL_REGISTRY_ID`: Onchain registry object ID for a Vite app build
+- `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`: Onchain registry object ID for a Next.js app build
+
+The registry ID is a public value, so it is safe to expose in a browser build. Do not reuse the relayer's server variable `MEMWAL_REGISTRY_ID` for this purpose.

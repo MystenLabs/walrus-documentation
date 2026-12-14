@@ -138,3 +138,12 @@ A committee uses a different key server object from the independent servers. Kee
 ## Sui signer rules for `MemWalManual`
 
 Provide exactly one of `suiPrivateKey` or `walletSigner`. Neither field takes precedence over the other. When you pass both, creating the `MemWalManual` client throws `MemWalManual: provide suiPrivateKey OR walletSigner, not both`. When you pass neither, it throws `MemWalManual: provide either suiPrivateKey or walletSigner`.
+
+## What do the middleware-only fields control?
+
+Before each LLM call, the middleware uses the last user message as a search query, recalls relevant memories, and injects them into the prompt. After each call, it can analyze the last user message and save important facts in the background without blocking the response. The middleware-only fields control these steps:
+
+- `maxMemories`: The maximum number of memories the middleware injects per request.
+- `minRelevance`: The minimum similarity score, from 0 to 1, that a recalled memory needs for the middleware to include it.
+- `autoSave`: Whether the middleware analyzes the last user message after generation and saves the facts it extracts.
+- `debug`: Whether the middleware writes debug logs to `console.warn` with a `[Walrus Memory]` prefix.

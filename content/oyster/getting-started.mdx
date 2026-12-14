@@ -294,6 +294,14 @@ authentication. To compare this with the public JSON API reads, see
 
 For the full S3 API reference, see **[S3 API Reference](s3-api/index.mdx)**.
 
+## Content type when you omit the header
+
+If a `PUT` blob request has no `Content-Type` header, Oyster stores `application/octet-stream` as the blob's content type. `curl --data-binary` sends `application/x-www-form-urlencoded` unless you set the header, so add `-H "Content-Type: image/png"` to the upload from disk. To change the type of an existing blob, send its new `content_type` to `PATCH /api/v1/buckets/{bucket_name}/blobs/{key}/metadata`.
+
+## How many API keys can an account have?
+
+Each account can have up to 3 active API keys. When an account already has 3 active API keys, a request to create another key fails with HTTP 409 and the error `conflict: api key limit reached (3)`. To rotate a key at the cap, revoke an existing key first with `DELETE /api/v1/accounts/{account_id}/api-keys/{key_id}`, then create the new key. See the [Admin API docs](json-api/admin.mdx#create-api-key) for details.
+
 ## What's next
 
 - **[JSON API Reference](json-api/index.mdx)**: detailed documentation of

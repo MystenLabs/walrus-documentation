@@ -243,7 +243,7 @@ Before you adopt Walrus Memory, check its supported runtimes and fixed design co
 
 The `withMemWal` middleware accepts models that implement either the `LanguageModelV2` or the `LanguageModelV3` interface from the AI SDK.
 
-You do not need to configure the version. `wrapLanguageModel` from the `ai` package detects it internally.
+You do not need to configure the version. `wrapLanguageModel` from the `ai` package detects it internally. The middleware declares `specificationVersion: 'v3'`, which AI SDK v6 requires and earlier versions ignore.
 
 ## Who pays for storage with the managed relayer?
 

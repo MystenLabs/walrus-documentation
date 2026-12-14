@@ -60,7 +60,7 @@ All blobs on Walrus are public, so Walrus Memory encrypts private memory with Se
 
 ## Initialize the clients
 
-Create the client-managed client with `MemWalManual.create`. Pass the delegate key, relayer URL, a Sui signer (`suiPrivateKey` or `walletSigner`), an embedding API key, and the onchain IDs:
+Create the client-managed client with `MemWalManual.create`. Pass the delegate key, relayer URL, a single Sui signer (either `suiPrivateKey` or `walletSigner`, not both, as the `// OR walletSigner` comment in the example indicates), an embedding API key, and the onchain IDs:
 
 ```ts
 const manual = MemWalManual.create({

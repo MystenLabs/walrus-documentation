@@ -128,3 +128,7 @@ Each audit row has the columns `id`, `app_id`, `actor_admin_key_id`, `event_type
 - `admin_key.revoked_via_web`: `key_id` and `user_id`
 
 Oyster writes the revocation event only when the request revokes an active key that belongs to the session's app. The HTTP API does not expose audit events. Query the `audit_events` table directly and filter by `app_id` and `event_type`.
+
+## What happens when you reach the key cap?
+
+When an app already holds the maximum number of active admin keys set by `OYSTER_MAX_ADMIN_KEYS_PER_APP` (default `5`), issuing another key (`POST /signup/keys/issue`) fails with HTTP status 409 (Conflict). Oyster shows a **Key limit reached** page that states how many active keys the app has and asks the user to revoke a key they no longer use and then try again. Oyster issues no key and writes no issuance audit event. To continue, revoke an unused key in the dashboard, then issue the new key.

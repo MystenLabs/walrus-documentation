@@ -117,3 +117,7 @@ The relayer rejects a delegate key that exists locally but is not registered on 
 ## How is the one-account-per-address limit enforced?
 
 The `memwal::account` smart contract enforces the one-account limit onchain through the `AccountRegistry`, not through the relayer or SDK. `create_account(registry, clock)` creates one `MemWalAccount` per address. To check whether an address already has an account before you create one, call `has_account(registry, addr)`.
+
+## Delegate public key format
+
+Pass the delegate public key to `addDelegateKey` and `removeDelegateKey` as a raw Ed25519 public key, either as a 32-byte `Uint8Array` or as a hex string. The SDK converts a hex string to bytes and throws `Invalid Ed25519 public key length` if the key is not 32 bytes. `generateDelegateKey()` returns `publicKey` as a `Uint8Array`, so you can pass it directly. In hex form, the key is 64 characters without a `0x` prefix. This is the same value that the dashboard shows as the Agent ID and that `memwal.getPublicKeyHex()` returns. The contract derives the delegate's Sui address from this public key onchain.
