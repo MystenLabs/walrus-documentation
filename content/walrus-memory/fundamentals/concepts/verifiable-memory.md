@@ -95,3 +95,7 @@ When you open your `MemWalAccount` object on a Sui explorer, for example [Suisca
 - `created_at`: When the account was created, in epoch milliseconds.
 
 The relayer's public read of an owner's delegate keys lists each onchain key with `public_key` (64 lowercase hex characters, no `0x` prefix), `sui_address`, `label`, and `created_at`. Match these values against the explorer view.
+
+## Look up a blob ID on Walrus Scan
+
+For the integrity check, take the `blob_id` from a `rememberAndWait` or `recall` result and look it up on [Walrus Scan](https://walruscan.com). A blob ID that resolves on Walrus Scan confirms that Walrus stores the encrypted memory blob and that nobody changed it. The check covers the ciphertext only. Seal encryption, not content-addressing, protects the plaintext inside.
