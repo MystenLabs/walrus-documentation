@@ -58,7 +58,7 @@ Because a new version is a new blob with a new ID, the chain of blob IDs over ti
 
 Your memory is anchored to a `MemWalAccount` object on Sui. Ownership of that account, and the authorization of the delegate keys that can act on it, are enforced onchain by the smart contract, not by the relayer. A compromised or malicious relayer cannot change who owns an account or forge delegate permissions. It can serve requests, but it cannot rewrite the ownership record.
 
-This is what makes the memory portable and censorship-resistant: control follows the onchain account, so you can move to a different relayer, or self-host one, without losing ownership. For the full enforcement model, see [Ownership and access](/walrus-memory/fundamentals/concepts/ownership-and-access) and the [data flow and security model](/walrus-memory/fundamentals/architecture/data-flow-security-model).
+This is what makes the memory portable and censorship-resistant: control follows the onchain account, so you can move to a different relayer, or self-host one, without losing ownership. If a relayer withholds service or serves a degraded index, that is the recourse: switch relayers and call `restore` for each namespace to re-index your blobs from Walrus. For the full enforcement model, see [Ownership and access](/walrus-memory/fundamentals/concepts/ownership-and-access) and the [data flow and security model](/walrus-memory/fundamentals/architecture/data-flow-security-model).
 
 ## How does Walrus keep memory durable? {#decentralized-durability}
 

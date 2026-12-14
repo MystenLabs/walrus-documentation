@@ -131,6 +131,14 @@ Submit up to 20 memories in one request and return the accepted job IDs immediat
 
 Submit a bulk remember request and wait until every job reaches a terminal state. Unlike `waitForRememberJob`, a failed or non-terminal job is reported per-item in the result rather than thrown. The one case this (and `waitForRememberJobs`) still throws is `MemWalRateLimitedError` (`status` 429): every status read was rate-limited, including a final confirming read after the deadline, so none of the batch's writes could be confirmed.
 
+### `waitForRememberJobs(jobIds, namespaces?, opts?): Promise<RememberBulkResult>`
+
+Poll a batch of remember jobs that `rememberBulk` accepted until each one is terminal or `timeoutMs` runs out. `opts` is a `RememberBulkOptions` with `pollIntervalMs` (default `1500`) and `timeoutMs` (default `120_000`). Each entry in `namespaces` applies to the job at the same index. For a job with no entry, the wait uses the namespace that bulk status reports for that job, or the client's default namespace if status reports none.
+
+Each item in `results` carries `id`, `blob_id`, `status`, and `namespace`, plus `error` when `status` is not `done`. An item that does not settle before the deadline keeps the `timeout` status. The result also reports `total`, `succeeded`, and `failed`. `failed` counts every item that is not `done`, including `timeout` items.
+
+The method reports failed or non-terminal jobs per item instead of throwing. When every status read for the batch is rate-limited, it throws `MemWalRateLimitedError` with `status` 429 and a `jobIds` array that lists the unconfirmed jobs. A 2xx bulk status response without a `results` array raises an SDK error that names the endpoint, and the SDK does not retry it.
+
 ### `recall(params): Promise<RecallResult>`
 
 Search for memories matching a natural language query, scoped to `owner + namespace`.
@@ -415,6 +423,15 @@ Check relayer health. Does not require authentication, a successful response con
 ### `compatibility(): Promise<RelayerVersionMetadata>`
 
 Fetch and validate the relayer compatibility contract from `/version`. Protected SDK calls run this check before signing the first request and raise `MemWalCompatibilityError` when the SDK/relayer pair is unsupported.
+
+The returned object has these fields:
+
+- `relayerVersion`: the relayer version, as a string.
+- `apiVersion`: the relayer API version, as a string.
+- `minSupportedSdk`: the minimum SDK versions that the relayer accepts, as strings in `typescript`, `python`, and `mcp`.
+- `featureFlags`: the relayer's feature flags, as a map of names to booleans.
+- `deprecations`: the relayer's deprecation notices.
+- `build`: the relayer's build metadata.
 
 ### `getPublicKeyHex(): Promise<string>`
 

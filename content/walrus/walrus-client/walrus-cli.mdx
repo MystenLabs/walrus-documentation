@@ -64,6 +64,12 @@ $ walrus --help
 
 Each subcommand of `walrus` can also be called with `--help` to print its specific arguments and their meaning.
 
+### What is a configuration context?
+
+A context is a named entry under the `contexts` key of `client_config.yaml`. Each context holds a complete client configuration for one deployment, such as the `system_object` and `staking_object` for Testnet or Mainnet. The `default_context` key names the context the client uses when you omit `--context`.
+
+If you pass a context name that the file does not define, the command fails and lists the contexts the file does define. A configuration file can also hold a single configuration without a `contexts` key. With such a file, passing `--context` fails with `cannot specify context when using a single-context configuration file`.
+
 ### Switching contexts
 
 If you have multiple contexts in your configuration file, you can specify the context for each command using the `--context` option. Generate a `bash`, `zsh`, or `fish` completion script with `walrus completion` and place it in an appropriate directory like `~/.local/share/bash-completion/completions`.

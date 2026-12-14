@@ -135,3 +135,10 @@ The following table summarizes the difference:
 | Memory tools (`memwal_remember`, `memwal_recall`, and so on) | Yes | Yes |
 | Lifecycle hooks | No | Yes |
 | Agent prefers `memwal_*` tools over built-in memory | Best effort, varies by client and model | Instructed by the `SessionStart` hook |
+
+## Plugin tool names and MCP tool names
+
+The OpenClaw plugin and the Walrus Memory MCP server use different tool names:
+
+- **OpenClaw plugin:** Registers the optional tools `memory_search` and `memory_store`. To enable them, add them to `tools.allow` in your agent profile. Hooks work without these tools.
+- **MCP server:** Exposes the `memwal_*` tools, such as `memwal_remember`, `memwal_recall`, `memwal_remember_bulk`, and `memwal_health`.

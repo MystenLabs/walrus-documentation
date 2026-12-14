@@ -248,3 +248,13 @@ If `openclaw memwal stats` reports the plugin as connected but the logs never sh
 ## Which config key sets the relayer URL?
 
 The plugin reads the relayer URL from the `serverUrl` field in the `config` block. Only `privateKey` expands `${ENV_VAR}` references. The plugin keeps `serverUrl` and every other field literal, so a secret cannot land in `serverUrl`. Write the full relayer URL as the value instead of an environment variable reference.
+
+## Why is it called a delegate key?
+
+Walrus Memory does not use your owner wallet for day-to-day calls. Instead, a delegate key, an Ed25519 key pair, acts on behalf of the account owner:
+
+- The account owner registers the delegate public key onchain in your `MemWalAccount`.
+- Your client signs each request with the delegate private key.
+- The relayer verifies the signature, then looks up the public key in the account's onchain `delegate_keys` list to resolve the owner.
+
+The owner manages the account and its delegates, so you can revoke a delegate key from the [Walrus Memory dashboard](https://memory.walrus.xyz) without exposing your owner wallet. Losing a delegate key does not lose your memories. Create a new delegate key on the dashboard, and it reads the memories you wrote with the old one.

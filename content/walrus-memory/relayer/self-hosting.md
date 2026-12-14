@@ -116,6 +116,7 @@ The relayer reads its configuration from environment variables, grouped by how l
 - `MEMWAL_PACKAGE_ID`
 - `MEMWAL_REGISTRY_ID`
 - `SERVER_SUI_PRIVATE_KEY` or `SERVER_SUI_PRIVATE_KEYS`
+- `SUI_GRPC_URL`
 - `SIDECAR_AUTH_TOKEN`: Shared secret for Rust-to-sidecar calls. The sidecar refuses to start without it.
 
 ### Recommended
@@ -300,3 +301,11 @@ The rate limits count weighted requests, not raw requests. The relayer's rate li
 - `recall`: 1
 
 The relayer normalizes a trailing slash in the path before it looks up the weight. The owner-scoped read API (`/v1/owners/{owner}/{namespaces,memories,agents}`) does not spend this budget, because it has its own dedicated rate limit. When a request exceeds any limit, the relayer returns `429 Too Many Requests` with a JSON body and a `Retry-After` header.
+
+## How to change the sidecar port
+
+If **port 9000** is already in use, set `SIDECAR_PORT` to a free port and set `SIDECAR_URL` to the matching loopback URL, for example `SIDECAR_PORT=9100` and `SIDECAR_URL=http://localhost:9100`. The sidecar listens on `SIDECAR_PORT`, and the Rust relayer reaches it through `SIDECAR_URL`. With a loopback `SIDECAR_URL`, the sidecar also binds a Seal listener on the next port. For the default `http://localhost:9000`, that listener uses `127.0.0.1:9001`, so keep both ports free.
+
+## How to point the SDK at your relayer
+
+To route SDK traffic to your self-hosted relayer, set the `serverUrl` field in the config object that you pass to `MemWal.create`. Use the public URL of your relayer in place of a managed relayer URL such as `https://relayer.memory.walrus.xyz`. The other fields, `key`, `accountId`, and `namespace`, work the same way as with the managed relayer.

@@ -85,7 +85,7 @@ use any valid region string, for example `us-east-1`.
 ### ETag format
 
 ETags are always the MD5 digest of the object content, even for large
-objects. There is no multipart ETag format, because Oyster does not support multipart upload.
+objects. There is no multipart ETag format, because Oyster does not support multipart upload. Oyster sends each ETag as the hex-encoded MD5 digest in double quotes, for example `"9a0364b9e99bb480dd25e1f0284c8555"`, the same format AWS S3 uses for single-part uploads. The JSON API's `md5` field holds the same digest without quotes.
 
 ### Conditional request headers
 

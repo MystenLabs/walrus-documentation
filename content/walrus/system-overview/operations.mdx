@@ -188,7 +188,7 @@ Replace `<blob-object-id>` with the blob's Sui object ID that the `walrus store`
 
 ## Manage blob attributes
 
-Walrus lets you associate a set of key-value attribute pairs with a Sui object. While the keys and their values can be arbitrary strings to accommodate any needs, aggregators convert specific keys to HTTP headers when serving blobs. Each aggregator can decide which headers it allows through the `--allowed-headers` CLI option. You can view the defaults through `walrus aggregator --help`.
+Walrus lets you associate a set of key-value attribute pairs with a Sui object. While the keys and their values can be arbitrary strings to accommodate any needs, aggregators convert specific keys to HTTP headers when serving blobs. Each aggregator can decide which headers it allows through the `--allowed-headers` CLI option. You can view the defaults through `walrus aggregator --help`. On `/v1/blobs/by-object-id/{blob_object_id}`, the aggregator copies an attribute into a response header only when its key is on the allow-list (case-insensitive) and the response doesn't already set that header. The default list is `content-type`, `authorization`, `content-disposition`, `content-encoding`, `content-language`, `content-location`, and `link`.
 
 The following command sets attributes `key1` and `key2` to values `value1` and `value2`, respectively.
 
