@@ -1,5 +1,24 @@
 [
   {
+    "id": "walrus-testnet-v1.62.0",
+    "date": "2026-12-12T00:36:05Z",
+    "category": "walrus",
+    "title": "Walrus v1.62.0",
+    "description": null,
+    "badge": "Testnet",
+    "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.62.0",
+    "changes": [
+      {
+        "text": "The event blob writer of a new storage node could start at the wrong position and never get its event blobs certified. The node now retries reading the latest certified event blob at startup, logs a warning if that fails, and builds its first event blob correctly in that case.",
+        "url": "https://github.com/MystenLabs/walrus/pull/3985"
+      },
+      {
+        "text": "Added the `blob_info_snapshot.include_invalid_blobs_from_epoch` config option. Blob info snapshots written at boundaries from that epoch on include the invalidated blob IDs (snapshot format version 2). It is unset by default, so snapshots are unchanged and no action is needed.",
+        "url": "https://github.com/MystenLabs/walrus/pull/3961"
+      }
+    ]
+  },
+  {
     "id": "walrus-mainnet-v1.61.0",
     "date": "2026-12-09T18:22:50Z",
     "category": "walrus",
