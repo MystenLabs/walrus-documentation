@@ -358,3 +358,25 @@ Capacity increases and decreases, burning expired blobs, and destroying a pool d
 - **Letting a pool expire with live data.** All blobs in a pool become unavailable at the pool's end epoch, silently and at once. Monitor the end epoch from `storage_pool_status` and extend ahead of time.
 - **Registering everything as permanent.** Permanent pooled blobs pin their capacity until the pool expires, which defeats the capacity-reuse benefit. Default to deletable unless you specifically need the non-deletability guarantee.
 - **Sharing the pool object directly.** A shared `StoragePool` is writable by everyone. Use the `blob_bucket` wrapper or your own capability-gated object for shared infrastructure.
+
+## Signature of `register_pooled_blob`
+
+`register_pooled_blob` takes a `&mut TxContext` as its final parameter, after the WAL coin that pays the write fee:
+
+```move
+public fun register_pooled_blob(
+    self: &mut System,
+    storage_pool: &mut StoragePool,
+    blob_id: u256,
+    root_hash: u256,
+    unencoded_size: u64,
+    encoding_type: u8,
+    deletable: bool,
+    write_payment: &mut Coin<WAL>,
+    ctx: &mut TxContext,
+) {
+```
+
+## How long does added pool capacity last?
+
+Increasing capacity always covers the pool's remaining lifetime, from the current epoch up to the pool's end epoch. The Move function `increase_storage_pool_capacity` takes no epoch count, and the Rust client computes the epochs to pay for as the pool's end epoch minus the current epoch. A requested `epochs_ahead` value has no effect on the added capacity. To cover more epochs, extend the pool's lifetime separately. The client also rejects the call if the pool is no longer active.
