@@ -178,3 +178,7 @@ The first time you run `memwal-mcp login` in a terminal, it asks whether to turn
 To turn automatic memory off for one server process only, set `MEMWAL_AUTO_SAVE=0`. Turning it on requires `memwal-mcp auto-save on` or the login prompt.
 
 Saved memories are permanent because Walrus is immutable storage. You can stop saving new memories, but you cannot delete one you already saved.
+
+## Node.js version requirements
+
+The Node.js minimums are security-patch levels, not API requirements. Use 22.23.4+ within 22.x, 24.22.1+ within 24.x, or 26.12.1+ within 26.x. The package `engines` field describes API compatibility, not the minimum security patch. For the reason behind these versions, see the [October 2026 Node.js security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
