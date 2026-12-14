@@ -142,3 +142,23 @@ Polling starts immediately, then grows 1.5× toward a 5s cap with ±25% jitter.
 ## What is a delegate key?
 
 A delegate key is an Ed25519 key pair that signs Walrus Memory requests for your account, so day-to-day calls do not use your owner wallet. You generate it, for example from the [Walrus Memory dashboard](https://memory.walrus.xyz), and the account owner registers its public key onchain in your `MemWalAccount`. The dashboard does this registration when you create the key there. On every request, the relayer verifies the signature and looks up the public key in your account's onchain `delegate_keys` list. Authentication fails for a key that the owner has not registered, or registered on a different account or network. See [Delegate key management](/walrus-memory/contract/delegate-key-management).
+
+## What does analyze return?
+
+`analyze` extracts memorable facts through an LLM and enqueues one background remember job per fact. It returns an `AnalyzeResult`:
+
+```python
+AnalyzeResult(
+    facts: list[AnalyzedFact],  # AnalyzedFact(text, id, blob_id)
+    fact_count: int,
+    job_ids: list[str],
+    status: str,
+    owner: str,
+)
+```
+
+`AnalyzeResult.total` is a backward-compat alias for `fact_count`. To wait for every fact job to settle, call `analyze_and_wait(text, namespace=None, opts=None, occurred_at=None)`, which returns an `AnalyzeWaitResult`.
+
+## Polling interval and backoff
+
+The first status read runs immediately, with no delay. The `poll_interval_ms` value sets the delay before the second read, and the 100 ms minimum applies to that starting value: a smaller value, including 0, starts at 100 ms. Each later delay grows 1.5× until it reaches the 5 s cap. If you set `poll_interval_ms` above the cap, backoff is disabled and every delay uses your value.
