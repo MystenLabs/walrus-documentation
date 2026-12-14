@@ -216,13 +216,13 @@ $ sui client ptb \
 
 ### Vote abort codes
 
-The vote transaction aborts cleanly when something is wrong with the request. The abort codes you might see are listed below; code 2 is included only for reference, because it is what losing transactions abort with when multiple operators race to execute, after the first one succeeds.
+The vote transaction aborts cleanly when something is wrong with the request. Codes 0 and 1 in the following table are the vote-specific errors. The table includes code 2 only for reference, because it belongs to the execute path, where losing transactions abort when multiple operators race to execute and the first one succeeds.
 
 | Code | Name              | Meaning                                                                                                                              |
 |------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | 0    | `ENotAuthorized`  | The sender (or authorizing object) does not match the `governance_authorized` set on your pool. Check the pool on Suiscan.           |
 | 1    | `EDuplicateVote`  | Your node already voted on the current proposal. If you intended to revoke and re-cast, wait for the next epoch to refresh.          |
-| 2    | `ENoProposalForNode` | Only `execute_slashing` or `cleanup_slashing_proposals` emits this code. You should not see this from a vote transaction.         |
+| 2    | `ENoProposalForNode` | Not a vote error: `execute_slashing` aborts with this code when no open proposal exists, such as when another operator already executed it. Cleanup on a node ID with no entry is a no-op, so it does not abort. |
 
 Sui prints the abort code along with the module name in the failure output, so you can match the value against this table directly. The error names live in `walrus-sui/types/move_errors.rs`, which contains constants auto-generated from the Move source.
 
