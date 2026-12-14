@@ -112,3 +112,12 @@ Owner-token reads run the same active check, so a token minted before deactivati
 ## What happens before an account is indexed
 
 Until the indexer inserts a row for a newly created account, the relayer treats the owner as having no account. The lookup resolves to no account, so `GET /api/accounts/{owner}/exists` reports that the owner has no account, and `POST /v1/owner-tokens` fails with `400` and the message `owner has no MemWalAccount`. Both routes return the account after the indexer observes the `AccountCreated` event and inserts the row.
+
+## Choose a checkpoint store URL
+
+Set `--remote-store-url` to the Sui checkpoint store for the network where you published your Walrus Memory package:
+
+- **Mainnet:** `https://checkpoints.mainnet.sui.io`
+- **Testnet:** `https://checkpoints.testnet.sui.io`
+
+When you run the indexer from the Docker image, set the `INDEXER_REMOTE_STORE_URL` environment variable instead of passing the flag. The image fills `--remote-store-url` from it.
