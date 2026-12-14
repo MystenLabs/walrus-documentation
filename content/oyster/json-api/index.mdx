@@ -1,7 +1,7 @@
 ---
 title: "JSON API Reference"
 description: "The Oyster JSON API reference covers the base URL, Bearer token authentication, error responses, status codes, and cursor-based pagination."
-keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination, InsufficientBalance, CapExceeded, cursor-based pagination, 402 Payment Required, 412 Precondition Failed ]
+keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination, InsufficientBalance, CapExceeded, 402 Payment Required, 412 Precondition Failed ]
 ---
 
 Oyster serves the JSON API under `/api/v1/`. All requests and responses
@@ -143,9 +143,8 @@ curl -s -H "Authorization: Bearer $API_KEY" \
   "$OYSTER_URL/api/v1/buckets?limit=10&cursor=eyJjcmVhdGVk..." | jq
 ```
 
-The first request returns a body in the response format of this section.
-Copy its `next_cursor` value (shortened in the example to `eyJjcmVhdGVk...`)
-into the `cursor` parameter of the second request.
+The example cursor `eyJjcmVhdGVk...` is shortened. Pass the full
+`next_cursor` value from the previous response.
 
 ## Where is the interactive documentation? {#interactive-documentation}
 
