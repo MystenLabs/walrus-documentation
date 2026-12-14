@@ -551,3 +551,13 @@ Quilt commands and endpoints return their own error messages. Common ones includ
 - `the quilt version does not match the expected version`: the quilt uses a different format version.
 
 To inspect a quilt, list its patches through the aggregator endpoint `/v1/quilts/{quilt_id}/patches`.
+
+## Consistency check flags for `walrus read`
+
+`walrus read` accepts the `--strict-consistency-check` flag. The flag takes no value. It restores the strict consistency check that was the default before `v1.37`. The strict check fully re-encodes the blob and checks the blob ID. The default check verifies the primary sliver hashes against the metadata, which is sufficient for most cases.
+
+The `--skip-consistency-check` flag bypasses all consistency checks. Use it only when you trust the writer of the blob. Storage node authentication checks still run. The two flags conflict, so pass at most one of them.
+
+## What is a quilt?
+
+A quilt stores several files together in Walrus as one blob, with its own blob ID (the quilt ID). Each file inside the quilt is a quilt patch. Every patch has an identifier, which defaults to its filename, and can carry key-value tags when you store it with `--blobs`. Identifiers must be unique within a quilt. You can read a single patch by its quilt ID and identifier, by its quilt ID and a tag, or by its quilt patch ID, without retrieving the other files.
