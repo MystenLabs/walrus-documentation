@@ -158,7 +158,9 @@ let client = aws_sdk_s3::Client::from_conf(config);
 ```
 
 :::warning
-Always set `force_path_style: true` (or equivalent). Oyster
+Always use path-style addressing. Where your SDK requires an explicit
+setting, set `force_path_style: true` or the SDK's own setting; the name
+and usage of that setting depend on the SDK. Oyster
 uses path-style URLs (`endpoint/bucket/key`), not virtual-hosted-style
 (`bucket.endpoint/key`).
 :::
