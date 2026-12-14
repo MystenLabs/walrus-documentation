@@ -50,7 +50,7 @@ keys can reference it.
 
 Key properties of blobs:
 
-- **Public reads:** through the JSON API, anyone can download a blob by bucket name and key, or
+- **Public reads:** anyone can download a blob by bucket name and key, or
   by its content-addressed blob ID. Reads need no authentication through the JSON API; the S3-compatible API requires AWS Signature Version 4 (SigV4) authentication for every operation, including reads.
 - **Authenticated writes:** uploading, deleting, and listing blobs require
   a valid API key or S3 credentials.

@@ -104,4 +104,4 @@ database or onchain) and want to retrieve the data directly.
 - **Integrity:** The blob ID serves as a checksum; if the data becomes
   corrupted, the hash does not match.
 - **Immutable content:** A given blob ID always maps to the same data.
-    Overwriting a key: sending another `PUT` to the same bucket and key path, as in the upload examples above, creates a new blob with a new blob ID.
+  Overwriting a key with different content (another `PUT` to the same bucket and key) points the key at a new blob with a new blob ID.
