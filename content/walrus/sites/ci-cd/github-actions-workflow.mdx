@@ -144,8 +144,6 @@ Create a file at `.github/workflows/deploy-walrus-site.yml` in your repository a
 
 ## Example workflows
 
-The examples reference the action at `@v1`. The current release tag might differ, so check the [Deploy Walrus Site action](https://github.com/MystenLabs/walrus-sites-github-actions) repository and update the tag in your workflow to match.
-
 ### Static site (no build step)
 
 Use this pattern when your repository already contains deployable static files with no compilation required:
@@ -169,7 +167,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy to Walrus
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
@@ -215,7 +213,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Walrus
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
@@ -232,7 +230,7 @@ To target Testnet instead of Mainnet, set `SUI_NETWORK` to `testnet`. Make sure 
 
 ```yaml
       - name: Deploy to Walrus (Testnet)
-        uses: MystenLabs/walrus-sites-github-actions/deploy@v1
+        uses: MystenLabs/walrus-sites-github-actions/deploy@v4
         with:
           SUI_ADDRESS: ${{ vars.SUI_ADDRESS }}
           SUI_KEYSTORE: ${{ secrets.SUI_KEYSTORE }}
