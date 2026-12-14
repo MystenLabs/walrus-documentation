@@ -166,3 +166,15 @@ migration primitive is what a later move to per-account keys would use:
 derive the new address, drain the old one, re-stamp the row.
 `docs/security/SEC-F3b-key-rotation-decision.md` records the decision
 to defer per-user isolation and the conditions for revisiting it.
+
+## When does Oyster pick up a new active key version?
+
+Oyster caches Pearl's active key version when it connects and does not re-read it for each new account. Until you restart Oyster, brand-new accounts keep landing on the previous version. That version is still valid. Existing accounts always sign with their stored `key_version`, so a delayed restart affects only which version new accounts receive.
+
+## What is the extension worker?
+
+The extension worker (`oysterd extend`) is the background process that keeps every account's `StoragePool` ahead of expiration. Each run is an extension cycle: the worker claims pools that are close to their end epoch and submits an `extend_storage_pool` transaction for each one. While an account holds the rotation lock, the worker skips its pool, so neither key version signs a transaction for that account mid-move.
+
+## Migration throughput
+
+In a real run, `oysterd keys migrate` processes one account at a time and waits 100 milliseconds after each account so a large fleet does not overload the RPC. Dry runs skip the pause. The command has no concurrency flag: its only options are `--to-version`, `--account`, `--dry-run`, and `--break-lock`.
