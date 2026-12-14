@@ -72,7 +72,7 @@ When a visitor navigates to a Walrus Site URL, the portal works through the foll
 
 1. **Identify the site.** The portal reads the subdomain of the request URL and resolves it to a Sui object ID. The subdomain is either a SuiNS name or a Base36-encoded object ID (see [Domain isolation](#domain-isolation)).
 2. **Look up the resource.** The portal fetches the site object's dynamic fields from Sui and finds the entry that matches the requested URL path. This entry contains the Walrus identifier for the resource and any custom response headers.
-3. **Fetch the content.** The portal retrieves the resource bytes from a Walrus aggregator using that identifier. Because Walrus stores site resources as quilt patches, the aggregator reconstructs only the requested patch, not the full quilt.
+3. **Fetch the content.** The portal retrieves the resource bytes from a Walrus aggregator using that identifier. Because Walrus stores site resources as quilt patches, the portal requests the individual patch for the resource rather than the full quilt.
 4. **Return the response.** The portal sends the bytes back to the browser with the headers from the site object.
 
 The portal repeats this sequence for every resource the browser subsequently requests, for example, stylesheets, scripts, or images referenced by `index.html`.
@@ -86,7 +86,7 @@ A shared portal must isolate the Walrus Sites it serves from each other. Without
 The portal derives the subdomain from the site's Sui object ID in one of 2 ways:
 
 - **SuiNS name:** A human-readable name registered through [SuiNS](https://suins.io/) and pointed at the site's object ID, for example `flatland` in `https://flatland.wal.app`.
-- **Base36-encoded object ID:** The full object ID re-encoded in Base36, which fits within the 63-character subdomain limit (a hex-encoded Sui object ID requires 64 characters) and is case-insensitive, unlike Base64 or Base58.
+- **Base36-encoded object ID:** Alternatively, the subdomain can be the site's object ID re-encoded in Base36, which is case-insensitive, unlike Base64 or Base58. A hex-encoded Sui object ID requires 64 characters, which exceeds the 63-character subdomain limit.
 
 :::danger
 
