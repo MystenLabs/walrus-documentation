@@ -117,4 +117,4 @@ The middleware builds on 2 SDK methods that you can call yourself: `recall()` to
 
 ## What is a Seal session?
 
-The Seal session that `preflightTimeoutMs` bounds is a Seal `SessionKey`. The SDK sends it to the relayer in the `x-seal-session` header, and the relayer uses it for Seal decrypt operations. It replaces the legacy `x-delegate-key` header, which carries the delegate private key itself. Building a Seal session contacts Sui, so the SDK gives that step its own deadline.
+The Seal session that `preflightTimeoutMs` bounds is a Seal `SessionKey`. The SDK sends it to the relayer in the `x-seal-session` header, and the relayer uses it for Seal decrypt operations. It replaces the legacy `x-delegate-key` header, which carried the delegate private key itself. The session is ephemeral, with a 5-minute time to live (TTL), scoped to the relayer's `packageId`. Building a Seal session contacts Sui, so the SDK gives that step its own deadline.
