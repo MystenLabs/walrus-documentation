@@ -117,4 +117,4 @@ The **State** column shows one of these values: `deletable`, `deleting`, `delete
 
 - Recall no longer returns memories in the `deleting`, `deleted`, or `deleted_external` state.
 - Memories in the `deletable`, `not_owner`, or `expired` state remain live and readable, and recall still returns them.
-- `deleted` and `deleted_external` are terminal states.
+- `deleted`, `deleted_external`, `not_owner`, and `expired` are terminal states. The panel no longer offers those memories for deletion.
