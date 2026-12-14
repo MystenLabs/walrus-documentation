@@ -99,16 +99,7 @@ If `result.results` contains the stored text, the full path works inside the Wor
 
 When the budget runs out, the call throws `MemWalRememberJobTimeoutError` (`name: "MemWalRememberJobTimeout"`, `status: 504`) with `lastStatus` and `serverError`. A wait timeout does not cancel the write or prove it failed. In a request handler, you can persist `job.job_id` and check it again later instead of blocking until the job finishes.
 
-## What is the relayer?
-
-The relayer is the backend service that processes all SDK requests. It exposes a REST API and handles blockchain transactions, encryption, embeddings, and Walrus storage for you. You have two options:
-
-- **Managed relayer:** Walrus Foundation provides [hosted endpoints](/relayer/public-relayer) as a public good, at `https://relayer.memory.walrus.xyz` for Mainnet and `https://relayer.dev.memwal.ai` for Testnet. It has no SLA, so plan for interruptions.
-- **Self-hosted relayer:** You [deploy your own](/relayer/self-hosting) with access to a wallet funded with WAL and SUI.
-
-The relayer sees plaintext during encryption and embedding, so you trust its operator with that data.
-
-## Resume a remember job in a later request
+## How to resume a remember job in a later request
 
 A later request can resume the job from its stored ID. Call `getRememberStatus` for a single status read, or call `waitForRememberJob` with the same job ID to keep waiting within that request's budget.
 
