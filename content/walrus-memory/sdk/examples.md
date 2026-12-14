@@ -121,13 +121,13 @@ Structured summaries usually recall better than raw transcripts because they kee
 
 It returns `id`, `blob_id`, `owner`, and `namespace`.
 
-`recallManual({ vector, limit?, namespace? })` accepts a pre-computed query embedding vector, an optional `limit` (default 10, must be a positive integer), and an optional `namespace`. It returns hits that contain only `blob_id` and a numeric `distance`, with no decrypted text, so you fetch and decrypt the blobs yourself.
+`recallManual({ vector, limit?, namespace? })` accepts a pre-computed query embedding vector, an optional `limit` (default 10, must be a positive integer), and an optional `namespace`. It returns hits that contain only `blob_id` and `distance`, with no decrypted text, so you fetch and decrypt the blobs yourself.
 
 To generate an embedding vector without storing anything, call `embed(text)`.
 
 ## What recall() returns
 
-Unlike `recallManual()`, `recall()` does the decryption for you. The relayer verifies the request, embeds the query, searches, downloads from Walrus, decrypts, and returns plaintext. Each item in `results` carries the decrypted `text` and its numeric `distance`, which you can format with `.toFixed()`, so you don't need to fetch or decrypt blobs yourself:
+Unlike `recallManual()`, `recall()` does the decryption for you. The relayer verifies the request, embeds the query, searches, downloads from Walrus, decrypts, and returns plaintext. Each item in `results` carries the decrypted `text` and its `distance`, so you don't need to fetch or decrypt blobs yourself:
 
 ```ts
 for (const memory of recalled.results) {
