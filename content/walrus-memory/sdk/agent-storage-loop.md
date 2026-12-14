@@ -276,3 +276,7 @@ If every status read for the batch is rate-limited, the call throws `MemWalRateL
 - `failed`: The number of jobs that did not reach `done`.
 
 Each entry in `results` carries `id` (the job ID), `blob_id`, `status`, `namespace`, and an `error` message when the job fails. Read `blob_id` only from entries whose `status` is `done`.
+
+## What does `health()` check?
+
+`health()` is an unauthenticated liveness and version check that returns the relayer's `status` and `version`. It confirms that the relayer is reachable, but it does not validate your delegate key or account ID. A bad key or account ID surfaces on the first authenticated call, such as `remember` or `recall`. To validate credentials at boot, make a cheap authenticated call, for example a `recall` with a trivial query, and handle its error.
