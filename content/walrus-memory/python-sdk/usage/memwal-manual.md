@@ -45,7 +45,7 @@ Use these when you want to control indexing or do your own vector math. For the 
 
 ## `embed`
 
-Compute the embedding vector for text without storing anything.
+Compute the embedding vector for text without storing anything. The relayer embeds with `openai/text-embedding-3-small`, so the vector has 1536 dimensions. A vector you pass to `remember_manual` must have the same length.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/python-sdk/usage/memwal-manual.md" target="_blank" className="code-source-link">Source: python-sdk/usage/memwal-manual.md</a>
 
@@ -81,7 +81,7 @@ print(result.id, result.blob_id, result.owner, result.namespace)
 
 ## `recall_manual`
 
-Search with a pre-computed query vector. Returns `{blob_id, distance}` hits only, no decrypted text (you fetch/decrypt the blobs yourself).
+Search with a pre-computed query vector. Returns raw hits with no decrypted text. You fetch and decrypt the blobs yourself. For the fields in each hit, see [Fields in the recall_manual result](#fields-in-the-recall_manual-result).
 
 This example reuses the `memwal` client from the [`embed`](#embed) example.
 
@@ -113,3 +113,14 @@ All four manual entry points exist on both `MemWal` (async) and `MemWalSync` (sy
 ## Fields in the remember_manual result
 
 In the result, `id` is a UUID that the relayer assigns to the stored memory record. `blob_id` is the Walrus blob ID of the uploaded ciphertext, `owner` is the owner address, and `namespace` is the namespace the relayer used.
+
+## Fields in the `recall_manual` result
+
+Each hit in `hits.results` carries these fields. None of them contain decrypted text:
+
+- `blob_id`: The Walrus blob ID of the stored ciphertext. Download and decrypt the blob yourself.
+- `distance`: The vector distance between the query and the stored memory.
+- `created_at`: The time the relayer stored the memory.
+- `importance`: The importance score stored with the memory.
+
+The relayer's `/api/recall/manual` endpoint returns the hits in `results` together with a `total` count.
