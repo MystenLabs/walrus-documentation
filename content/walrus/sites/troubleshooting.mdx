@@ -92,9 +92,9 @@ Errors in this section occur when running `site-builder deploy`.
 
 #### `InsufficientCoinBalance` or `GasBudgetTooLow`
 
-**Cause:** Your wallet does not have enough SUI to cover the transaction gas fee, does not have enough WAL to pay for Walrus storage, or the site is big and the default `gas_budget` isn't enough (0.5 SUI).
+**Cause:** Your wallet does not have enough SUI to cover the transaction gas fee, does not have enough WAL to pay for Walrus storage, or the site is big and the default gas budget isn't enough (0.5 SUI).
 
-**Solution:** Increase the `gas_budget` in the `sites-config` or pass `--gas-budget`.
+**Solution:** Increase the gas budget, either in `sites-config.yaml` or with a command-line flag when you run `site-builder deploy`. The exact field name and flag syntax depend on your `site-builder` version.
 
 Check your wallet balance:
 
