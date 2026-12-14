@@ -141,4 +141,4 @@ Pearl signs both the certify transactions and the delete transactions that `oyst
 
 ## What happens if a required variable is missing?
 
-`oysterd blobs repair` checks its environment before it reads any candidate. It stops with an error if `PEARL_GRPC_URL`, `SUI_RPC_URL`, `WALRUS_SYSTEM_OBJECT`, or `WALRUS_STAKING_OBJECT` is unset. It also stops if `WALRUS_SYSTEM_OBJECT` or `WALRUS_STAKING_OBJECT` does not parse as a Sui object ID. The message names the variable, for example `WALRUS_SYSTEM_OBJECT is required for `blobs repair`` or `invalid WALRUS_STAKING_OBJECT`. Set the missing value and run the command again.
+`oysterd blobs repair` checks its environment before it reads any candidate. It stops with an error if `PEARL_GRPC_URL`, `SUI_RPC_URL`, `WALRUS_SYSTEM_OBJECT`, or `WALRUS_STAKING_OBJECT` is unset. It also stops if `WALRUS_SYSTEM_OBJECT` or `WALRUS_STAKING_OBJECT` does not parse as a Sui object ID. The message names the variable, for example ``WALRUS_SYSTEM_OBJECT is required for `blobs repair` `` or `invalid WALRUS_STAKING_OBJECT`. Set the missing value and run the command again.
