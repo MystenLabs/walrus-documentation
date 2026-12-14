@@ -167,3 +167,11 @@ When the upload relay is unreachable or misbehaves, the store fails with one of 
 - `upload relay error: blob ID mismatch in update relay response`: the relay responds for a different blob ID than the one you stored.
 
 The tip configuration, tip payment, and request errors end with the underlying cause reported by the HTTP client or the Sui client. The blob ID mismatch error ends with the expected and the returned blob IDs.
+
+## Preview the storage cost with a dry run
+
+To preview the cost before you pay, add `--dry-run` to `walrus store` or `walrus store-quilt`. A dry run performs no onchain actions. For each file, it reports the blob ID, the unencoded size, the encoded size, the storage cost, and the encoding type. A dry run assumes `--force`. It does not check whether the blob is already stored, so it does not account for reusing existing blobs or storage resources.
+
+## Which versions store blobs as deletable by default?
+
+Deletable-by-default storage starts with Walrus release `v1.33`. Earlier releases store blobs as permanent by default. On those releases, a store command without either flag creates a permanent blob. To keep a blob permanent on `v1.33` or later, pass the `--permanent` option to `walrus store`. When you store through a publisher's HTTP API, add the `permanent=true` query parameter instead.
