@@ -44,7 +44,7 @@ Walrus Memory puts you in full control of your memory. Programmable permissions 
 
 ## Ownership
 
-Memory content is stored on Walrus under the owner address recorded in a `MemWalAccount`. The account registry permits one account per owner address. The SDK's `accountId` is the account object ID, not the wallet address.
+Memory content is stored on Walrus under the owner address recorded in a `MemWalAccount`. The account registry permits one account per owner address. The SDK's `accountId` is the account object ID, not the wallet address. In the example below, the `MEMWAL_ACCOUNT_ID` environment variable holds that `MemWalAccount` object ID rather than an owner or delegate wallet address.
 
 For the relayer-backed client, `key` is a registered delegate private key used to authenticate requests. Its derived wallet address identifies the delegate, not the account owner. The relayer resolves the owner from the selected account.
 

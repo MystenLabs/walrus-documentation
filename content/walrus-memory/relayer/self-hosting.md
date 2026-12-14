@@ -86,7 +86,7 @@ If you do not already have PostgreSQL + pgvector running, start it with:
 $ docker compose -f services/server/docker-compose.yml up -d postgres
 ```
 
-Copy the example environment file, set the [required environment variables](#required) in `services/server/.env`, and then run the relayer:
+Copy the example environment file, set the [required environment variables](#required) in `services/server/.env`, and also set `SUI_GRPC_URL` to a Sui gRPC full node URL (release builds of the relayer exit at startup when it is unset, see [Sui RPC transport (gRPC)](#sui-rpc-transport-grpc)), and then run the relayer:
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/relayer/self-hosting.md" target="_blank" className="code-source-link">Source: relayer/self-hosting.md</a>
 

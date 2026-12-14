@@ -33,7 +33,7 @@ answer: >-
   To add Walrus Memory to Claude Code, install the Walrus Memory plugin through the marketplace (/plugin marketplace add https://github.com/MystenLabs/MemWal.git, then /plugin install memwal@memwal-plugins), or add it as MCP-only with claude mcp add. The plugin includes lifecycle hooks for session start, user prompt, and post-tool events that reinforce automatic memory behavior and make the agent prefer Walrus Memory over Claude Code's built-in memory.
 ---
 
-Add Walrus Memory to Claude Code so it recalls context and saves durable facts as you work. Install it as a **plugin** (recommended; adds automatic-memory hooks) or as **MCP-only** (just the tools).
+Add Walrus Memory to Claude Code so it recalls context and saves durable facts as you work. Install it as a **plugin** (recommended; adds automatic-memory hooks) or as **MCP-only** (the memory tools without hooks).
 
 These steps apply to Claude Code, including the **Code tab inside Claude Desktop**.
 For regular Desktop or web chat, use the [OAuth custom connector](/walrus-memory/mcp/claude-connector),
