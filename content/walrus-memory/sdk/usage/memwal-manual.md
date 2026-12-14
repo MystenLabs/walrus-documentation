@@ -128,6 +128,8 @@ const manual = MemWalManual.create({
 });
 ```
 
+This example passes the wallet functions directly. The exact signatures that `walletSigner` expects for `signAndExecuteTransaction` and `signPersonalMessage` might differ between SDK versions, so confirm them against the TypeScript types in your installed version of `@mysten-incubation/memwal`.
+
 ## Config notes
 
 - `suiNetwork` defaults to `mainnet`; set it explicitly to target another network, as the headless agent example below does with `suiNetwork: "testnet"`
@@ -200,3 +202,9 @@ Generate the delegate key and account ID once through the Walrus Memory dashboar
 The dashboard generates a fresh Ed25519 key pair and registers the public key to your `MemWalAccount` onchain. Pass the private key, a 64-character hex string, as `key`. Save it somewhere secure, because the dashboard shows it only once.
 
 The key must be registered to the same account and network that your client targets. The relayer rejects a delegate key that exists locally but is not added to your account onchain, is added to a different account, or is added on a different network.
+
+## Independent and committee Seal servers
+
+Each `sealServerConfigs` entry names one onchain object through `objectId`. That object is either a single Seal key server (independent mode) or a committee (committee mode). For a committee, `aggregatorUrl` is the committee aggregator URL. Seal exposes the committee to the SDK as one logical server config, and the aggregator handles the internal committee threshold. For example, Mysten's Testnet committee is 3-of-5 internally but counts as a single entry.
+
+Entries also accept an optional `weight` for threshold encryption, which defaults to 1, and `apiKeyName` and `apiKey` for permissioned key servers. `MemWalManual` keeps the legacy independent Testnet default for compatibility, so pass `sealServerConfigs` to use a committee aggregator.
