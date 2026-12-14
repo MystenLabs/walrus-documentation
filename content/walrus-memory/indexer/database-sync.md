@@ -137,3 +137,7 @@ Reactive cleanup calls `delete_by_blob_id` in `services/server/src/storage/db.rs
 ```
 
 It removes every row for that blob within the caller's owner and namespace, and never touches rows in another namespace, even when the owner and `blob_id` are identical. The same statement inserts each removed row into `memory_tombstones`. Cleanup is best-effort: the relayer logs errors, including the `blob_id`, `owner`, and `namespace`, and does not return them to the caller.
+
+## What is `sui-indexer-alt-framework`?
+
+`sui-indexer-alt-framework` is a Rust library from the Sui repository at `https://github.com/MystenLabs/sui.git`. The indexer pins the library to a specific revision and compiles it in as a dependency. The Walrus Memory indexer is a standalone Rust service in `services/indexer` built on this framework. It reads whole checkpoints from a checkpoint store instead of the full node event API. It runs the `accounts_v1` and `account_owner_deactivations_v1` pipelines and records each pipeline's last fully committed checkpoint in the `watermarks` table.
