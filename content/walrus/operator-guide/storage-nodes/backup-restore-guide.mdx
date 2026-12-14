@@ -136,6 +136,8 @@ $ sudo -u walrus walrus-node local-admin \
 
 The backup operation runs in the background within the storage node. After backup creation initializes, the process continues independently even if you terminate the command-line interface.
 
+To list or restore a manual backup, pass the directory you gave to `--path`, for example `walrus-node list-db-checkpoint /opt/walrus/backups/manual-backup-name` and `--db-checkpoint-path /opt/walrus/backups/manual-backup-name`. The restore command never falls back to the checkpoint directory in your configuration file.
+
 ## How to list available backups
 
 Run the following command to list available backups:
@@ -232,6 +234,8 @@ $ sudo journalctl -u walrus-node.service -f
 ```
 
 The storage node begins downloading and replaying events. This process can take some time before the node transitions to `Active` state.
+
+A backup holds only the main database, not the events database or `event_blob_writer` data, so you don't restore those. The node recreates them on startup by catching up on events, which is the download and replay described above.
 
 ## Why listing backups does not use the admin socket
 
