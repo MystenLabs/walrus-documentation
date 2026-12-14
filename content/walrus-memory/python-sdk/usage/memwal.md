@@ -137,4 +137,8 @@ Until the background worker finishes the Walrus upload and onchain commit, the m
 - Pass the `job_id` from `remember` to `wait_for_remember_job` later. It polls until the memory is searchable.
 - Call `get_remember_status(job_id)` to read the job state once without polling.
 
-Polling starts immediately, then grows 1.5× toward a 5s cap with ±25% jitter.
+Polling starts immediately, then the interval grows 1.5× from `poll_interval_ms` (default 1500 ms, minimum 100 ms) toward a 5 s cap with ±25% jitter. `wait_for_remember_job` and `remember_and_wait` raise `MemWalRememberJobTimeout` after `timeout_ms`, which defaults to 60,000 ms.
+
+## What is a delegate key?
+
+A delegate key is an Ed25519 key pair that signs Walrus Memory requests for your account, so day-to-day calls do not use your owner wallet. You generate it, for example from the [Walrus Memory dashboard](https://memory.walrus.xyz), and the account owner registers its public key onchain in your `MemWalAccount`. The dashboard does this registration when you create the key there. On every request, the relayer verifies the signature and looks up the public key in your account's onchain `delegate_keys` list. Authentication fails for a key that the owner has not registered, or registered on a different account or network. See [Delegate key management](/walrus-memory/contract/delegate-key-management).
