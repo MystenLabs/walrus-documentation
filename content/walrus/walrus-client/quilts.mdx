@@ -70,7 +70,7 @@ $ walrus store-quilt \
 
 ## How do I read blobs from a quilt?
 
-You can retrieve individual blobs from a quilt without downloading the entire quilt. The `read-quilt` command allows you to query for specific blobs by their identifier, tags, or unique blob ID.
+You can retrieve individual blobs from a quilt without downloading the entire quilt. The `read-quilt` command allows you to query for specific blobs by their identifier, tags, or unique blob ID. To read every blob in the quilt instead, pass only `--quilt-id`, as described in [Combine selection flags in `read-quilt`](#combine-selection-flags-in-read-quilt).
 
 To read blobs by their identifiers, use the `--identifiers` flag. Pass the identifiers you used when you stored the quilt. With `--paths`, the identifier is the file name, such as `walrus.jpg`. With `--blobs`, it is the custom `identifier` value, such as `walrus`.
 ```sh
@@ -102,7 +102,7 @@ The `--tag` flag takes exactly 2 values as separate arguments: the tag key first
 
 ## Combine selection flags in `read-quilt`
 
-Each `read-quilt` command uses exactly 1 selection method. You cannot combine `--tag` with `--identifiers`, and you cannot combine either flag with `--quilt-patch-ids`. Use `--identifiers` or `--tag` together with `--quilt-id`. Use `--quilt-patch-ids` without `--quilt-id`. If you pass only `--quilt-id`, the command reads every blob in the quilt. Any other combination of flags fails.
+Each `read-quilt` command uses exactly 1 selection method. You cannot combine `--tag` with `--identifiers`, and you cannot combine either flag with `--quilt-patch-ids`. Use `--identifiers` or `--tag` together with `--quilt-id`. Use `--quilt-patch-ids` without `--quilt-id`. If you pass only `--quilt-id`, omitting `--identifiers`, `--tag`, and `--quilt-patch-ids`, the command reads every blob in the quilt; when you pass `--out`, each retrieved blob is written to that directory as a separate file, as described in [Output files from `read-quilt`](#output-files-from-read-quilt). Any other combination of flags fails.
 
 ## Output files from `read-quilt`
 

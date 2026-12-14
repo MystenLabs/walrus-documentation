@@ -59,7 +59,7 @@ The API key authorizes calls to Console. The service private key signs onchain a
 
 In **Integrations**, choose **Connect MCP**. Console creates an API key for your agent, shows the two secrets and the `CONSOLE_CREDENTIAL_BUNDLE` once, then asks which agent you use. You can open the same steps later for an existing key from the key's row.
 
-Claude Desktop uses a downloadable extension. Every other agent uses the interactive installer, `npx -y @mysten-incubation/walrus-console-mcp@0.1.1 install`. See [Install](#install) for what the installer asks and where it stores your credentials.
+Claude Desktop uses a downloadable extension and is not one of the agents the installer can register: the installer ticks Claude Code, Cursor, Codex, Gemini CLI, and Antigravity. Every other agent uses the interactive installer, `npx -y @mysten-incubation/walrus-console-mcp@0.1.1 install`. See [Install](#install) for what the installer asks and where it stores your credentials.
 
 Follow the steps for your agent:
 
@@ -82,7 +82,7 @@ The installer:
 1. Asks for the credential bundle, or for the API key and service private key one at a time followed by the two addresses.
 2. Validates the API key against the Console API, shows the addresses it is about to pin, and saves nothing until you confirm.
 3. Asks which folders `upload_file` and `download_file` can use when your client does not share workspace folders.
-4. Installs the server into its own directory and registers it with the agents you tick: Claude Code, Cursor, Codex, Gemini CLI, and Antigravity. Claude Desktop uses the extension instead. See [Connect from the Console web app](#connect-from-the-walrus-console-web-app).
+4. Installs the server into its own directory and registers it with the agents you tick: Claude Code, Cursor, Codex, Gemini CLI, and Antigravity. Claude Desktop is not in that list; install the Walrus Console extension from the Connect MCP step in Console instead. See [Connect from the Console web app](#connect-from-the-walrus-console-web-app).
 
 It writes the credentials to `~/.config/walrus-console-mcp/config.json`, or `%APPDATA%\walrus-console-mcp\config.json` on Windows, with user-only permissions. Your MCP client configuration never holds the keys. It only launches the server.
 
@@ -90,7 +90,7 @@ Environment variables override the saved file, so `CONSOLE_API_KEY` and `CONSOLE
 
 ## Register the server with your client
 
-The installer registers every agent you tick, so register by hand only if it did not detect your client. Point the client at the launcher the installer placed in its own directory, not at `npx`. `npx` resolves the package name against the current working directory first, so a project that ships a package of the same name would start in this server's place, with read access to your Console credentials.
+The installer registers every agent you tick except Claude Desktop, which is registered by installing the Walrus Console extension from the Connect MCP step in Console, so register by hand only if the installer did not detect your client. Point the client at the launcher the installer placed in its own directory, not at `npx`. `npx` resolves the package name against the current working directory first, so a project that ships a package of the same name would start in this server's place, with read access to your Console credentials.
 
 Print the launcher path:
 

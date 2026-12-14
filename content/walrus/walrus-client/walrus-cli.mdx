@@ -112,7 +112,7 @@ Storing data costs WAL, and every transaction costs SUI for gas. The `walrus` CL
 
 ### How to exchange SUI for WAL on Testnet
 
-Run `walrus get-wal` to exchange Testnet SUI for Testnet WAL at a 1:1 rate:
+Run `walrus get-wal` to exchange Testnet SUI for Testnet WAL at a 1:1 rate, meaning 1 SUI yields 1 WAL (equivalently, 1 MIST yields 1 FROST, because 1 WAL = 1,000,000,000 FROST). The default exchange of 500,000,000 MIST (0.5 SUI) therefore returns 0.5 WAL:
 
 ```sh
 $ walrus get-wal --context testnet
