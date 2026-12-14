@@ -352,3 +352,9 @@ The Node.js minimums of 22.23.4+ within 22.x, 24.22.1+ within 24.x, and 26.12.1+
 The `POST /api/security-delete-auth/verify` response includes an `expiresInSecs` field next to `token`. The API reference example returns `"expiresInSecs": 2700`, which is 45 minutes. Long-running jobs should read this field and track when the token expires.
 
 The API returns `AUTH_TOKEN_EXPIRED` for expired tokens, and also for malformed or tampered ones. If you receive this error, request a new challenge and verify it again to get a fresh token. Each challenge ID works only once, but challenges for the same wallet are independent of each other.
+
+## What does `RPC_UNAVAILABLE` mean on submit?
+
+The submit endpoint returns `RPC_UNAVAILABLE` (HTTP 503) when transaction execution on Sui returns a timeout, a rate-limit response, or another outcome whose onchain result is unknown. The API deliberately leaves the batch in `executing` because it cannot yet tell whether the deletion landed.
+
+When submit reaches execution and returns this code, poll `GET /api/security-deletions/{batchId}` rather than preparing a replacement batch for the same blobs. A server-side reconciler confirms the transaction digest and then finalizes or releases the batch. A batch that is executing or terminal answers further submit calls with `BATCH_ALREADY_RESOLVED`.
