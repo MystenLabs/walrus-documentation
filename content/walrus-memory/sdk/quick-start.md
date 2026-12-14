@@ -211,3 +211,9 @@ Always copy `accountId` and `key` from the dashboard.
 
 - [Usage](/walrus-memory/sdk/usage), all three clients in detail, namespace rules, and restore
 - [API Reference](/walrus-memory/sdk/api-reference), full method signatures and config fields
+
+## Account ID format
+
+The `accountId` is the Sui object ID of your `MemWalAccount`: `0x` followed by 64 hex characters. You can find it in the Walrus Memory dashboard header or in the object view of a Sui explorer. The delegate private `key` is a different value, a 64-character hex string.
+
+`health()` does not validate your account ID or delegate key. It only confirms that the relayer is reachable. A bad account ID surfaces on the first authenticated call, such as `remember()` or `recall()`. To validate credentials at startup, make a cheap authenticated call, for example a `recall()` with a trivial query, and handle its error.
