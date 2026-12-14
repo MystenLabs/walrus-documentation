@@ -79,7 +79,7 @@
       },
       "https://walrus-aggregator.brightlystake.com": {
         "operator": "Brightlystake",
-        "cache": true
+        "functional": false
       },
       "https://walrus-aggregator.chainbase.online": {
         "operator": "Chainbase Staking",
@@ -99,7 +99,7 @@
       },
       "https://walrus-aggregator.rubynodes.io": {
         "operator": "Ruby Nodes",
-        "cache": false
+        "cache": true
       },
       "https://walrus-aggregator.stakely.io": {
         "operator": "Stakely",
@@ -159,7 +159,7 @@
       },
       "https://walrus-mainnet-aggregator.imperator.co": {
         "operator": "Imperator.co",
-        "cache": false
+        "cache": true
       },
       "https://walrus-mainnet-aggregator.luckyresearch.org": {
         "operator": "LuckyResearch Labs",
@@ -319,7 +319,7 @@
       },
       "https://walrus-agg.testnet.obelisk.sh": {
         "operator": "Obelisk",
-        "cache": false
+        "cache": true
       },
       "https://walrus-aggregator-testnet.cetus.zone": {
         "operator": "Cetus",
