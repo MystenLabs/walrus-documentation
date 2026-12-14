@@ -85,7 +85,7 @@ use any valid region string, for example `us-east-1`.
 ### ETag format
 
 ETags are always the MD5 digest of the object content, even for large
-objects. There is no multipart ETag format, because Oyster does not support multipart upload.
+objects. There is no multipart ETag format, because Oyster does not support multipart upload. Oyster sends each ETag as the hex-encoded MD5 digest in double quotes, for example `"9a0364b9e99bb480dd25e1f0284c8555"`, the same format AWS S3 uses for single-part uploads. The JSON API's `md5` field holds the same digest without quotes.
 
 ### Conditional request headers
 
@@ -121,15 +121,3 @@ let client = aws_sdk_s3::Client::from_conf(config);
 ```
 
 Other SDKs expose an equivalent path-style option. For full client setup, see [S3 setup](./setup.mdx).
-
-## ETag format
-
-Oyster formats the ETag as the hex-encoded MD5 digest wrapped in double quotes, the same format AWS S3 uses for single-part uploads. A PutObject response looks like this:
-
-```json
-{
-    "ETag": "\"9a0364b9e99bb480dd25e1f0284c8555\""
-}
-```
-
-The JSON API returns the same quoted value in its `ETag` response header. Its `md5` body field holds the digest without quotes. When you send `If-Match` or `If-None-Match`, include the quotes, for example `If-None-Match: "9a0364b9e99bb480dd25e1f0284c8555"`.
