@@ -61,7 +61,7 @@ $$
 
 To recover the primary sliver:
 
-1. The node contacts any 5 of the other shards and requests the recovery symbols for primary sliver 3.
+1. The node contacts any 5 of the other shards and requests the recovery symbols for primary sliver 3. Decoding needs a fixed number of recovery symbols for each sliver type, and for a primary sliver in this example that number is 5.
 2. Each contacted shard encodes its secondary sliver to obtain its recovery symbol, which is the symbol where that shard's sliver intersects the lost primary sliver. This step is necessary because these symbols are repair symbols.
 3. Each contacted shard provides its recovery symbol to shard 3.
 
@@ -82,7 +82,7 @@ $$
 
 To recover the secondary sliver:
 
-1. The node contacts at least 3 other shards to obtain recovery symbols.
+1. The node contacts at least 3 other shards to obtain recovery symbols, because a secondary sliver needs only $N-2f$ symbols, which is 3 for the parameters of this example.
 2. Each contacted shard provides the recovery symbol from its primary sliver (highlighted as a row). The recovery symbols are already part of the primary slivers that the other shards store, so no re-encoding is necessary.
 3. Shard 3 decodes the 3 symbols with [erasure decoding](#how-does-shard-3-reconstruct-the-sliver) to obtain its secondary sliver, unless all 3 are source symbols of that sliver.
 
