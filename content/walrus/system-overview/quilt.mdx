@@ -172,3 +172,31 @@ QuiltV1 is version 1 of the quilt encoding format. Every quilt begins with a ver
 ## What happens when a batch exceeds the blob limit?
 
 Walrus does not truncate the input or split it into several quilts. If a batch holds more blobs than a quilt can fit, quilt construction fails with the `too many blobs to fit in the quilt` error, and Walrus stores nothing. Through the publisher, the request fails with a malformed request error that starts with `failed to construct quilt`. To store a larger set, divide the files into batches that each fit within the per-quilt limit and store each batch as its own quilt.
+
+## What does `--identifier` do in `read-packed`?
+
+The `--identifier` flag belongs to `read-packed`. This command reads 1 item from a packed blob. A packed blob is different from a quilt: `store-packed` stores files as one blob and prints each item's content hash and byte range. With `--identifier`, you select an item by its name within the pack instead of by its content hash.
+
+`read-packed` takes the Walrus blob ID of the pack, then 1 way to find the item:
+
+- **Item ID:** The item's BLAKE2b-256 hash in hexadecimal, passed as a positional argument.
+- **`--identifier`:** The item's identifier within the pack.
+
+The 2 options conflict, so pass exactly 1 of them. The item ID is required unless you pass `--identifier`. The `--offset` and `--length` flags let you supply a known byte range, but you cannot combine them with `--identifier`. The `ReadPacked` arguments in `crates/walrus-service/src/client/cli/args.rs` define these rules:
+
+```rust
+        /// The item's BLAKE2b-256 hash in hexadecimal.
+        #[arg(required_unless_present = "identifier")]
+        item_id: Option<String>,
+        /// The item's identifier within the pack.
+        #[arg(long, conflicts_with = "item_id")]
+        identifier: Option<String>,
+```
+
+To read items by identifier, follow these steps:
+
+1. Store the files with `store-packed` and pass `--use-filenames`. Each file's basename becomes its identifier, and the basenames must be unique in the pack.
+2. Note the pack blob ID that `store-packed` prints. The output also lists each item's ID, offset, length, and identifier.
+3. Run `read-packed` with the pack blob ID and `--identifier`. Use `--out` to write the item to a file. Without `--out`, the command writes the item to stdout.
+
+To look up identifiers later, run `list-packed-items` with the pack blob ID. It lists identifiers, content hashes, and byte ranges in the packed blob.
