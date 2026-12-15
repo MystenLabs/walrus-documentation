@@ -102,8 +102,8 @@ If your application depends on a publisher, plan how uploads behave when it is u
 - Run health checks for the publisher endpoint.
 - Keep enough SUI and WAL in the publisher wallet for expected traffic.
 - Monitor failed writes and insufficient-balance errors.
-- Decide whether clients can fall back to another private publisher, an upload relay, or a direct SDK path.
-- Document the expected retry behavior for your application.
+- Decide whether clients can fall back to another private publisher, to an [Upload Relay](/docs/operator-guide/upload-relay) if your clients run in a browser or mobile app, or to the [TypeScript SDK](/docs/typescript-sdk/sdks) if your application can integrate Walrus directly and manage signing in code. Set up a second private publisher the same way as the primary one, by following [Operate a Publisher](/docs/operator-guide/publishers/operating-publisher) and [Use the Authenticated Publisher](/docs/operator-guide/publishers/auth-publisher).
+- Document the expected retry behavior for your application, including that a retry sent to a fallback publisher can't reuse anything from the failed upload. See [How to retry uploads after a publisher failure](#how-to-retry-uploads-after-a-publisher-failure).
 
 ## How to retry uploads after a publisher failure
 
