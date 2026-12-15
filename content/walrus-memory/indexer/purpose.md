@@ -91,11 +91,11 @@ The indexer is recommended for production but optional for development. If the i
 
 Three places in the relayer read the `accounts` table, and all of them use the same `db.find_account_by_owner` helper:
 
-- `GET /api/accounts/{owner}/exists`: A public, unauthenticated endpoint that returns `{ "exists": bool }`. It checks only whether the indexed `accounts` table has a row for the owner, not onchain `active` status; it is the only one of these three routes that never checks onchain.
+- `GET /api/accounts/{owner}/exists`: A public, unauthenticated endpoint that returns `{ "exists": bool }`. It checks only whether the indexed `accounts` table has a row for the owner, not onchain `active` status. It is the only one of these 3 routes that never checks onchain.
 - `POST /v1/owner-tokens`: Rejects the request with `400` when the owner has no indexed account, instead of minting a token for a nonexistent account.
 - Owner-token reads on `/v1/owners/{owner}/{namespaces,memories,agents}`: The read API's auth middleware, `auth::verify_read_api_auth`, resolves the token's owner to an account through the table and returns `401` when the account no longer resolves.
 
-None of them takes part in delegate-key resolution for signed requests. The indexer only decodes `AccountCreated` events, so the table never records deactivation: owner-token issuance and owner-token reads both verify onchain that the account is still `active`, while the existence endpoint never does and still reports `{ "exists": true }` for a deactivated account. To confirm that an account is still active, read its `active` status onchain.
+None of them takes part in delegate-key resolution for signed requests. The indexer writes `AccountCreated` events to the `accounts` table and never updates or removes those rows, so the table never records deactivation. Owner-token issuance and owner-token reads both verify onchain that the account is still `active`. The existence endpoint does not, so it still reports `{ "exists": true }` for a deactivated account. To confirm that an account is still active, read its `active` status onchain.
 
 ## When the owner-token flow checks the accounts table
 
