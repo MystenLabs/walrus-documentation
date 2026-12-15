@@ -1,7 +1,19 @@
 ---
 title: Noter Example
 description: A note-taking app that turns note content into structured, searchable memories with the analyze operation and zkLogin sign-in.
-keywords: [noter, example app, analyze, fact extraction, zkLogin, notes, Next.js]
+keywords:
+- noter
+- example app
+- analyze
+- fact extraction
+- zkLogin
+- notes
+- Next.js
+- per-request client
+- Redis
+- Enoki
+- tRPC
+- delegate key
 ---
 
 The noter example (`apps/noter`) is a note-taking app with zkLogin sign-in, so users authenticate with OAuth instead of managing a wallet. It shows the note-to-memory pattern: free-form writing becomes structured facts that recall can find later.
@@ -43,7 +55,26 @@ Noter ships without an `.env.example`, so create `apps/noter/.env` yourself with
 - `NEXT_PUBLIC_APP_URL`
 - The Walrus Memory server URL: `MEMWAL_SERVER_URL`
 
-With the environment configured, create the database tables and start the app from the repo root:
+The following template for `apps/noter/.env` collects the variables named on this page. Replace each placeholder with your own value:
+
+```bash title='apps/noter/.env'
+DATABASE_URL=YOUR_POSTGRES_URL
+REDIS_URL=YOUR_REDIS_URL
+OPENROUTER_API_KEY=YOUR_OPENROUTER_API_KEY
+NEXT_PUBLIC_APP_URL=YOUR_APP_URL
+# Server-side client URL; defaults to http://localhost:8000 when unset
+MEMWAL_SERVER_URL=YOUR_MEMWAL_SERVER_URL
+NEXT_PUBLIC_ENOKI_API_KEY=YOUR_ENOKI_API_KEY
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
+# Defaults to testnet when unset
+NEXT_PUBLIC_SUI_NETWORK=YOUR_SUI_NETWORK
+NEXT_PUBLIC_MEMWAL_PACKAGE_ID=YOUR_MEMWAL_PACKAGE_ID
+NEXT_PUBLIC_MEMWAL_REGISTRY_ID=YOUR_MEMWAL_REGISTRY_ID
+# Defaults to http://localhost:9000 when unset
+NEXT_PUBLIC_MEMWAL_SERVER_URL=YOUR_PUBLIC_MEMWAL_SERVER_URL
+```
+
+With the environment configured, run all three commands from the root of the MemWal repository to install dependencies, create the database tables, and start the app:
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/examples/noter.md" target="_blank" className="code-source-link">Source: examples/noter.md</a>
 
@@ -89,6 +120,8 @@ Noter reads its Enoki zkLogin configuration from these variables:
 - `NEXT_PUBLIC_MEMWAL_PACKAGE_ID`
 - `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`
 - `NEXT_PUBLIC_MEMWAL_SERVER_URL`, which defaults to `http://localhost:9000`
+
+`NEXT_PUBLIC_MEMWAL_SERVER_URL` and `MEMWAL_SERVER_URL` are separate variables with different defaults. `createMemWalClient` reads only `MEMWAL_SERVER_URL`, so setting `NEXT_PUBLIC_MEMWAL_SERVER_URL` does not change the server URL that the per-request clients use.
 
 ## What happens when memory extraction fails?
 
