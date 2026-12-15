@@ -110,7 +110,7 @@ When storing a blob, the client performs a number of automatic optimizations, in
 
 - If the blob is already stored as a permanent blob on Walrus for a sufficient number of epochs, the command does not store it again. You can override this behavior with the `--force` CLI option, appended to the store command as `walrus store <FILES> --epochs <EPOCHS> --force`, which stores the blob again and creates a fresh Sui object belonging to the wallet address.
 - If your wallet has a storage resource of suitable size and duration, it is used instead of buying a new one.
-- If the blob is already certified on Walrus but is a deletable blob or is not stored for a sufficient number of epochs, the command skips sending encoded blob data to the storage nodes, because they already hold it, and only collects the availability certificate. This saves you from uploading the blob data again.
+- If the blob is already certified on Walrus but is a deletable blob or is not stored for a sufficient number of epochs, the command skips sending encoded blob data to the storage nodes, because they already hold it, and only collects the availability certificate. During a committee change, the client sends the data again, because the new committee might not have synced it yet.
 
 ## How do I store blobs in a storage pool?
 
@@ -159,7 +159,7 @@ When the upload relay requires a tip, the CLI prints the total tip on top of the
 
 ## What happens when the upload relay fails?
 
-When the upload relay is unreachable or misbehaves, the store fails with one of these messages. Every message except the tip configuration error starts with the `upload relay error:` prefix:
+When the upload relay is unreachable or misbehaves, the store fails with one of these messages:
 
 - `failed to fetch tip configuration from upload relay`: the client cannot fetch the relay's tip configuration. The CLI reports this error before it uploads anything, and the message has no `upload relay error:` prefix.
 - `upload relay error: failed to pay tip to relay`: the tip payment transaction fails.
