@@ -47,7 +47,7 @@ Not all errors are equal. Some are safe to retry, some require you to check onch
 | Blob too large for memory | No | No | Split the blob into smaller chunks |
 | Transaction timeout | Conditional | Yes (critical) | Verify the transaction succeeded before retrying |
 | Invalid blob ID | No | No | Fix the blob ID format |
-| Blob not found | No | Yes | Run `walrus blob-status --blob-id BLOB_ID` to confirm whether the blob exists. If a read returns not-found because Walrus does not store the blob, store the data again; re-running an upload after a timeout is safe. If the status reports the blob ID as invalid, storing the same data again does not help |
+| Blob not found | No | Yes | Run `walrus blob-status --blob-id BLOB_ID` to confirm whether the blob exists. If the status reports that Walrus does not store the blob, store the data again with `walrus store`. If the status reports the blob ID as invalid, storing the same data again does not help |
 
 :::caution
 
