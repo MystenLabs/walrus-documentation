@@ -13,6 +13,10 @@ keywords:
   - scoping
   - owner address
   - multi-user
+  - Seal encryption
+  - package ID
+  - threshold encryption
+  - multi-agent
 goal:
   description: Use namespaces to scope agent memory within an account, prevent cross-namespace data leakage, and design a namespace strategy for multi-agent or multi-user deployments.
   requires:
@@ -94,7 +98,7 @@ flowchart TD
     User --> S3["personal @ app-2"]
 ```
 
-In this example, one user has three separate memory spaces:
+In this example, `app-1` and `app-2` are placeholders for two different app IDs. A real app ID is the full Sui package ID (`MEMWAL_PACKAGE_ID`), not a short name. One user has three separate memory spaces:
 - **personal** memories in **app-1**
 - **work** memories in **app-1**
 - **personal** memories in **app-2** (a completely different deployment)
