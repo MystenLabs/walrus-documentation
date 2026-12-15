@@ -52,7 +52,7 @@ The Walrus Memory contract emits the following events:
 | `DelegateKeyAdded` | A delegate key is added | `account_id`, `public_key`, `sui_address`, `label` |
 | `DelegateKeyRemoved` | A delegate key is removed | `account_id`, `public_key` |
 | `AccountDeactivated` | An account's `active` flag changes to false (owner `deactivate_account`, or `admin_deactivate_account` only if the account was still active; see [Account freeze and quarantine states](#account-freeze-and-quarantine-states)) | `account_id`, `owner` |
-| `AccountReactivated` | The owner calls `reactivate_account` to unfreeze the account; while quarantine is active the owner cannot reactivate it, so this follows `admin_clear_quarantine` for quarantined accounts (see [Account freeze and quarantine states](#account-freeze-and-quarantine-states)) | `account_id`, `owner` |
+| `AccountReactivated` | The owner calls `reactivate_account` on a frozen account that is not quarantined (see [Account freeze and quarantine states](#account-freeze-and-quarantine-states)) | `account_id`, `owner` |
 | `AccountQuarantined` | Admin containment is applied | `account_id`, `owner` |
 | `AccountQuarantineCleared` | Admin containment is released | `account_id`, `owner` |
 
