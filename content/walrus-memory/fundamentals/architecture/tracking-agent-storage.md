@@ -99,7 +99,7 @@ const result = await memwal.restore("agent-state");
 console.log(`restored=${result.restored} skipped=${result.skipped} total=${result.total}`);
 ```
 
-Restore's `limit` (default 10) caps how many onchain blobs it inspects, newest-first, so `total` is the number of blobs the relayer inspected in that call, not a full count of everything the agent owns in the namespace. Restore has no pagination cursor, so repeating a call at the same limit re-inspects the same newest blobs and returns nothing new. To enumerate or rebuild a large namespace, rerun restore with a progressively higher `limit` until `restored` stops increasing. When the agent needs an exact, unbounded count, query the chain directly for the `Blob` objects the address owns rather than reading it off a single restore call.
+Restore's `limit` (default 10) caps how many onchain blobs it inspects, newest-first, so `total` is the number of blobs the relayer inspected in that call, not a full count of everything the agent owns in the namespace. Restore has no pagination cursor, so repeating a call at the same limit re-inspects the same newest blobs and returns nothing new. To enumerate or rebuild a large namespace, raising `limit` only helps while `source_capped` is true and `limit` is below 20; when `source_capped` is true and `truncated` is false, no retry reaches the blobs past the owner-wide candidate cap, so query the chain directly instead. When the agent needs an exact, unbounded count, query the chain directly for the `Blob` objects the address owns rather than reading it off a single restore call.
 
 ### 3. Read the `Blob` object on Sui
 
