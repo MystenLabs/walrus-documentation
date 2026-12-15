@@ -55,22 +55,22 @@ Noter ships without an `.env.example`, so create `apps/noter/.env` yourself with
 - `NEXT_PUBLIC_APP_URL`
 - The Walrus Memory server URL: `MEMWAL_SERVER_URL`
 
-The following template for `apps/noter/.env` collects the variables named on this page. Replace each placeholder with your own value:
+The following template for `apps/noter/.env` collects the variables named on this page. Replace each `YOUR_` placeholder with your own value:
 
 ```bash title='apps/noter/.env'
 DATABASE_URL=YOUR_POSTGRES_URL
 REDIS_URL=YOUR_REDIS_URL
 OPENROUTER_API_KEY=YOUR_OPENROUTER_API_KEY
-NEXT_PUBLIC_APP_URL=YOUR_APP_URL
+NEXT_PUBLIC_APP_URL=http://localhost:3002
 # Server-side client URL; defaults to http://localhost:8000 when unset
-MEMWAL_SERVER_URL=YOUR_MEMWAL_SERVER_URL
+MEMWAL_SERVER_URL=http://localhost:8000
 NEXT_PUBLIC_ENOKI_API_KEY=YOUR_ENOKI_API_KEY
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
-NEXT_PUBLIC_SUI_NETWORK=YOUR_SUI_NETWORK
+NEXT_PUBLIC_SUI_NETWORK=testnet
 NEXT_PUBLIC_MEMWAL_PACKAGE_ID=YOUR_MEMWAL_PACKAGE_ID
 NEXT_PUBLIC_MEMWAL_REGISTRY_ID=YOUR_MEMWAL_REGISTRY_ID
 # Defaults to http://localhost:9000 when unset
-NEXT_PUBLIC_MEMWAL_SERVER_URL=YOUR_PUBLIC_MEMWAL_SERVER_URL
+NEXT_PUBLIC_MEMWAL_SERVER_URL=http://localhost:9000
 ```
 
 With the environment configured, run all 3 commands from the root of the MemWal repository to install dependencies, create the database tables, and start the app:
