@@ -179,7 +179,7 @@ Walrus does not truncate the input or split it into several quilts. If a batch h
 
 The flag works together with `--length`, which gives the item's byte length. The CLI enforces the following rules:
 
-- `--offset` requires `--length`, and `--length` requires `--offset`. If you set only one, the command fails with `offset and length must be specified together`.
+- `--offset` requires `--length`, and `--length` requires `--offset`. If you set only one, the command fails.
 - Neither flag works with `--identifier`. When you pass a byte range, identify the item by its BLAKE2b-256 content hash in hexadecimal, given as the item ID argument after the pack blob ID.
 - `--out` sets where the CLI writes the item. If you leave it unset, the item goes to stdout.
 
