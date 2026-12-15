@@ -14,6 +14,16 @@ answer: Release notes for the Walrus decentralized storage platform.
 
 `Testnet` | December 12, 2026 | [GitHub](https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.62.0)
 
+This release fixes a storage node issue where the event blob writer of a new node could start at the
+wrong position and never get its event blobs certified. At startup, the node now retries reading the
+latest certified event blob. If that fails, it logs a warning and builds its first event blob
+correctly.
+
+The release also adds the `blob_info_snapshot.include_invalid_blobs_from_epoch` config option. Blob
+info snapshots written at boundaries from that epoch on include the invalidated blob IDs, using
+snapshot format version 2. The option is unset by default, so snapshots are unchanged and no
+operator action is required.
+
 #### Changes
 
 - [The event blob writer of a new storage node could start at the wrong position and never get its event blobs certified. The node now retries reading the latest certified event blob at startup, logs a warning if that fails, and builds its first event blob correctly in that case.](https://github.com/MystenLabs/walrus/pull/3985)
