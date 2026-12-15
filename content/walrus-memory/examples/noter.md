@@ -66,7 +66,6 @@ NEXT_PUBLIC_APP_URL=YOUR_APP_URL
 MEMWAL_SERVER_URL=YOUR_MEMWAL_SERVER_URL
 NEXT_PUBLIC_ENOKI_API_KEY=YOUR_ENOKI_API_KEY
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
-# Defaults to testnet when unset
 NEXT_PUBLIC_SUI_NETWORK=YOUR_SUI_NETWORK
 NEXT_PUBLIC_MEMWAL_PACKAGE_ID=YOUR_MEMWAL_PACKAGE_ID
 NEXT_PUBLIC_MEMWAL_REGISTRY_ID=YOUR_MEMWAL_REGISTRY_ID
@@ -74,7 +73,7 @@ NEXT_PUBLIC_MEMWAL_REGISTRY_ID=YOUR_MEMWAL_REGISTRY_ID
 NEXT_PUBLIC_MEMWAL_SERVER_URL=YOUR_PUBLIC_MEMWAL_SERVER_URL
 ```
 
-With the environment configured, run all three commands from the root of the MemWal repository to install dependencies, create the database tables, and start the app:
+With the environment configured, run all 3 commands from the root of the MemWal repository to install dependencies, create the database tables, and start the app:
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/examples/noter.md" target="_blank" className="code-source-link">Source: examples/noter.md</a>
 
