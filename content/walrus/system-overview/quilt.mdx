@@ -172,3 +172,26 @@ QuiltV1 is version 1 of the quilt encoding format. Every quilt begins with a ver
 ## What happens when a batch exceeds the blob limit?
 
 Walrus does not truncate the input or split it into several quilts. If a batch holds more blobs than a quilt can fit, quilt construction fails with the `too many blobs to fit in the quilt` error, and Walrus stores nothing. Through the publisher, the request fails with a malformed request error that starts with `failed to construct quilt`. To store a larger set, divide the files into batches that each fit within the per-quilt limit and store each batch as its own quilt.
+
+## What does `--length` do in `walrus read-packed`?
+
+`--length` is an option of `walrus read-packed`, the command that reads an item from a packed blob by its content hash or identifier. A packed blob comes from `walrus store-packed`, which stores files as one blob instead of as a quilt. `--length` gives the item's byte length when you already know it.
+
+`--length` and `--offset` always go together. Each option requires the other, and both conflict with `--identifier`. The CLI defines the options as follows:
+
+```rust
+        /// The item's byte offset, when already known. Requires `--length`.
+        #[arg(long, requires = "length", conflicts_with = "identifier")]
+        offset: Option<u64>,
+        /// The item's byte length, when already known. Requires `--offset`.
+        #[arg(long, requires = "offset", conflicts_with = "identifier")]
+        length: Option<u64>,
+```
+
+Because you cannot combine `--length` with `--identifier`, you address the item by its item ID. The item ID is the item's BLAKE2b-256 hash in hexadecimal, passed as a positional argument after the pack blob ID.
+
+To read an item with a known byte range:
+
+1. Get the offset and length. `walrus store-packed` prints a table with the columns `Item ID`, `Offset`, `Length`, `Identifier`, and `File`. Its JSON output includes `itemId`, `offset`, and `length` for each item. For an existing pack, `walrus list-packed-items` lists the identifiers, content hashes, and byte ranges.
+2. Run `walrus read-packed` with the pack blob ID, the item ID, `--offset`, and `--length`.
+3. Add `--out` to write the item to a file. Without `--out`, the command writes the item to stdout.
