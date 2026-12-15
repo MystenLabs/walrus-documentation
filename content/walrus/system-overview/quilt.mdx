@@ -172,32 +172,3 @@ QuiltV1 is version 1 of the quilt encoding format. Every quilt begins with a ver
 ## What happens when a batch exceeds the blob limit?
 
 Walrus does not truncate the input or split it into several quilts. If a batch holds more blobs than a quilt can fit, quilt construction fails with the `too many blobs to fit in the quilt` error, and Walrus stores nothing. Through the publisher, the request fails with a malformed request error that starts with `failed to construct quilt`. To store a larger set, divide the files into batches that each fit within the per-quilt limit and store each batch as its own quilt.
-
-## What does `--offset` do in `walrus read-packed`?
-
-`--offset` gives `walrus read-packed` the byte offset of an item inside a packed blob, when you already know it. A packed blob is a single Walrus blob that holds several files. `walrus store-packed` creates one and prints each item's content hash and byte range. `walrus read-packed` reads one item back by its content hash or its identifier.
-
-The flag works together with `--length`, which gives the item's byte length. The CLI enforces the following rules:
-
-- `--offset` requires `--length`, and `--length` requires `--offset`. If you set only one, the command fails.
-- Neither flag works with `--identifier`. When you pass a byte range, identify the item by its BLAKE2b-256 content hash in hexadecimal, given as the item ID argument after the pack blob ID.
-- `--out` sets where the CLI writes the item. If you leave it unset, the item goes to stdout.
-
-The following argument definitions for `read-packed` come from the Walrus CLI:
-
-```rust
-        /// The item's byte offset, when already known. Requires `--length`.
-        #[arg(long, requires = "length", conflicts_with = "identifier")]
-        offset: Option<u64>,
-        /// The item's byte length, when already known. Requires `--offset`.
-        #[arg(long, requires = "offset", conflicts_with = "identifier")]
-        length: Option<u64>,
-```
-
-To find the values for `--offset` and `--length`:
-
-1. Store your files with `walrus store-packed`. The output lists `Item ID`, `Offset`, `Length`, `Identifier`, and `File` for every item. In JSON mode, each entry in `items` carries `itemId`, `offset`, and `length` fields.
-2. For an existing pack, run `walrus list-packed-items` with the pack blob ID. It prints the same `Item ID`, `Offset`, `Length`, and `Identifier` columns.
-3. Run `walrus read-packed` with the pack blob ID, the item ID, and the matching `--offset` and `--length` values.
-
-When you do not know the byte range, omit both flags and read the item by its item ID or by `--identifier`.
