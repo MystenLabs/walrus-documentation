@@ -98,7 +98,7 @@ flowchart TD
     User --> S3["personal @ app-2"]
 ```
 
-In this example, `app-1` and `app-2` are placeholders for two different app IDs. A real app ID is the full Sui package ID (`MEMWAL_PACKAGE_ID`), not a short name. One user has three separate memory spaces:
+In this example, `app-1` and `app-2` stand for 2 different [app IDs](#app-id), each a full Sui package ID. One user has 3 separate memory spaces:
 - **personal** memories in **app-1**
 - **work** memories in **app-1**
 - **personal** memories in **app-2** (a completely different deployment)
