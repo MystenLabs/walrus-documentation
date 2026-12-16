@@ -102,8 +102,8 @@ If your application depends on a publisher, plan how uploads behave when it is u
 - Run health checks for the publisher endpoint.
 - Keep enough SUI and WAL in the publisher wallet for expected traffic.
 - Monitor failed writes and insufficient-balance errors.
-- Decide whether clients can fall back to another private publisher, an upload relay, or a direct SDK path.
-- Document the expected retry behavior for your application.
+- Decide whether clients can fall back to another private publisher, the Upload Relay, or the TypeScript SDK. See [Which upload path should you use?](#which-upload-path-should-you-use).
+- Document the expected retry behavior for your application. See [How to retry uploads after a publisher failure](#how-to-retry-uploads-after-a-publisher-failure).
 
 ## How to retry uploads after a publisher failure
 
