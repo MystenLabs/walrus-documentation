@@ -98,11 +98,17 @@ $ walrus list-patches-in-quilt 057MX9PAaUIQLliItM_khR_cp5jPHzJWf-CuJr1z1ik
 
 ## Tag filter syntax
 
-The `--tag` flag takes exactly 2 values as separate arguments: the tag key first, then the tag value. Each query supports only one key and value pair. If you pass more than one, the command fails with `Only one tag is supported for now.` You cannot combine `--tag` with `--quilt-patch-ids`.
+The `--tag` flag takes exactly 2 values as separate arguments: the tag key first, then the tag value. Each query supports only one key and value pair. If you pass more than one, the command fails with `Only one tag is supported for now.` To resolve this error, pass a single key and value pair to `--tag`. You cannot combine `--tag` with `--quilt-patch-ids`.
 
 ## Combine selection flags in `read-quilt`
 
 Each `read-quilt` command uses exactly 1 selection method. You cannot combine `--tag` with `--identifiers`, and you cannot combine either flag with `--quilt-patch-ids`. Use `--identifiers` or `--tag` together with `--quilt-id`. Use `--quilt-patch-ids` without `--quilt-id`. If you pass only `--quilt-id`, the command reads every blob in the quilt. Any other combination of flags fails.
+
+To read every blob in a quilt, pass `--quilt-id` without a selection flag:
+```sh
+$ walrus read-quilt --out <DOWNLOAD_DIR> \
+    --quilt-id 057MX9PAaUIQLliItM_khR_cp5jPHzJWf-CuJr1z1ik
+```
 
 ## Output files from `read-quilt`
 
