@@ -17,6 +17,8 @@
  * Without the Upstash vars the function still answers but enforces no limits —
  * acceptable for a preview, NOT for production.
  */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
@@ -40,16 +42,19 @@ const perDay = redis && new Ratelimit({ redis, prefix: `rl:${SITE}:d`, limiter: 
 const month = () => new Date().toISOString().slice(0, 7);
 const day = () => new Date().toISOString().slice(0, 10);
 
-// --- the build-time index, fetched once from the site's own static asset.
-let indexPromise: Promise<Passage[]> | null = null;
-function loadIndex(origin: string): Promise<Passage[]> {
-  if (!indexPromise) {
-    indexPromise = fetch(`${origin}/assistant-index.json`)
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [] as Passage[]);
+// --- the build-time index, read from the function bundle (vercel.json ships it
+// via includeFiles). Read from disk rather than fetched over HTTP, so it works
+// even when the deployment is behind Vercel's protection.
+function loadIndex(): Passage[] {
+  for (const p of [
+    join(process.cwd(), "static", "assistant-index.json"),
+    join(process.cwd(), "assistant-index.json"),
+  ]) {
+    try { if (existsSync(p)) return JSON.parse(readFileSync(p, "utf8")); } catch { /* try next */ }
   }
-  return indexPromise as Promise<Passage[]>;
+  return [];
 }
+const INDEX: Passage[] = loadIndex();
 
 const tokenize = (s: string) => (s.toLowerCase().match(/[a-z0-9]{2,}/g) || []);
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
@@ -79,7 +84,6 @@ export default async function handler(req: any, res: any) {
   if (question.length > 1000) return res.status(400).json({ error: "question too long" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "0.0.0.0";
-  const origin = `https://${req.headers.host}`;
 
   // 1) Rate limit — soft (fail open on a store hiccup).
   if (perMinute && perDay) {
@@ -105,7 +109,7 @@ export default async function handler(req: any, res: any) {
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: "assistant not configured" });
 
   // 3) Retrieve from the prebuilt index and ask the model to answer only from it.
-  const passages = retrieve(await loadIndex(origin), question);
+  const passages = retrieve(INDEX, question);
   if (!passages.length) {
     return res.status(200).json({ answer: "I couldn't find anything about that in the Walrus docs.", citations: [], uncertain: true });
   }

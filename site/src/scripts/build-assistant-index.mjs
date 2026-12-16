@@ -17,8 +17,22 @@
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { join, relative, extname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const CONTENT = join(process.cwd(), "..", "content");
+// Resolve the docs content dir robustly, whatever the build's working directory.
+function findContentRoot() {
+  const candidates = [
+    join(process.cwd(), "..", "content"),
+    join(process.cwd(), "content"),
+    fileURLToPath(new URL("../../../content", import.meta.url)), // from site/src/scripts/
+  ];
+  for (const c of candidates) {
+    try { if (statSync(c).isDirectory()) return c; } catch { /* next */ }
+  }
+  return candidates[0];
+}
+
+const CONTENT = findContentRoot();
 const OUT = join(process.cwd(), "static", "assistant-index.json");
 
 // content tree -> URL base on docs.wal.app (see repo CLAUDE.md).

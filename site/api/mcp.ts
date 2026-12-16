@@ -10,20 +10,26 @@
  * This is a stand-in for the real pipeline in the private @sui-docs/assistant.
  * It takes no auth: it only reads already-public docs, like the docs site.
  */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 const PROTOCOL = "2024-11-05";
 const SERVER = { name: "walrus-docs", version: "0.1.0" };
 
 interface Passage { id: string; url: string; title: string; text: string; }
 
-let indexPromise: Promise<Passage[]> | null = null;
-function loadIndex(origin: string): Promise<Passage[]> {
-  if (!indexPromise) {
-    indexPromise = fetch(`${origin}/assistant-index.json`)
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [] as Passage[]);
+// Read the build-time index from the function bundle (vercel.json includeFiles),
+// not over HTTP, so it works behind Vercel's deployment protection.
+function loadIndex(): Passage[] {
+  for (const p of [
+    join(process.cwd(), "static", "assistant-index.json"),
+    join(process.cwd(), "assistant-index.json"),
+  ]) {
+    try { if (existsSync(p)) return JSON.parse(readFileSync(p, "utf8")); } catch { /* try next */ }
   }
-  return indexPromise as Promise<Passage[]>;
+  return [];
 }
+const INDEX: Passage[] = loadIndex();
 
 const tokenize = (s: string) => (s.toLowerCase().match(/[a-z0-9]{2,}/g) || []);
 
@@ -58,8 +64,8 @@ const TOOLS = [
 
 const text = (s: string) => ({ content: [{ type: "text", text: s }] });
 
-async function callTool(origin: string, name: string, args: any) {
-  const passages = await loadIndex(origin);
+async function callTool(name: string, args: any) {
+  const passages = INDEX;
   if (name === "search_docs") {
     const hits = search(passages, String(args?.query || ""));
     if (!hits.length) return text("No matching passages in the Walrus docs.");
@@ -74,7 +80,7 @@ async function callTool(origin: string, name: string, args: any) {
   return { ...text(`Unknown tool: ${name}`), isError: true };
 }
 
-async function handleRpc(origin: string, msg: any) {
+async function handleRpc(msg: any) {
   const { id, method, params } = msg || {};
   const ok = (result: any) => ({ jsonrpc: "2.0", id, result });
   const err = (code: number, message: string) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -84,7 +90,7 @@ async function handleRpc(origin: string, msg: any) {
     case "tools/list":
       return ok({ tools: TOOLS });
     case "tools/call":
-      try { return ok(await callTool(origin, params?.name, params?.arguments)); }
+      try { return ok(await callTool(params?.name, params?.arguments)); }
       catch (e: any) { return err(-32603, String(e?.message || e)); }
     case "ping":
       return ok({});
@@ -97,13 +103,12 @@ export default async function handler(req: any, res: any) {
   if (req.method === "GET") return res.status(200).json({ server: SERVER, protocol: PROTOCOL, transport: "streamable-http" });
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
-  const origin = `https://${req.headers.host}`;
   const body = req.body;
   const batch = Array.isArray(body) ? body : [body];
   const responses = [];
   for (const msg of batch) {
     if (msg && msg.id === undefined) continue; // a notification (e.g. notifications/initialized): no reply
-    responses.push(await handleRpc(origin, msg));
+    responses.push(await handleRpc(msg));
   }
   if (!responses.length) return res.status(202).end();
   return res.status(200).json(Array.isArray(body) ? responses : responses[0]);
