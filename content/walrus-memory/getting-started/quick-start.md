@@ -132,6 +132,8 @@ The fastest way to get Walrus Memory running is through the TypeScript SDK.
 
   ### Generate your account ID and delegate key
 
+    A delegate key is an Ed25519 private key that your application uses instead of your owner wallet key. The account ID is the `MemWalAccount` object ID on Sui that holds your memories. For details on both values, see [Account ID and delegate key format](#account-id-and-delegate-key-format).
+
     Create a Walrus Memory account ID and delegate private key for your SDK client using one of the hosted endpoints below.
 
     :::info
