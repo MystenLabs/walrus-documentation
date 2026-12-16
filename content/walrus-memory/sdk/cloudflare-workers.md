@@ -74,7 +74,7 @@ try {
 Guard your read and write paths on `memwal` being non-null, and the rest of the Worker stays healthy regardless of the memory layer's state.
 
 :::note
-The dynamic `import()` also keeps the heavy dependency graph out of your Worker's cold-start critical path until memory is actually needed.
+The dynamic `import()` also defers running the heavy dependency graph until memory is actually needed. Deploying the Worker still bundles and compiles the full graph, so the import defers execution only, not parsing or compilation.
 :::
 
 ## Verify memory operations in a Worker
