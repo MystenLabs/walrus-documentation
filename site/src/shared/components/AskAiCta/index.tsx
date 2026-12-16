@@ -5,7 +5,7 @@ import React from "react";
 
 /**
  * Inline entry point for the Ask Walrus AI assistant, for placement on
- * high-traffic documentation pages. Opens the same Kapa sidebar as the
+ * high-traffic documentation pages. Opens the same assistant sidebar as the
  * navbar trigger.
  */
 export default function AskAiCta({
@@ -14,8 +14,8 @@ export default function AskAiCta({
     prompt?: string;
 }) {
     const handleClick = () => {
-        if (typeof window !== "undefined" && (window as any).Kapa) {
-            (window as any).Kapa.open();
+        if (typeof window !== "undefined" && (window as any).DocsAssistant) {
+            (window as any).DocsAssistant.open();
         }
     };
 

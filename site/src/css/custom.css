@@ -903,10 +903,10 @@ Theme toggle
   off-white in dark mode) — no forced color here. */
 
 /* ══════════════════════════════════════════════
-Kapa button
+Ask AI button
 ══════════════════════════════════════════════ */
 
-.navbar .kapa-trigger-btn {
+.navbar .ask-ai-trigger-btn {
 background: #613dff !important;
 color: #faf8f5 !important;
 border: none !important;
@@ -921,13 +921,13 @@ text-transform: uppercase !important;
 transition: background 0.15s ease;
 }
 
-.navbar .kapa-trigger-btn:hover {
+.navbar .ask-ai-trigger-btn:hover {
 background: #5232e6 !important;
 }
 
 /* The 'W' icon is hidden on the full pill; it only appears in the collapsed
   circular button at the smallest breakpoint (see bottom of file). */
-.navbar .kapa-trigger-btn img { display: none !important; }
+.navbar .ask-ai-trigger-btn img { display: none !important; }
 
 /* ══════════════════════════════════════════════
 Mobile sidebar
@@ -1377,7 +1377,7 @@ flex: 0 0 auto !important;
 
 .navbar div[class*="navbarSearchContainer"],
 .navbar [class*="DocSearch"],
-.navbar [class*="kapa"] {
+.navbar [class*="ask-ai"] {
 position: static !important;
 }
 
@@ -1407,7 +1407,7 @@ color: inherit !important;
 }
 
 @media (max-width: 480px) {
-.navbar .kapa-trigger-btn {
+.navbar .ask-ai-trigger-btn {
 width: 32px !important;
 height: 32px !important;
 min-width: 32px !important;
@@ -1423,9 +1423,9 @@ align-items: center !important;
 justify-content: center !important;
 }
 
-.navbar .kapa-trigger-btn .kapa-label { display: none !important; }
+.navbar .ask-ai-trigger-btn .ask-ai-label { display: none !important; }
 
-.navbar .kapa-trigger-btn img {
+.navbar .ask-ai-trigger-btn img {
 display: block !important;
 width: 18px !important;
 height: 18px !important;
@@ -1478,10 +1478,10 @@ padding-right: 0.3rem !important;
 }
 
 /* ══════════════════════════════════════════════
-  Kapa sidebar content shift
+  Ask AI sidebar content shift
   ══════════════════════════════════════════════ */
-/* Kapa renders in Shadow DOM so CSS :has() can't detect it.
-  A client module (kapa-sidebar.js) toggles .kapa-sidebar-open on <html>. */
+/* Ask AI renders in Shadow DOM so CSS :has() can't detect it.
+  A client module (ask-ai.js) toggles .ask-ai-open on <html>. */
 
 /* Smooth transition when closing */
 body {
@@ -1494,7 +1494,7 @@ body {
 }
 
 /* Shrink body to make room for the 500px sidebar (skip landing page) */
-html.kapa-sidebar-open body:not(:has(.landing-root)) {
+html.ask-ai-open body:not(:has(.landing-root)) {
   width: calc(100vw - 500px) !important;
   overflow-x: hidden;
   transition: width 0.3s ease;
@@ -1502,37 +1502,37 @@ html.kapa-sidebar-open body:not(:has(.landing-root)) {
 
 /* Shrink the fixed navbar to match (it uses position:fixed so body width
   doesn't affect it — set right offset instead; skip when landing page is shown) */
-html.kapa-sidebar-open body:not(:has(.landing-root)) .navbar,
-html.kapa-sidebar-open body:not(:has(.landing-root)) .navbar--fixed-top {
+html.ask-ai-open body:not(:has(.landing-root)) .navbar,
+html.ask-ai-open body:not(:has(.landing-root)) .navbar--fixed-top {
   right: 500px !important;
   overflow: hidden;
   transition: right 0.3s ease;
 }
 
 /* Hide the Ask AI and Search buttons when the sidebar is already open */
-html.kapa-sidebar-open .kapa-trigger-btn,
-html.kapa-sidebar-open .DocSearch-Button {
+html.ask-ai-open .ask-ai-trigger-btn,
+html.ask-ai-open .DocSearch-Button {
   display: none !important;
 }
 
 /* Hide the desktop TOC column to free space */
-html.kapa-sidebar-open .col.col--3:has(.theme-doc-toc-desktop) {
+html.ask-ai-open .col.col--3:has(.theme-doc-toc-desktop) {
   display: none;
 }
 
 /* Let the main content column expand to fill the freed space */
-html.kapa-sidebar-open .col[class*="docItemCol"] {
+html.ask-ai-open .col[class*="docItemCol"] {
   max-width: 100% !important;
   flex: 1 !important;
 }
 
-/* On mobile, Kapa goes full-screen so don't shrink */
+/* On mobile, Ask AI goes full-screen so don't shrink */
 @media (max-width: 768px) {
-  html.kapa-sidebar-open body {
+  html.ask-ai-open body {
     width: 100vw !important;
   }
-  html.kapa-sidebar-open .navbar,
-  html.kapa-sidebar-open .navbar--fixed-top {
+  html.ask-ai-open .navbar,
+  html.ask-ai-open .navbar--fixed-top {
     right: 0 !important;
   }
 }

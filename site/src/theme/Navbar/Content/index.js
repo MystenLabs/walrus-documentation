@@ -108,12 +108,12 @@ function SearchLauncher() {
   );
 }
 
-function KapaButton() {
+function AskAiButton() {
   const { pathname } = useLocation();
 
   const handleClick = () => {
-    if (typeof window !== "undefined" && window.Kapa) {
-      window.Kapa.open();
+    if (typeof window !== "undefined" && window.DocsAssistant) {
+      window.DocsAssistant.open();
     }
   };
 
@@ -129,12 +129,12 @@ function KapaButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="kapa-trigger-btn flex items-center gap-2.5 cursor-pointer transition-colors mx-0 min-[1100px]:mx-1 min-[1300px]:mx-2 shrink-0"
+      className="ask-ai-trigger-btn flex items-center gap-2.5 cursor-pointer transition-colors mx-0 min-[1100px]:mx-1 min-[1300px]:mx-2 shrink-0"
     >
       {/* Text-only pill at all widths except the smallest breakpoint, where the
           button collapses to a circular 'W' icon — see custom.css. */}
       <img src="/img/logo.svg" alt="" width="18" height="18" />
-      <span className="kapa-label">Ask Walrus AI</span>
+      <span className="ask-ai-label">Ask Walrus AI</span>
     </button>
   );
 }
@@ -203,7 +203,7 @@ export default function NavbarContent() {
       right={
         <div className="flex items-center gap-1 min-[1100px]:gap-2 shrink-0">
           <NavbarItems items={rightItems} />
-          <KapaButton />
+          <AskAiButton />
           {!searchBarItem && (
             <NavbarSearch>
               <SearchLauncher />

@@ -8,10 +8,10 @@
   },
   "transport": {
     "type": "streamable-http",
-    "url": "https://sui.mcp.kapa.ai/",
+    "url": "https://docs.wal.app/api/mcp",
     "authentication": {
-      "type": "bearer",
-      "description": "Requires a Kapa API token. The Walrus documentation is indexed under the Sui Kapa project."
+      "type": "none",
+      "description": "No authentication required; serves public Walrus documentation."
     }
   },
   "capabilities": {
