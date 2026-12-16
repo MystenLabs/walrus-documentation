@@ -42,8 +42,11 @@ curl -s https://<preview-url>/api/ask \
   -d '{"question":"How do I upload a blob to Walrus?"}' | jq
 ```
 
-## Not included on purpose
+## Wiring
 
-- The widget is **not** wired to this endpoint; the live docs are untouched.
-- This is not the real pipeline. When `@sui-docs/assistant` is published or
-  vendored, `ask.ts` becomes a thin wrapper over it and this scaffold is removed.
+- The site's **Ask Walrus AI** widget (`src/client/ask-ai.js`) now calls
+  `/api/ask`. The Kapa widget (`widget.kapa.ai`) and its hosted MCP
+  (`sui.mcp.kapa.ai`) are removed; the server-card advertises `/api/mcp`.
+- This is still a preview test scaffold, not the real pipeline. When
+  `@sui-docs/assistant` is published or vendored, `ask.ts`/`mcp.ts` become thin
+  wrappers over it and this scaffold is removed.
