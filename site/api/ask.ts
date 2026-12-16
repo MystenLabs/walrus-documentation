@@ -156,9 +156,17 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // 5) Claim-check-lite: keep only citations whose quote really appears in a retrieved passage.
+  // 5) Claim-check-lite: keep only citations whose quote really appears in a
+  // retrieved passage, then dedupe by URL and attach the page title.
   const haystack = norm(passages.map((p) => p.text).join(" "));
-  const citations = (parsed.citations || []).filter((c) => c.quote && haystack.includes(norm(c.quote).slice(0, 60)));
+  const seen = new Set<string>();
+  const titleFor = (url: string) =>
+    INDEX.find((p) => p.url === url)?.title ||
+    (url.split("/").filter(Boolean).pop() || url).replace(/[-_]/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+  const citations = (parsed.citations || [])
+    .filter((c) => c.quote && haystack.includes(norm(c.quote).slice(0, 60)))
+    .map((c) => ({ url: c.url, title: titleFor(c.url) }))
+    .filter((c) => !seen.has(c.url) && Boolean(seen.add(c.url)));
 
   return res.status(200).json({
     answer: String(parsed.answer || "").trim(),
