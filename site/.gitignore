@@ -27,5 +27,5 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Ask AI test scaffold (generated at build time)
-static/assistant-index.json
+# Ask AI: the real BM25 index, generated at build time
+src/assistant/_walrus-index.json

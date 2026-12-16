@@ -12,8 +12,8 @@
         "prestart": "npm run gen:import&&npm run gen:yaml",
         "start": "docusaurus start",
         "prebuild": "npm run prestart",
-        "build:prep": "node src/shared/js/inline-imports.js && node src/scripts/copy-markdown-files.js && npm run gen:llms && npm run gen:assistant-index",
-        "gen:assistant-index": "node src/scripts/build-assistant-index.mjs",
+        "build:prep": "node src/shared/js/inline-imports.js && node src/scripts/copy-markdown-files.js && npm run gen:llms && npm run gen:walrus-index",
+        "gen:walrus-index": "tsx src/scripts/build-walrus-index.ts",
         "gen:llms": "node src/scripts/generate-llmstxt.mjs && npm run gen:llms:memory && npm run gen:llms:oyster",
         "gen:llms:memory": "node src/scripts/generate-llmstxt.mjs --only-prefix walrus-memory --output static/walrus-memory/llms.txt",
         "build": "npm run build:prep && docusaurus build && node src/scripts/link-markdown-alternates.mjs build",
@@ -70,10 +70,11 @@
         "rehype-katex": "^7.0.1",
         "remark-math": "^6.0.0",
         "turndown": "^7.2.2",
-        "unist-util-visit": "^5.1.0"
+        "unist-util-visit": "^5.1.0",
+        "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@anthropic-ai/sdk": "^1.2.0",
+        "@anthropic-ai/sdk": "^0.128.0",
         "@docusaurus/module-type-aliases": "3.8.1",
         "@docusaurus/types": "3.8.1",
         "@tailwindcss/postcss": "^4.1.18",
@@ -82,7 +83,8 @@
         "autoprefixer": "^10.4.27",
         "gray-matter": "^4.0.3",
         "postcss": "^8.5.6",
-        "tailwindcss": "^4.1.18"
+        "tailwindcss": "^4.1.18",
+        "tsx": "^4.23.16"
     },
     "browserslist": {
         "production": [
