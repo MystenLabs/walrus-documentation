@@ -12,7 +12,8 @@
         "prestart": "npm run gen:import&&npm run gen:yaml",
         "start": "docusaurus start",
         "prebuild": "npm run prestart",
-        "build:prep": "node src/shared/js/inline-imports.js && node src/scripts/copy-markdown-files.js && npm run gen:llms",
+        "build:prep": "node src/shared/js/inline-imports.js && node src/scripts/copy-markdown-files.js && npm run gen:llms && npm run gen:assistant-index",
+        "gen:assistant-index": "node src/scripts/build-assistant-index.mjs",
         "gen:llms": "node src/scripts/generate-llmstxt.mjs && npm run gen:llms:memory && npm run gen:llms:oyster",
         "gen:llms:memory": "node src/scripts/generate-llmstxt.mjs --only-prefix walrus-memory --output static/walrus-memory/llms.txt",
         "build": "npm run build:prep && docusaurus build && node src/scripts/link-markdown-alternates.mjs build",
@@ -33,7 +34,7 @@
         "gen:llms:oyster": "node src/scripts/generate-llmstxt.mjs --only-prefix oyster --output static/oyster/llms.txt",
         "gen:editorial": "node src/scripts/generate-editorial-summaries.mjs",
         "gen:setup": "node src/scripts/mirror-static-setup.js",
-    "gen:upstream": "npm run gen:skills&&npm run gen:release-notes&&npm run gen:setup"
+        "gen:upstream": "npm run gen:skills&&npm run gen:release-notes&&npm run gen:setup"
     },
     "dependencies": {
         "@cookbookdev/docsbot": "^4.25.15",
@@ -50,6 +51,8 @@
         "@fortawesome/react-fontawesome": "^3.1.1",
         "@mdx-js/react": "^3.1.1",
         "@plausible-analytics/tracker": "^0.4.4",
+        "@upstash/ratelimit": "^2.2.4",
+        "@upstash/redis": "^1.41.1",
         "algoliasearch": "^5.47.0",
         "clsx": "^2.1.1",
         "copy-text-to-clipboard": "^3.2.2",

@@ -26,3 +26,6 @@ ws-resources.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Ask AI test scaffold (generated at build time)
+static/assistant-index.json
