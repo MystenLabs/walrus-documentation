@@ -12,7 +12,7 @@
         "prestart": "npm run gen:import&&npm run gen:yaml",
         "start": "docusaurus start",
         "prebuild": "npm run prestart",
-        "build:prep": "node src/shared/js/inline-imports.js && node src/scripts/copy-markdown-files.js && npm run gen:llms",
+        "build:prep": "node src/shared/js/inline-imports.js && node src/scripts/copy-markdown-files.js && npm run gen:llms && node src/scripts/inject-markdown-directive.js",
         "gen:llms": "node src/scripts/generate-llmstxt.mjs && npm run gen:llms:memory && npm run gen:llms:oyster",
         "gen:llms:memory": "node src/scripts/generate-llmstxt.mjs --only-prefix walrus-memory --output static/walrus-memory/llms.txt",
         "build": "npm run build:prep && docusaurus build && node src/scripts/link-markdown-alternates.mjs build",
