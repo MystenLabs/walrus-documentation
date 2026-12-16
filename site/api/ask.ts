@@ -66,6 +66,22 @@ function retrieve(passages: Passage[], question: string): Passage[] {
     .map((x) => x.p);
 }
 
+// Parse the model's JSON, tolerating a truncated response or unescaped quotes
+// inside the cited doc text: salvage at least the answer string in that case.
+function parseAnswer(text: string): { answer: string; citations: { url: string; quote: string }[] } {
+  const slice = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+  try {
+    const o = JSON.parse(slice);
+    return { answer: String(o.answer || "").trim(), citations: Array.isArray(o.citations) ? o.citations : [] };
+  } catch { /* fall through to salvage */ }
+  const m = text.match(/"answer"\s*:\s*"((?:\\.|[^"\\])*)"/);
+  if (m) {
+    try { return { answer: (JSON.parse(`"${m[1]}"`) as string).trim(), citations: [] }; }
+    catch { return { answer: m[1].trim(), citations: [] }; }
+  }
+  return { answer: text.trim(), citations: [] };
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -110,21 +126,21 @@ export default async function handler(req: any, res: any) {
     'Reply with ONLY strict JSON: {"answer": string, "citations": [{"url": string, "quote": string}]}. No prose outside the JSON.';
 
   const anthropic = new Anthropic();
-  let parsed: { answer: string; citations: { url: string; quote: string }[] };
   let usage = { input: 0, output: 0 };
+  let text = "";
   try {
     const resp = await anthropic.messages.create({
       model: MODEL,
-      max_tokens: 1024,
+      max_tokens: 2048,
       system,
       messages: [{ role: "user", content: `Passages:\n\n${context}\n\nQuestion: ${question}` }],
     });
     usage = { input: resp.usage?.input_tokens ?? 0, output: resp.usage?.output_tokens ?? 0 };
-    const text = resp.content.map((b: any) => (b.type === "text" ? b.text : "")).join("");
-    parsed = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    text = resp.content.map((b: any) => (b.type === "text" ? b.text : "")).join("");
   } catch (err: any) {
     return res.status(502).json({ error: "model call failed", detail: String(err?.message || err).slice(0, 200) });
   }
+  const parsed = parseAnswer(text);
 
   // 4) Charge the real usage to the shared counters (so the cap is accurate across sites).
   if (redis) {
