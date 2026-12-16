@@ -3,10 +3,6 @@
   "outputDirectory": "build",
   "framework": null,
   "installCommand": "pnpm install",
-  "functions": {
-    "api/ask.ts": { "includeFiles": "static/assistant-index.json" },
-    "api/mcp.ts": { "includeFiles": "static/assistant-index.json" }
-  },
   "cleanUrls": true,
   "headers": [
     {

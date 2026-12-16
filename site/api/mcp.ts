@@ -10,26 +10,15 @@
  * This is a stand-in for the real pipeline in the private @sui-docs/assistant.
  * It takes no auth: it only reads already-public docs, like the docs site.
  */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import indexData from "../static/assistant-index.json";
 
 const PROTOCOL = "2024-11-05";
 const SERVER = { name: "walrus-docs", version: "0.1.0" };
 
 interface Passage { id: string; url: string; title: string; text: string; }
 
-// Read the build-time index from the function bundle (vercel.json includeFiles),
-// not over HTTP, so it works behind Vercel's deployment protection.
-function loadIndex(): Passage[] {
-  for (const p of [
-    join(process.cwd(), "static", "assistant-index.json"),
-    join(process.cwd(), "assistant-index.json"),
-  ]) {
-    try { if (existsSync(p)) return JSON.parse(readFileSync(p, "utf8")); } catch { /* try next */ }
-  }
-  return [];
-}
-const INDEX: Passage[] = loadIndex();
+// Inlined into the function by esbuild at build time.
+const INDEX = indexData as unknown as Passage[];
 
 const tokenize = (s: string) => (s.toLowerCase().match(/[a-z0-9]{2,}/g) || []);
 

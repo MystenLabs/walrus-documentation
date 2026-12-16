@@ -17,11 +17,10 @@
  * Without the Upstash vars the function still answers but enforces no limits —
  * acceptable for a preview, NOT for production.
  */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
+import indexData from "../static/assistant-index.json";
 
 const SITE = "walrus";
 const MODEL = process.env.ASSISTANT_MODEL || "claude-opus-5-5";
@@ -42,19 +41,10 @@ const perDay = redis && new Ratelimit({ redis, prefix: `rl:${SITE}:d`, limiter: 
 const month = () => new Date().toISOString().slice(0, 7);
 const day = () => new Date().toISOString().slice(0, 10);
 
-// --- the build-time index, read from the function bundle (vercel.json ships it
-// via includeFiles). Read from disk rather than fetched over HTTP, so it works
-// even when the deployment is behind Vercel's protection.
-function loadIndex(): Passage[] {
-  for (const p of [
-    join(process.cwd(), "static", "assistant-index.json"),
-    join(process.cwd(), "assistant-index.json"),
-  ]) {
-    try { if (existsSync(p)) return JSON.parse(readFileSync(p, "utf8")); } catch { /* try next */ }
-  }
-  return [];
-}
-const INDEX: Passage[] = loadIndex();
+// The build-time index, inlined into the function by esbuild at build time, so
+// there is no filesystem read, no HTTP hop, and nothing to block behind Vercel's
+// deployment protection.
+const INDEX = indexData as unknown as Passage[];
 
 const tokenize = (s: string) => (s.toLowerCase().match(/[a-z0-9]{2,}/g) || []);
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
