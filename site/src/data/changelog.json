@@ -1,12 +1,12 @@
 [
   {
-    "id": "walrus-testnet-v1.62.0",
-    "date": "2026-12-12T00:36:05Z",
+    "id": "walrus-mainnet-v1.62.0",
+    "date": "2026-12-15T17:41:41Z",
     "category": "walrus",
     "title": "Walrus v1.62.0",
     "description": null,
-    "badge": "Testnet",
-    "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/testnet-v1.62.0",
+    "badge": "Mainnet",
+    "githubUrl": "https://github.com/MystenLabs/walrus/releases/tag/mainnet-v1.62.0",
     "changes": [
       {
         "text": "The event blob writer of a new storage node could start at the wrong position and never get its event blobs certified. The node now retries reading the latest certified event blob at startup, logs a warning if that fails, and builds its first event blob correctly in that case.",
