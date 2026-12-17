@@ -74,7 +74,7 @@ try {
 Guard your read and write paths on `memwal` being non-null, and the rest of the Worker stays healthy regardless of the memory layer's state.
 
 :::note
-The dynamic `import()` also defers running the heavy dependency graph until memory is actually needed. Deploying the Worker still bundles and compiles the full graph, so the import defers execution only, not parsing or compilation.
+The dynamic `import()` defers running the memory module's code until memory is needed. Wrangler still bundles the full dependency graph into your Worker, so the import doesn't reduce bundle size.
 :::
 
 ## Verify memory operations in a Worker
