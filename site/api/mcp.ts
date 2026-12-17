@@ -6,15 +6,26 @@
  *   - get_document {url}    -> the indexed text of one page
  * No auth: it only reads already-public docs. Replaces the Kapa-hosted MCP.
  */
-import { Bm25Retriever } from "@mystenlabs/docs-assistant/index/retrieve";
 import type { Passage } from "@mystenlabs/docs-assistant/index/chunk";
+import type { Bm25Retriever } from "@mystenlabs/docs-assistant/index/retrieve";
 import indexPassages from "../src/walrus-index.json";
 
 const PROTOCOL = "2024-11-05";
 const SERVER = { name: "walrus-docs", version: "0.2.0" };
 
-const passages = indexPassages as unknown as Passage[];
-const bm25 = new Bm25Retriever(passages);
+// docs-assistant is ESM-only; this CommonJS-bundled function loads it via
+// dynamic import() (a static import would throw ERR_REQUIRE_ESM).
+let IDX: Promise<{ passages: Passage[]; bm25: Bm25Retriever }> | null = null;
+function index() {
+  if (!IDX) {
+    IDX = (async () => {
+      const { Bm25Retriever } = await import("@mystenlabs/docs-assistant/index/retrieve");
+      const passages = indexPassages as unknown as Passage[];
+      return { passages, bm25: new Bm25Retriever(passages) };
+    })();
+  }
+  return IDX;
+}
 
 const TOOLS = [
   {
@@ -32,6 +43,7 @@ const TOOLS = [
 const text = (s: string) => ({ content: [{ type: "text", text: s }] });
 
 async function callTool(name: string, args: any) {
+  const { passages, bm25 } = await index();
   if (name === "search_docs") {
     const hits = await bm25.search(String(args?.query || ""), 8);
     if (!hits.length) return text("No matching passages in the Walrus docs.");

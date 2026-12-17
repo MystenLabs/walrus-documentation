@@ -12,11 +12,7 @@
  */
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
-import { answer, type AnswerDeps } from "@mystenlabs/docs-assistant/answer";
-import { Bm25Retriever } from "@mystenlabs/docs-assistant/index/retrieve";
-import { AnthropicModel } from "@mystenlabs/docs-assistant/model";
-import { isSupplementary } from "@mystenlabs/docs-assistant/context";
-import { loadConfig } from "@mystenlabs/docs-assistant/config";
+import type { AnswerDeps } from "@mystenlabs/docs-assistant/answer";
 import type { Passage } from "@mystenlabs/docs-assistant/index/chunk";
 import indexPassages from "../src/walrus-index.json";
 
@@ -32,26 +28,37 @@ const perDay = redis && new Ratelimit({ redis, prefix: "rl:walrus:d", limiter: R
 const month = () => new Date().toISOString().slice(0, 7);
 const day = () => new Date().toISOString().slice(0, 10);
 
-// Retrievers need no API key, so build them at cold start; defer the models
-// (which construct the SDK) until a request has passed the key check.
-const config = loadConfig();
-const passages = indexPassages as unknown as Passage[];
-const extra = passages.filter(isSupplementary);
-const supplementary = extra.length ? new Bm25Retriever(extra) : undefined;
-const docs = extra.length ? passages.filter((p) => !isSupplementary(p)) : passages;
-const bm25 = new Bm25Retriever(docs);
-
-let DEPS: AnswerDeps | null = null;
-function deps(): AnswerDeps {
-  if (!DEPS) {
-    const model = new AnthropicModel({ model: config.model, effort: config.answerEffort, fallbacks: config.fallbacks });
-    const translator = config.translate ? new AnthropicModel({ model: config.translateModel, fallbacks: false }) : undefined;
-    DEPS = {
-      retriever: bm25, model, topK: config.topK, maxOutputTokens: config.maxOutputTokens,
-      maxDroppedShare: config.maxDroppedShare, translator, lexical: bm25, supplementary,
-    };
+// @mystenlabs/docs-assistant is ESM-only; this function is bundled as CommonJS,
+// so a static import compiles to require() and throws ERR_REQUIRE_ESM. Load it
+// via dynamic import() on the first request instead, and cache the built deps.
+type Answer = typeof import("@mystenlabs/docs-assistant/answer")["answer"];
+let LOADED: Promise<{ answer: Answer; deps: AnswerDeps }> | null = null;
+function load() {
+  if (!LOADED) {
+    LOADED = (async () => {
+      const [{ answer }, { Bm25Retriever }, { AnthropicModel }, { isSupplementary }, { loadConfig }] = await Promise.all([
+        import("@mystenlabs/docs-assistant/answer"),
+        import("@mystenlabs/docs-assistant/index/retrieve"),
+        import("@mystenlabs/docs-assistant/model"),
+        import("@mystenlabs/docs-assistant/context"),
+        import("@mystenlabs/docs-assistant/config"),
+      ]);
+      const config = loadConfig();
+      const passages = indexPassages as unknown as Passage[];
+      const extra = passages.filter(isSupplementary);
+      const supplementary = extra.length ? new Bm25Retriever(extra) : undefined;
+      const docs = extra.length ? passages.filter((p) => !isSupplementary(p)) : passages;
+      const bm25 = new Bm25Retriever(docs);
+      const model = new AnthropicModel({ model: config.model, effort: config.answerEffort, fallbacks: config.fallbacks });
+      const translator = config.translate ? new AnthropicModel({ model: config.translateModel, fallbacks: false }) : undefined;
+      const deps: AnswerDeps = {
+        retriever: bm25, model, topK: config.topK, maxOutputTokens: config.maxOutputTokens,
+        maxDroppedShare: config.maxDroppedShare, translator, lexical: bm25, supplementary,
+      };
+      return { answer, deps };
+    })();
   }
-  return DEPS;
+  return LOADED;
 }
 
 export default async function handler(req: any, res: any) {
@@ -86,7 +93,8 @@ export default async function handler(req: any, res: any) {
 
   let result;
   try {
-    result = await answer({ question, site: "walrus", history, page: req.body?.page }, deps());
+    const { answer, deps } = await load();
+    result = await answer({ question, site: "walrus", history, page: req.body?.page }, deps);
   } catch (err: any) {
     return res.status(502).json({ error: "answer failed", detail: String(err?.message || err).slice(0, 200) });
   }
