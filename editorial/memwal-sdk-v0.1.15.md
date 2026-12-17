@@ -8,10 +8,10 @@ keywords: ["memwal-sdk", "release notes", "changelog"]
 
 **December 3, 2026**
 
-`SessionKey.create` during SEAL session construction is now bounded by `preflightTimeoutMs`. It
+`SessionKey.create` during Seal session construction is now bounded by `preflightTimeoutMs`. It
 fails with a classified `MemWalRequestTimeout` (504, phase `"preflight SessionKey.create"`). The
 deadline applies per transport candidate, so a stalled preferred gRPC client falls back to
-network-derived GraphQL within the remaining budget. The advertised `suiRpcUrl` JSON-RPC endpoint
+network-derived GraphQL within the remaining budget. Any advertised `suiRpcUrl` JSON-RPC endpoint
 remains available for `suiTransport: "jsonrpc"`, for networks without a public GraphQL host such as
 localnet and devnet, and as a final fallback.
 

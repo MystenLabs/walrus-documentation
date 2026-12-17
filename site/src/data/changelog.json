@@ -57,7 +57,7 @@
     "date": "2026-12-03T06:06:11Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.2.4",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "`RestoreResult` adds `source_capped`, which defaults to `False` with older relayers. Raising `limit`\nreveals more blobs only when `source_capped` is true and `limit` is below 20. `remember_and_wait`\nnow clears its pending remember key when a job fails with `MemWalRememberJobFailed` or\n`MemWalRememberJobNotFound`, and keeps the key across polling timeouts.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.2.4",
     "changes": []
@@ -67,7 +67,7 @@
     "date": "2026-12-03T06:06:08Z",
     "category": "walrus-memory",
     "title": "Walrus Memory OpenClaw v0.0.10",
-    "description": "Automatic capture skips user turns with conversational opt-out directives, such as `do not\nremember`, `off the record`, `forget this`, `[no-save]`, or `#nosave`. Assistant replies that follow\nan opted-out or secret-bearing turn are also suppressed until the next normal user turn, including\nacross intermediate `tool_result` blocks. Phrase matching is best-effort, so use `[no-save]` or\n`#nosave` when you need a reliable marker.\n\nTurns that contain inline credentials, vendor API keys, PEM private keys, labelled 64-hex keys, seed\nphrases, or `key=value` and `key: value` secret assignments are excluded from capture. Ordinary\ndeveloper prose that mentions keys or logging is still captured.",
+    "description": "Automatic capture skips user turns with conversational opt-out directives, such as\n`do not remember`, `don't save`, `off the record`, `forget this`, `[no-save]`, or `#nosave`. Capture\nalso skips the assistant replies that follow an opted-out or secret-bearing turn until the next\nnormal user turn, including across intermediate `tool_result` blocks. Suppression doesn't carry over\nto later turns that restate a secret without matching a secret pattern. Phrase matching is\nbest-effort, so use `[no-save]` or `#nosave` when you need a reliable marker.\n\nCapture also excludes turns that contain inline credentials, vendor API keys, PEM private keys,\nlabeled 64-hex keys, seed phrases, or `key=value` and `key: value` secret assignments. Ordinary\ndeveloper prose that mentions keys or logging is still captured.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/oc-memwal%400.0.10",
     "changes": []
@@ -77,7 +77,7 @@
     "date": "2026-12-03T06:06:05Z",
     "category": "walrus-memory",
     "title": "Walrus Memory TypeScript SDK v0.1.15",
-    "description": "`SessionKey.create` during SEAL session construction is now bounded by `preflightTimeoutMs`. It\nfails with a classified `MemWalRequestTimeout` (504, phase `\"preflight SessionKey.create\"`). The\ndeadline applies per transport candidate, so a stalled preferred gRPC client falls back to\nnetwork-derived GraphQL within the remaining budget. The advertised `suiRpcUrl` JSON-RPC endpoint\nremains available for `suiTransport: \"jsonrpc\"`, for networks without a public GraphQL host such as\nlocalnet and devnet, and as a final fallback.\n\n`RestoreResult` adds `source_capped`, which defaults to `false` with older relayers. Raising `limit`\nreveals more blobs only when `source_capped` is true and `limit` is below 20. `MemWalMock.recall()`\nnow preserves the pre-filter `total`, matching live relayer behavior.",
+    "description": "`SessionKey.create` during Seal session construction is now bounded by `preflightTimeoutMs`. It\nfails with a classified `MemWalRequestTimeout` (504, phase `\"preflight SessionKey.create\"`). The\ndeadline applies per transport candidate, so a stalled preferred gRPC client falls back to\nnetwork-derived GraphQL within the remaining budget. Any advertised `suiRpcUrl` JSON-RPC endpoint\nremains available for `suiTransport: \"jsonrpc\"`, for networks without a public GraphQL host such as\nlocalnet and devnet, and as a final fallback.\n\n`RestoreResult` adds `source_capped`, which defaults to `false` with older relayers. Raising `limit`\nreveals more blobs only when `source_capped` is true and `limit` is below 20. `MemWalMock.recall()`\nnow preserves the pre-filter `total`, matching live relayer behavior.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/%40mysten-incubation/memwal%400.1.15",
     "changes": [
