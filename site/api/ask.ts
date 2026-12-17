@@ -1,5 +1,5 @@
 /**
- * Ask Walrus AI — the real @sui-docs/assistant pipeline, vendored and run on
+ * Ask Walrus AI — the real @mystenlabs/docs-assistant pipeline, vendored and run on
  * Vercel. BM25 retrieval over the build-time Walrus index, query translation,
  * the composed house style, and the real claim-check, wrapped with per-IP rate
  * limits and a combined token spend cap (Upstash). Replaces the lexical scaffold.
@@ -12,13 +12,13 @@
  */
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
-import { answer, type AnswerDeps } from "../src/assistant/answer";
-import { Bm25Retriever } from "../src/assistant/index/retrieve";
-import { AnthropicModel } from "../src/assistant/model";
-import { isSupplementary } from "../src/assistant/context";
-import { loadConfig } from "../src/assistant/config";
-import type { Passage } from "../src/assistant/index/chunk";
-import indexPassages from "../src/assistant/_walrus-index.json";
+import { answer, type AnswerDeps } from "@mystenlabs/docs-assistant/answer";
+import { Bm25Retriever } from "@mystenlabs/docs-assistant/index/retrieve";
+import { AnthropicModel } from "@mystenlabs/docs-assistant/model";
+import { isSupplementary } from "@mystenlabs/docs-assistant/context";
+import { loadConfig } from "@mystenlabs/docs-assistant/config";
+import type { Passage } from "@mystenlabs/docs-assistant/index/chunk";
+import indexPassages from "../src/walrus-index.json";
 
 export const maxDuration = 60;
 

@@ -1,8 +1,8 @@
 {
-  "buildCommand": "pnpm install && pnpm run build",
+  "buildCommand": "pnpm install --no-frozen-lockfile && pnpm run build",
   "outputDirectory": "build",
   "framework": null,
-  "installCommand": "pnpm install",
+  "installCommand": "pnpm install --no-frozen-lockfile",
   "cleanUrls": true,
   "headers": [
     {

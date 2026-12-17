@@ -1,6 +1,6 @@
 // Build the real BM25 index for the Walrus docs at build time, using the
-// vendored @sui-docs/assistant indexer against this repo's own content/.
-// Writes site/src/assistant/_walrus-index.json, which /api/ask imports.
+// @mystenlabs/docs-assistant indexer against this repo's own content/.
+// Writes site/src/walrus-index.json, which /api/ask imports.
 //
 //   tsx src/scripts/build-walrus-index.ts
 //
@@ -9,10 +9,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildSiteIndex } from "../assistant/index/build";
-import { syncRepo } from "../assistant/index/fetch";
-import { syncWeb } from "../assistant/index/web";
-import { SITES, cloneDir, sectionRoot } from "../assistant/sites";
+import { buildSiteIndex } from "@mystenlabs/docs-assistant/index/build";
+import { syncRepo } from "@mystenlabs/docs-assistant/index/fetch";
+import { syncWeb } from "@mystenlabs/docs-assistant/index/web";
+import { SITES, cloneDir, sectionRoot } from "@mystenlabs/docs-assistant/sites";
 
 const here = dirname(fileURLToPath(import.meta.url)); // site/src/scripts
 const content = join(here, "..", "..", "..", "content"); // repo content/
@@ -22,7 +22,7 @@ const roots: Record<string, string> = {
   oyster: join(content, "oyster"),
   "walrus-memory": join(content, "walrus-memory"),
 };
-const out = join(here, "..", "assistant", "_walrus-index.json");
+const out = join(here, "..", "walrus-index.json");
 
 // Best-effort fetch of the supplementary sources (walrus.xyz, the walrus-sites
 // repo) that have no local root. Defensive: any failure is logged and skipped,

@@ -28,4 +28,4 @@ yarn-debug.log*
 yarn-error.log*
 
 # Ask AI: the real BM25 index, generated at build time
-src/assistant/_walrus-index.json
+src/walrus-index.json

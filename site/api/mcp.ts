@@ -1,14 +1,14 @@
 /**
- * MCP endpoint for the Walrus docs, backed by the vendored @sui-docs/assistant
+ * MCP endpoint for the Walrus docs, backed by the @mystenlabs/docs-assistant
  * BM25 retriever over the build-time index. Speaks MCP's JSON-RPC over
  * Streamable HTTP, with two tools:
  *   - search_docs {query}  -> matching passages with their URLs
  *   - get_document {url}    -> the indexed text of one page
  * No auth: it only reads already-public docs. Replaces the Kapa-hosted MCP.
  */
-import { Bm25Retriever } from "../src/assistant/index/retrieve";
-import type { Passage } from "../src/assistant/index/chunk";
-import indexPassages from "../src/assistant/_walrus-index.json";
+import { Bm25Retriever } from "@mystenlabs/docs-assistant/index/retrieve";
+import type { Passage } from "@mystenlabs/docs-assistant/index/chunk";
+import indexPassages from "../src/walrus-index.json";
 
 const PROTOCOL = "2024-11-05";
 const SERVER = { name: "walrus-docs", version: "0.2.0" };
