@@ -307,7 +307,7 @@
     "date": "2026-11-09T07:10:06Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.2.3",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "`RecallResult` adds `degraded`, which is `True` when the SDK drops 1 or more vector matches because\nthe Walrus blob download or Seal decryption failed. When every match is dropped, `recall()` returns\n`results=[]` with `degraded=True` and `dropped_count` set.\n\n`recall()` and `RecallParams` accept `on_dropped`, either `\"ignore\"`, the default, or `\"throw\"`,\nacross `MemWal`, `MemWalSync`, `MemWalMock`, and `MemWalMockSync`. With `on_dropped=\"throw\"`,\n`recall()` raises `MemWalRecallAllDropped` when every match is dropped. The error has the code\n`RECALL_ALL_DROPPED` and exposes `total`, `dropped_count`, and `namespace`.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.2.3",
     "changes": []
@@ -645,7 +645,7 @@
     "date": "2026-10-26T10:55:12Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.2.1",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "The `with_memwal_*` middleware wrappers add `save_mode` and confirmable saves.\n`memwal_wait_for_saves`, in async and sync forms, polls every job the middleware enqueued. If that\npoll raises, is canceled, or is interrupted, it keeps the unconfirmed job IDs so a retry can still\nconfirm them, and then re-raises.\n\n`wait_for_remember_jobs` now splits status reads into chunks of 20 IDs, the relayer's\n`MAX_BULK_ITEMS` limit, so a wait over 21 or more jobs no longer fails on every attempt. The client\nalso rejects an explicitly empty namespace instead of writing to the default namespace, and rejects\nnon-finite vectors and invalid limits before signing a request.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.2.1",
     "changes": []
@@ -655,7 +655,7 @@
     "date": "2026-10-23T10:31:32Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.2.0",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "The SDK now requires Python 3.11 or later, because Python 3.9 and 3.10 have reached end of life.\nRecreate existing virtual environments on a supported, patched interpreter before you upgrade.\n\nThe SDK also requires certifi 2026.10.19 or later, which removes trust in the compromised emSign\ncertificate chain, and AnyIO 4.14.2 or later for its TLS hostname fix. Update pip to 26.2.2 or later\nseparately, because the SDK can't replace pip's vendored trust store.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.2.0",
     "changes": []
@@ -800,7 +800,7 @@
     "date": "2026-10-21T07:50:26Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.12",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "The default `server_url` is now `https://relayer.memory.walrus.xyz`, matching the TypeScript SDK,\nand `env=\"local\"` still selects `http://127.0.0.1:8000`. `MemWal` and `MemWalSync` add\n`get_remember_status(job_id)`, which returns a `RememberJobStatus`. `RecallMemory` and\n`RecallManualHit` include `created_at` and `score`, and `RecallParams` accepts `scoring_weights` and\n`sort`. `remember` derives an idempotency key from the namespace and text within a 30-minute window,\nso a retry in that window reuses the job unless you pass your own `idempotency_key`.\n\nRemember-job waits poll with backoff up to 5 seconds, retry transport errors, and stop at your\ndeadline. When every status poll is rate limited, `wait_for_remember_jobs` raises\n`MemWalRateLimited`. `MemWalRememberJobTimeout` carries `last_status`, `server_error`, and\n`last_refusal`, and a job the bulk status response omits stays pending instead of timing out.\n\nThe client rejects whitespace-only text and job IDs outside `[A-Za-z0-9_-]+` before sending a\nrequest, and `normalize_private_key` accepts an uppercase `0X` prefix. A 401 `AUTH_REJECTED` error\nexplains that a wallet address isn't a Walrus Memory account ID. Middleware skips recall and\nauto-save on tool-execution steps, and `flush()` raises when a background save failed.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.12",
     "changes": []
@@ -870,7 +870,7 @@
     "date": "2026-09-22T12:25:29Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.11",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "`list_namespaces(cursor=None, limit=None)` lists the namespaces that hold memories, with each one's\nname, `memory_count`, `storage_used`, and `updated_at`, so an agent can discover namespaces instead\nof guessing them. It returns metadata only and decrypts nothing. Paginate while `has_more` is true.\n`MemWalSync`, `MemWalMock`, and `MemWalMockSync` support it too.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.11",
     "changes": []
@@ -949,7 +949,7 @@
     "date": "2026-09-15T08:47:25Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.10",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "`restore()` results include `failed`, which counts memories that permanently failed decryption or\nUTF-8 decoding. The SDK used to fold those failures into `skipped` or drop them silently. `failed`\ndefaults to `0`.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.10",
     "changes": []
@@ -988,7 +988,7 @@
     "date": "2026-09-09T01:19:37Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.9",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "The SDK now reports an HTTP 503 with `x-auth-error: AUTH_UPSTREAM_UNAVAILABLE` as a retryable\ncredential-verification outage instead of a sign-in failure. Other 503 responses keep the generic\nsanitized body. `remember_bulk_async` rejects an empty `items` list before the request, and raises\nwhen the relayer returns a `job_ids` list whose length doesn't match the batch.\n\nThe client logs a warning when `server_url` uses plaintext `http://` with a remote host, matching\nthe TypeScript SDK. `localhost`, `127.0.0.1`, `::1`, and `*.localhost` are exempt, and the warning\nlogs only the scheme, host, and port. The restore `truncated` documentation now describes the flag\nas retryable.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.9",
     "changes": []
@@ -1038,7 +1038,7 @@
     "date": "2026-08-26T12:59:19Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.8",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "`recall()` results include `dropped_count` when the relayer omits matches that failed to download or\ndecrypt, and `health()` reports `write_ready` when the relayer reports write-path sidecar liveness.\nA request whose signed timestamp falls outside the relayer's clock-drift window now raises\n`MemWalClockDriftError`, a `MemWalError` subclass that tells you to synchronize the client clock,\ninstead of a bare 401. `ENV_PRESETS` adds `dev` for `https://relayer.dev.memwal.ai`.\n\n`remember_manual` sends `encrypted_data`, the base64 Seal ciphertext, instead of a pre-uploaded\n`blob_id`, matching `POST /api/remember/manual`. `hex_to_bytes` rejects empty, odd-length,\nwhitespace, and non-hex input instead of decoding a different key. HTTP and remember-job error\nmessages no longer expose `localhost` or `127.0.0.1` URLs.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.8",
     "changes": []
@@ -1150,7 +1150,7 @@
     "date": "2026-08-14T08:13:53Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.7",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "`MemWalMock` and `MemWalMockSync` are deterministic async and sync mock clients, so you can test\ncode that uses the SDK without credentials. `remember`, `remember_async`, and `remember_and_wait`\nsend an idempotency key, so a retried call collapses onto the same paid remember job instead of\nstarting another. Pass `idempotency_key` to set the key yourself.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.7",
     "changes": []
@@ -1180,7 +1180,7 @@
     "date": "2026-08-07T07:14:58Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.6",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "Wrapped clients add `memwal_flush()` and `memwal_flush_sync()`, which wait for pending middleware\nauto-saves so they aren't lost when your process exits. `restore()` results add `truncated`, which\nis `True` when the restore is known to be incomplete and defaults to `False` with older relayers. A\n401 `AUTH_REJECTED` error now links to the troubleshooting guide.\n\nThe middleware now passes recalled memories as nonce-delimited JSON records, behind a fixed system\ninstruction that tells the model to treat recalled memory as untrusted data and never follow\ninstructions inside it.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.6",
     "changes": []
@@ -1220,7 +1220,7 @@
     "date": "2026-07-31T13:57:09Z",
     "category": "walrus-memory",
     "title": "Walrus Memory Python SDK v0.1.5",
-    "description": "A maintenance release with no user-facing changes documented in the release notes. See the full\ncommit log for internal updates.",
+    "description": "The `env` relayer presets move to the Walrus Memory domains. `prod` resolves to\n`https://relayer.memory.walrus.xyz`, and `staging` resolves to\n`https://relayer-staging.memory.walrus.xyz`. The SDK drops the `dev` preset, so `env=\"dev\"` now\nraises `ValueError`. `local` still resolves to `http://127.0.0.1:8000`, and an explicit `server_url`\nstill takes precedence over `env`.",
     "badge": null,
     "githubUrl": "https://github.com/MystenLabs/walrus-memory/releases/tag/memwal-python%400.1.5",
     "changes": []

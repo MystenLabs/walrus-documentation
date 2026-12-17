@@ -1,12 +1,12 @@
 ---
 title: "Walrus Memory Python SDK v0.1.10"
 description: >-
-  A maintenance release with no user-facing changes documented in the release notes. See the full
-  commit log for internal updates.
+  Adds `failed` to `restore()` results to count permanent decryption and UTF-8 decoding failures.
 keywords: ["memwal-python", "release notes", "changelog"]
 ---
 
 **September 15, 2026**
 
-A maintenance release with no user-facing changes documented in the release notes. See the full
-commit log for internal updates.
+`restore()` results include `failed`, which counts memories that permanently failed decryption or
+UTF-8 decoding. The SDK used to fold those failures into `skipped` or drop them silently. `failed`
+defaults to `0`.
