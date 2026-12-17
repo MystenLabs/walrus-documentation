@@ -38,7 +38,12 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: site/pnpm-lock.yaml
       - name: Install dependencies
-        run: cd site && pnpm install --frozen-lockfile
+        # NODE_AUTH_TOKEN auths to GitHub Packages for @mystenlabs/docs-assistant
+        # (site/.npmrc references it). --no-frozen-lockfile because the private
+        # package isn't in the committed lockfile yet.
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: cd site && pnpm install --no-frozen-lockfile
       - name: Test the middleware and build scripts
         run: cd site && pnpm run test:agent-traffic && pnpm run test:markdown-alternates
       - name: Build site
