@@ -142,8 +142,10 @@ const SMALL_TALK = /^(ok(ay)?|k|kk|thanks?( you)?|thank u|thx|ty|cool|great|nice
 
 export function smallTalkReply(question: string, siteLabel: string): string | null {
   const q = question.trim();
-  if (!SMALL_TALK.test(q)) return null;
-  if (/^(help|help me|hi|hello|hey|yo|test|\?+)/i.test(q)) {
+  // Emoji- or punctuation-only messages (no letters or digits) are not questions.
+  const wordless = q.length > 0 && q.length <= 12 && !/[\p{L}\p{N}]/u.test(q);
+  if (!SMALL_TALK.test(q) && !wordless) return null;
+  if (wordless || /^(help|help me|hi|hello|hey|yo|test|\?+)/i.test(q)) {
     return `Ask me a question about the ${siteLabel} docs, such as how to do something or what an error means. I answer from the docs and link the sections I used.`;
   }
   return `Glad to help. Ask another question about the ${siteLabel} docs any time.`;
