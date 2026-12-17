@@ -8,9 +8,11 @@
 # editorial-coverage workflow opened.
 #
 # Releases with content in their GitHub body are summarized by Claude in the
-# house format; releases with no content get the fixed maintenance-release
-# text. Review the pull request as you would any docs PR: the rendered
-# release notes pages in it are what docs.wal.app serves after the merge.
+# house format. When the body lists no changes, the package CHANGELOG section
+# for the version at the release tag is the source instead; releases with no
+# content in either get the fixed maintenance-release text. Review the pull
+# request as you would any docs PR: the rendered release notes pages in it
+# are what docs.wal.app serves after the merge.
 #
 # Needs the ANTHROPIC_API_KEY repository secret. A pull request opened with
 # the default GITHUB_TOKEN does not trigger the Build docs or Lint workflows;
@@ -60,6 +62,7 @@ jobs:
       - name: Draft the summaries
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd site
           max="${{ github.event.inputs.max }}"
@@ -82,7 +85,8 @@ jobs:
             the release notes pages regenerated from them.
 
             Review the summaries under `editorial/` as you would any docs page: they were
-            drafted from the GitHub release bodies, and the rendered pages under
+            drafted from the GitHub release bodies, or from the package CHANGELOG at the tag
+            when the body lists no changes, and the rendered pages under
             `content/walrus/release-notes/` in this pull request are what docs.wal.app serves
             after the merge. The run summary on the workflow page lists which releases
             were drafted and which were skipped.

@@ -7,8 +7,11 @@
  *
  * A release whose GitHub body has content gets a summary drafted by Claude in
  * the house format, for a human to review in the pull request the
- * editorial-summaries workflow opens. A release with no content beyond the
- * Full Log link gets the fixed maintenance-release text, with no model call.
+ * editorial-summaries workflow opens. When the body lists no changes (the
+ * Walrus Memory Python SDK's only announces the version), the package
+ * CHANGELOG section for the version at the release tag is the source instead.
+ * A release with no content in either gets the fixed maintenance-release text,
+ * with no model call.
  *
  * Run: node src/scripts/generate-editorial-summaries.mjs [options]
  *   --missing <path>   JSON from check-editorial-coverage.js --json; without it
@@ -18,6 +21,7 @@
  *   --model <id>       model to draft with (default: claude-opus-5-5)
  *
  * Needs ANTHROPIC_API_KEY unless --skeleton is set or nothing has content.
+ * GITHUB_TOKEN, when set, authenticates the CHANGELOG reads.
  * A release the model declines or fails on is skipped and reported; it stays
  * uncovered and is picked up again on the next run.
  */
@@ -28,6 +32,9 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
+import releaseChangelog from "./release-changelog.js";
+
+const { fetchChangelogSection, listsChanges } = releaseChangelog;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(here, "../../..");
@@ -154,14 +161,16 @@ const SYSTEM_PROMPT = `You write the editorial summary for one software release 
 documentation site's release notes page. The reader is a developer or storage node operator
 deciding whether the release matters to them.
 
-Write from the release body you are given. Do not add facts that are not in it, do not speculate
-about motivation, and do not mention pull request numbers, commit hashes, or links; the page lists
-the linked changes separately below your summary.
+Write from the release body you are given and, when one follows it, the package CHANGELOG section
+for the version. Do not add facts that are not in them, do not speculate about motivation, and do
+not mention pull request numbers, commit hashes, or links; the page lists the linked changes
+separately below your summary.
 
 Leave out anything addressed to maintainers rather than users: publishing steps, version pins to
-retarget, "unreleased" status, CI or packaging details. If, after that, the body announces a version
-without describing any user-facing change, reply with exactly NO_CHANGES and nothing else. Never
-write a summary about the release notes being thin; the page has fixed text for that case.
+retarget, "unreleased" status, CI or packaging details. If, after that, the body and any CHANGELOG
+section announce a version without describing any user-facing change, reply with exactly NO_CHANGES
+and nothing else. Never write a summary about the release notes being thin; the page has fixed
+text for that case.
 
 Style, from the Sui Documentation Style Guide:
 - US English, present tense, active voice, second person where a reader is addressed.
@@ -197,6 +206,14 @@ function userPrompt(entry) {
       "",
       "This body is already filtered for publication. Where it lists \"Security strengthening\",",
       "refer to security only in those general words; never describe what was hardened or how.",
+    );
+  }
+  if (entry.changelog) {
+    parts.push(
+      "",
+      `CHANGELOG section for ${entry.version} at tag ${entry.tag}:`,
+      "",
+      entry.changelog,
     );
   }
   const paired = (entry.pairedBody || "").trim();
@@ -247,7 +264,8 @@ function skeletonDraft(entry) {
   return {
     description: "TODO: first sentence of the summary.",
     summary:
-      "TODO: one short paragraph summarizing the developer-facing changes in the release body at " +
+      "TODO: one short paragraph summarizing the developer-facing changes in the " +
+      (entry.changelog ? "package CHANGELOG at " : "release body at ") +
       (entry.url ?? `${entry.repo} ${entry.tag}`),
   };
 }
@@ -264,6 +282,23 @@ async function main() {
     .filter((entry) => !fs.existsSync(path.join(REPO_ROOT, entry.editorialFile)))
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, args.max);
+
+  // A body that lists no changes falls back to the package CHANGELOG at the
+  // tag, so a release is never called maintenance when its CHANGELOG lists
+  // changes.
+  for (const entry of queue) {
+    if (listsChanges(entry.body)) continue;
+    try {
+      const section = await fetchChangelogSection(entry, process.env.GITHUB_TOKEN);
+      if (listsChanges(section)) {
+        entry.changelog = section;
+        entry.hasContent = true;
+      }
+    } catch (err) {
+      console.warn(`  ! ${entry.product} v${entry.version}: ${err.message}`);
+      entry.changelogError = err.message;
+    }
+  }
 
   const needsModel = queue.some((entry) => entry.hasContent) && !args.skeleton;
   let client = null;
@@ -285,7 +320,10 @@ async function main() {
     let draft;
     let how;
     try {
-      if (!entry.hasContent) {
+      if (entry.changelogError) {
+        // Without the CHANGELOG, a maintenance summary might be wrong.
+        throw new Error(`could not read the CHANGELOG: ${entry.changelogError}`);
+      } else if (!entry.hasContent) {
         draft = { description: MAINTENANCE_SUMMARY, summary: MAINTENANCE_SUMMARY };
         how = "maintenance";
       } else if (args.skeleton) {
@@ -294,6 +332,9 @@ async function main() {
       } else {
         draft = await draftWithClaude(client, args.model, entry);
         how = args.model;
+        if (draft === null && entry.changelog) {
+          throw new Error("model found no changes, but the CHANGELOG lists some");
+        }
         if (draft === null) {
           // The model found no user-facing change behind the body.
           draft = { description: MAINTENANCE_SUMMARY, summary: MAINTENANCE_SUMMARY };
