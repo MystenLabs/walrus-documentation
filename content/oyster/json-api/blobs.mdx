@@ -647,3 +647,12 @@ The background extension worker (`oysterd extend`) keeps each pool ahead of expi
 - `used_encoded > f(max_unencoded − new_unencoded)`
 
 Here `f` is `encoded_blob_length_for_n_shards`. To compare the fields in a `cap_exceeded` block yourself, forward-encode the remaining unencoded budget and compare the result with `used_encoded_bytes`. Because each blob pays its own metadata overhead, an account that stores many small blobs can hit the cap before its stored unencoded bytes reach `max_unencoded_bytes`. A non-zero `avg_blob_size` raises the budget; see [Lower-bound semantics](admin.mdx#lower-bound-semantics-avg_blob_size).
+
+## Blob ID formats
+
+The format of `blob_id` depends on the storage backend:
+
+- **Local store:** a hex-encoded BLAKE2s-256 hash of the raw bytes, which is a 64-character hex string.
+- **Walrus:** the Walrus blob ID, encoded as URL-safe base64.
+
+In both cases, the same content always produces the same blob ID.
