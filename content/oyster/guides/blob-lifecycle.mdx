@@ -291,3 +291,13 @@ For blobs nobody re-uploads, run `oysterd blobs repair`. It takes candidates fro
 - Reports `UNRECOVERABLE` when no certificate is available. With `--delete-unrecoverable`, it deletes the `PooledBlob`, returns its capacity to the pool, removes the rows, and prints the keys so you can ask the customer to re-upload.
 
 Every step is idempotent. `--dry-run` reports the outcome for each candidate without submitting anything.
+
+## What happens when a pool expires
+
+When the worker finds that a claimed pool's onchain `end_epoch` is already at or before the current epoch, it cannot extend that pool. Instead, it resets the account in a single database transaction:
+
+- It clears the pool columns, so the account lazily creates a fresh pool on its next funded upload and the worker stops claiming the row.
+- It deletes the account's blob rows, because their Walrus storage lapsed with the pool. This includes rows for blobs that Oyster registered but never certified.
+- It records an `account.pool_expired` audit event that carries the deleted-blob count.
+
+The reset only changes the database. It submits no onchain transaction, so it does not delete any `PooledBlob` objects onchain. The `oyster_extension_pools_expired_reset_total` counter tracks each reset. If another writer replaced the pool concurrently, the reset changes nothing.
