@@ -114,3 +114,11 @@ The relayer clamps `limit` to `[1, 100]`, so a single call never inspects more t
 ## Restore candidate order
 
 The relayer's sidecar lists the `Blob` objects your account owns in unspecified order, not newest-first. The owner-wide candidate cap and `limit` both bound how much work a single restore call does. Neither one prioritizes recent blobs. A restore call therefore does not necessarily inspect your newest blobs, and you cannot rely on a repeated call at the same `limit` to reach blobs that an earlier call did not inspect.
+
+## What does the restore total count?
+
+`total` counts onchain blobs for your account and the namespace you pass to `restore`, before `limit` applies. It only counts blobs inside the sidecar's owner-wide candidate fetch for that call. Blobs past the owner-wide candidate cap do not appear in `total`, so it is not a full count of the namespace. For an exact count, query the chain directly for the `Blob` objects your address owns.
+
+## What happens to older memories after you remove a delegate?
+
+Removing a delegate does not lock you out of older memories. Rotation is forward-only: memories written before the removal stay readable, and the Seal policy still approves older counters for the owner or any registered delegate. A new delegate key you register decrypts those memories. The removed delegate also keeps any key it already fetched for them. To cut it off from those memories retroactively, you need to re-encrypt the affected blobs.
