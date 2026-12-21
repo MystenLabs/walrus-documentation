@@ -89,7 +89,7 @@ Based on your needs for data management going forward, you can choose to encrypt
 
    Use the [CLI](/docs/walrus-client/storing-blobs), [SDK](/docs/typescript-sdk/sdks), or [web API](/docs/http-api/storing-blobs).
 
-   For encryption, use a third-party library, like [CryptoES](https://www.npmjs.com/package/crypto-es) or [Node’s Crypto Module](https://medium.com/@tony.infisical/guide-to-nodes-crypto-module-for-encryption-decryption-65c077176980), for symmetric key based encryption before upload. You can optionally use the keys that you might have retrieved from Tusky.
+   For encryption, use a third-party library, like [CryptoES](https://www.npmjs.com/package/crypto-es) or [Node’s Crypto Module](https://medium.com/@tony.infisical/guide-to-nodes-crypto-module-for-encryption-decryption-65c077176980), for symmetric key based encryption before upload. You can optionally use the keys that you might have retrieved from Tusky. Tusky determines the format of those keys, so confirm that your chosen library accepts them.
 
 
 ## Migration option 2: Direct Walrus access through blob or quilt patch IDs
