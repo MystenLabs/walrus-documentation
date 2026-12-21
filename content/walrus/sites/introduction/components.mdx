@@ -146,7 +146,7 @@ A [portal](/docs/sites/portals/mainnet-testnet) resolves and serves a Walrus Sit
 
 1. Resolves the subdomain to a Sui object ID, either through a SuiNS name lookup or by decoding the Base36-encoded object ID directly from the subdomain.
 2. Reads the site object's [dynamic fields](https://docs.sui.io/concepts/dynamic-fields) from Sui to get the resource map.
-3. Fetches the resource from Walrus using the `blob_id` from that map or, when the site stores the resource in a quilt, the quilt patch ID derived from it.
+3. Fetches the resource from Walrus using the identifier from that map. When the site stores the resource in a quilt, the portal uses the file's `QuiltPatchId` to locate it within the quilt.
 4. Returns the resource to the browser with the appropriate headers.
 
 This process repeats for every resource the browser requests, such as linked CSS files, scripts, and images.
@@ -162,4 +162,4 @@ You can iterate on a Walrus Site entirely on your own machine by running each co
 - **Local portal:** Run a portal on `localhost` to resolve and serve your site in the browser. See [Deploy a Local Portal](/docs/sites/portals/deploy-locally).
 - **Local Walrus and Sui networks:** Run a local Walrus network, backed by a local Sui network, so the `site-builder` publishes to storage you control. See [Run a local Walrus network](/docs/system-overview/available-networks).
 
-Point your `sites-config.yaml` and `client_config.yaml` at the local context, deploy with `site-builder`, then open the site through the local portal. Once the site works locally, switch the context back to Testnet or Mainnet to publish it. To deploy the same way on every push instead, see [Creating a GitHub Actions Workflow for Walrus Sites](/docs/sites/ci-cd/github-actions-workflow).
+Configure your `sites-config.yaml` and `client_config.yaml` to use your local networks, deploy with `site-builder`, then open the site through the local portal. The settings you change depend on how you run your local networks. Once the site works locally, switch the context back to Testnet or Mainnet to publish it. To deploy the same way on every push instead, see [Creating a GitHub Actions Workflow for Walrus Sites](/docs/sites/ci-cd/github-actions-workflow).
