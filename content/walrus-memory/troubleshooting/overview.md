@@ -202,3 +202,11 @@ Set `90000` to wait for `blob_id`. Do not choose a value between `0` and the rea
 If `memwal_recall` returns nothing although you saved memories before, call `memwal_restore` with the `namespace` argument to rebuild the index from Walrus. The tool rebuilds the search index for a single namespace, so decide which namespace to restore before you call it.
 
 `memwal_restore` re-indexes your existing memories and cannot store a duplicate. If a restore call reaches the relayer but no reply comes back, you can safely retry it once. If the relayer is unreachable, wait until it is reachable again, then retry.
+
+## What is a namespace in Walrus Memory?
+
+A namespace is a separate space for memories inside your Walrus Memory account. Every recall runs inside one account and namespace. When you set no namespace, memories go to the `default` namespace.
+
+To set a default namespace for the MCP server, use the `MEMWAL_NAMESPACE` environment variable or the `--namespace` flag (alias `--ns`). The CLI flag wins over the environment variable, and an explicit per-call `namespace` overrides both.
+
+To find your namespaces, call `memwal_namespaces`. It lists every populated namespace on the account with its `memory_count`, `storage_used`, and last `updated` date. A mistyped namespace reads as empty (0 memories) and does not raise an error, so check the spelling when `memwal_recall` or `memwal_restore` reports 0 memories.
