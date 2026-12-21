@@ -62,3 +62,9 @@ Because it is a public unauthenticated route, it bypasses the standard account-b
 ## How long `/health` caches readiness checks
 
 `/health` combines sidecar liveness and Postgres write readiness into one cached result with a time to live (TTL) of 2 seconds. Concurrent requests that arrive after the cached value expires share a single probe instead of each starting their own. The Postgres probe times out after 1 second and the sidecar probe after 300 ms, which bounds the handler. `/health` also caches a separate check of whether durable writes land, for 30 seconds. A `/health` response can therefore lag the real state by up to 2 seconds for write readiness and up to 30 seconds for durable writes.
+
+## What is the sidecar that `/health` probes?
+
+The sidecar is a TypeScript process that runs alongside the Rust relayer. It performs Walrus uploads and hosts the Model Context Protocol (MCP) server. Recall requests do not use it. The relayer reaches the sidecar at `SIDECAR_URL` (default `http://localhost:9000`) and authenticates with the `SIDECAR_AUTH_TOKEN` shared secret. The sidecar refuses to start without that secret.
+
+Independently of `/health`, the relayer runs a watchdog against the local sidecar every `SIDECAR_WATCHDOG_INTERVAL_SECS` seconds (default `30`). After `SIDECAR_WATCHDOG_MAX_FAILURES` consecutive failed checks (default `6`), the relayer exits so the platform restarts the container.
