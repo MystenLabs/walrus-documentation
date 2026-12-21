@@ -67,4 +67,4 @@ Before a fresh session starts, Researcher asks an LLM to read each sprint's meta
 
 ## How recall relevance scores work
 
-`r.distance` is the cosine distance that the SDK `recall` call returns, and a lower value means a closer match. A score of `1 - distance` reverses that polarity, so a higher score means a closer match. Cosine distance ranges over [0, 2], so a raw `1 - r.distance` score drops to zero or below for orthogonal or opposite hits. Clamp the score if you display it as a percentage. Do not apply an SDK `maxDistance` threshold to these scores, because the polarities are inverted.
+`r.distance` is the cosine distance that the SDK `recall` call returns, and a lower value means a closer match. A score of `1 - distance` reverses that polarity, so a higher score means a closer match. A raw `1 - r.distance` score is not guaranteed to stay between 0 and 1, so clamp the score if you display it as a percentage. Do not apply an SDK `maxDistance` threshold to these scores, because the polarities are inverted.
