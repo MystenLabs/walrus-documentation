@@ -368,3 +368,13 @@ deletable,deleting,deleted,deleted_external,not_owner,expired
 ```
 
 The `counts` object in each response always covers all states for the authenticated owner, regardless of the current filter. You can use it to check how many blobs are in each state without paging through every state.
+
+## Excluded blobs in a prepared batch
+
+Before the server builds the transaction, it re-reads each selected object from Sui. It removes objects that no longer qualify and lists them in `excluded` with one of these `reason` values:
+
+- `already_deleted`: The object is missing on Sui.
+- `not_owner`: The object moved to another owner.
+- `expired`: The object is near expiry.
+
+The returned `txBytes` covers only the included blobs. Excluded blobs are not part of the batch, so you can sign and submit the prepared transaction without changing it. If every selected blob is excluded, `batchId` and `txBytes` are `null`.
