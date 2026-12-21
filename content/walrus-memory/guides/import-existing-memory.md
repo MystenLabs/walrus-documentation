@@ -61,7 +61,7 @@ Leave repository instructions, tool routing, and one-off task notes in the origi
 Write into the namespace your client already uses. With no `MEMWAL_NAMESPACE` and no `--namespace`, that is `default`. A fact imported into another namespace stays invisible to the agent that recalls `default`.
 
 :::warning
-The MCP tools strip obvious credentials before a write. Treat that as a last check, not a guarantee. The SDK stores the string you pass, and `analyze` sends that string to the relayer's model. Read each passage before an SDK upload, and leave out passwords, API keys, tokens, private keys, and seed phrases.
+The MCP tools strip obvious credentials before a write. Treat that as a last check, not a guarantee. The SDK stores the string you pass, and `analyze` sends that string to the relayer's model. The relayer is the Walrus Memory server that receives your requests; the SDK sample connects to the hosted one at `https://relayer.memory.walrus.xyz`. Read each passage before an SDK upload, and leave out passwords, API keys, tokens, private keys, and seed phrases.
 :::
 
 ## Where are the local memory files? {#where-the-files-are}
@@ -342,7 +342,7 @@ if (!dialogue) {
 }
 ```
 
-The sample splits the accept from the wait. `rememberBulk` and `analyze` throw on HTTP 429, and the relayer did not store that call, so the sample sleeps for `Retry-After` and retries the same call. A 429 after job ids have come back, or a `timeout` while a congested upload is still running (about 25 minutes), polls those ids again. Sending them again pays for a second blob. `waitForRememberJobs` itself stops after a 120-second wait, so on a `timeout` result the sample polls the same job ids again right away, up to its 26-minute deadline. It sleeps the full 300 seconds only on the 429 path, where the hourly `Retry-After` of 300 seconds is longer than that 120-second wait.
+The sample splits the accept from the wait. `rememberBulk` and `analyze` throw on HTTP 429, and the relayer did not store that call, so the sample sleeps for `Retry-After` and retries the same call. A 429 after job ids have come back, or a `timeout` while a congested upload is still running (about 25 minutes), polls those ids again. Sending them again pays for a second blob. `waitForRememberJobs` itself stops after a 120-second wait, so on a `timeout` result the sample polls the same job ids again right away, up to its 26-minute deadline, which leaves 1 minute of margin over that 25-minute congested-upload window. It sleeps the full 300 seconds only on the 429 path, where the hourly `Retry-After` of 300 seconds is longer than that 120-second wait.
 
 The Python SDK has the same split: `remember_bulk` or `analyze`, then `wait_for_remember_jobs`. Wrapping `remember_bulk_and_wait` or `analyze_and_wait` in a retry resubmits the batch when the 429 came after the relayer had already accepted it. `occurred_at` is the session time. See the [Python API reference](/walrus-memory/python-sdk/api-reference).
 
