@@ -114,4 +114,15 @@ Walrus uses Reed-Solomon erasure coding to spread each blob across many storage 
 
 When you upload through an upload relay with the Walrus TypeScript SDK, pass an `uploadRelay` configuration and set a generous `timeout` so that large uploads have time to complete. The same configuration takes `host`, which points at the relay, and `sendTip.max`, which caps the tip (in MIST) the client agrees to pay a paid relay. A free relay reports `no_tip`.
 
-With the `walrus` CLI, add the `--upload-relay` option to the `store` and `store-quilt` commands to upload through an upload relay.
+With the `walrus` CLI, the `store` and `store-quilt` commands accept an `--upload-relay` option for uploading through an upload relay.
+
+## What is an upload relay?
+
+An upload relay is a service that distributes the slivers of your blob to storage nodes for you. When you store a blob through a relay, the following happens:
+
+1. Your client encodes the blob locally and registers it on Sui.
+2. Your client sends the blob to the relay in an HTTP POST request to the `/v1/blob-upload-relay` endpoint.
+3. The relay encodes the blob, sends the slivers to the storage nodes, collects a storage confirmation certificate, and returns the certificate to your client.
+4. Your client uses the certificate to certify the blob on Sui.
+
+The relay does not perform any onchain operation, so your wallet still owns and pays for the blob. A relay runs either as a free service or as a paid service that requires a tip for each blob. The `/v1/tip-config` endpoint of a relay returns its tipping configuration.
