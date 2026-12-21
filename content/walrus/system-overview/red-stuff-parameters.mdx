@@ -57,7 +57,7 @@ The following describes how the $N-f$ honest shards can obtain their sliver pair
 4. Then, once all $N-f$ honest shards have their secondary slivers, they can start recovering the primary slivers, which require $N-f$ recovery symbols.
 5. All honest shards have their sliver pairs.
 
-### Storage overhead
+### What is the storage overhead of RedStuff?
 
 Assume for simplicity that $N=3f+1$. Then, the original blob is divided into roughly $f \cdot 2f = 2f^2$ symbols. The system stores $N \cdot 2f$ primary sliver symbols and $N \cdot f$ secondary sliver symbols, for a total storage of about $9f^2$ symbols.
 
@@ -103,11 +103,11 @@ For example, the following settings apply:
 |      300 |  99 |         102 |           201 |
 |     1000 | 333 |         334 |           667 |
 
-## Blob size limits
+## What are the blob size limits?
 
 Walrus stores the symbol size as a 16-bit integer, and the Reed-Solomon implementation requires every symbol to have an even number of bytes. A symbol is therefore at least 2 bytes and at most $2^{16} - 2 = 65534$ bytes.
 
-The system encodes the blob in the rectangular message matrix, which upper-bounds the blob size by `source_symbols_primary * source_symbols_secondary * 65534`. In this formula, `source_symbols_primary` is the number of primary source symbols ($N - 2f$), `source_symbols_secondary` is the number of secondary source symbols ($N - f$), and 65534 is the maximum symbol size in bytes. The Num primary and Num secondary columns of the [source symbol counts](#source-symbol-counts) table list these values. There is no minimum blob size: small blobs, including empty ones, use 2-byte symbols, so the encoded size has a lower bound that depends on the number of shards. The encoded sizes below count the slivers only, not the metadata. A few examples for the same configurations as above:
+The system encodes the blob in the rectangular message matrix, which upper-bounds the blob size by `source_symbols_primary * source_symbols_secondary * 65534`. In this formula, `source_symbols_primary` is the number of primary source symbols ($N - 2f$), `source_symbols_secondary` is the number of secondary source symbols ($N - f$), and 65534 is the maximum symbol size in bytes. The Num primary and Num secondary columns of the [source symbol counts](#source-symbol-counts) table list these values. For example, for $N = 7$ those columns give 3 and 5, so the maximum blob size is $3 \cdot 5 \cdot 65534 = 983010$ bytes, about 960 KiB. There is no minimum blob size: small blobs, including empty ones, use 2-byte symbols, so the encoded size has a lower bound that depends on the number of shards. The encoded sizes below count the slivers only, not the metadata. A few examples for the same configurations as above:
 
 | N shards | Max blob size | Min encoded blob size | Max encoded blob size |
 |---------:|--------------:|----------------------:|----------------------:|
@@ -126,9 +126,9 @@ The system constructs a Merkle tree for each sliver, primary or secondary.
 
 ![Merkle tree constructed over sliver symbols](./images/sliver-hash.png)
 
-The system constructs the tree over all $N$ symbols of the fully expanded sliver. The root node of the Merkle tree (the sliver hash) appears in the metadata for the blob. To prove that a symbol is part of a sliver, the prover supplies the symbol alongside the Merkle path to the root hash, which every node has as part of the metadata.
-
 A fully expanded sliver is the set of all $N$ symbols that the orthogonal encoding produces from the sliver, including the source symbols and the repair symbols. To obtain them, the system encodes a primary sliver with the secondary encoding, and a secondary sliver with the primary encoding.
+
+The system constructs the tree over all $N$ symbols of the fully expanded sliver. The root node of the Merkle tree (the sliver hash) appears in the metadata for the blob. To prove that a symbol is part of a sliver, the prover supplies the symbol alongside the Merkle path to the root hash, which every node has as part of the metadata.
 
 The system then computes a Merkle tree over the sliver hashes to obtain a blob hash. It concatenates primary and secondary sliver hashes for each sliver pair, and then constructs the Merkle tree over the concatenations ($c_i$ in the figure). This construction reduces the number of hashing operations compared to hashing each sliver Merkle root individually.
 
@@ -143,7 +143,7 @@ Finally, the encoding type tag (representing the RedStuff version or alternative
 Each storage node stores the full metadata for the blob. The metadata consists of:
 
 - A `32 B` Merkle root hash for every one of the $2N$ slivers, that is, the primary and the secondary sliver of each of the $N$ sliver pairs.
-- The `32 B` blob ID, computed as above by hashing the encoding type tag, the length of the blob before encoding, and the Merkle root of the tree over the slivers together.
+- The `32 B` blob ID, which is derived from the other components: it is the digest of the encoding type tag, the length of the blob before encoding, and the blob hash (the Merkle root of the tree over the sliver hashes). When a storage node receives the metadata, it recomputes the blob ID from these components and rejects the metadata if the result does not match.
 - The erasure code type (`1 B`).
 - The length of the unencoded blob size (`8 B`).
 
@@ -176,4 +176,11 @@ For realistic node counts and small blob sizes, the total metadata overhead can 
 
 ## How the encoder rounds the symbol size
 
-To compute the symbol size, the encoder divides the blob length by the number of source symbols in the message matrix and rounds up. It then rounds up again to the next multiple of the alignment that the encoding type requires. A blob whose natural symbol size is odd therefore gets the next even symbol size instead of an error. The encoder treats an empty blob as 1 byte long before it rounds. The encoder rejects a blob with `DataTooLargeError` only when the rounded symbol size does not fit in 16 bits.
+The encoder takes the blob length, the number of source symbols in the message matrix, and the alignment that the encoding type requires. It returns a symbol size or rejects the blob with `DataTooLargeError`, in the following steps:
+
+1. If the blob is empty, the encoder treats it as 1 byte long.
+2. The encoder divides the blob length by the number of source symbols in the message matrix and rounds up.
+3. The encoder rounds the result up to the next multiple of the alignment that the encoding type requires.
+4. If the rounded symbol size does not fit in 16 bits, the encoder rejects the blob with `DataTooLargeError`. Otherwise, the rounded value is the symbol size.
+
+A blob whose natural symbol size is odd therefore gets the next even symbol size instead of an error. The encoder rejects a blob with `DataTooLargeError` only when the rounded symbol size does not fit in 16 bits.
