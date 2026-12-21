@@ -150,3 +150,22 @@ Browser apps usually read the registry ID from a build-time public variable inst
 - `NEXT_PUBLIC_MEMWAL_REGISTRY_ID`: Onchain registry object ID for a Next.js app build
 
 The registry ID is a public value, so it is safe to expose in a browser build. Do not reuse the relayer's server variable `MEMWAL_REGISTRY_ID` for this purpose.
+
+## Relayer grace period during chain outages
+
+The relayer constant `DELEGATE_VERIFY_STALE_GRACE` sets the outage window to `from_secs(600)`, which is 10 minutes. The relayer uses this grace period only while it cannot read the chain at all. Whenever the chain answers, revocation latency stays at the 30-second cache window.
+
+## List the delegate keys on an account
+
+The SDK account entry point does not export a function that lists delegate keys. To enumerate the keys on a `MemWalAccount`, use the read functions in the `account` Move module:
+
+- `delegate_count`: Returns the number of delegate keys.
+- `delegate_key_at`: Returns the public key at an index.
+- `delegate_address_at`: Returns the derived Sui address at an index.
+- `delegate_label_at`: Returns the label at an index.
+
+The relayer API also offers a public, unauthenticated read of an owner's delegate keys. It returns each key's `public_key`, `sui_address`, `label`, and `created_at`, and never returns a private key.
+
+## Recover the public key from a stored private key
+
+You do not need to store the public key separately. Pass the stored hex private key to the SDK utility `delegateKeyToPublicKey` and await the result to get the public key bytes. If you already have a `MemWal` client for the key, `memwal.getPublicKeyHex()` returns the same public key as a hex string.
