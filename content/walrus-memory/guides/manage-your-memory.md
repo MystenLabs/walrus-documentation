@@ -124,3 +124,7 @@ Restore inspects your onchain blobs newest-first, up to `limit` (default 10), so
 ## How to estimate when a memory expires
 
 The epoch lengths above for Mainnet and Testnet are approximate. The authoritative value is onchain: the inner state of the Walrus `Staking` object stores the epoch length in milliseconds as `epoch_duration`. To estimate when a memory expires, subtract the current Walrus epoch from the blob's expiry epoch (`Blob.storage.end_epoch`), multiply the result by `epoch_duration`, and add it to the current time. The Walrus epoch runs on its own clock, separate from the Sui epoch, so compare a memory's expiry epoch against the current Walrus epoch, not the Sui epoch.
+
+## Restore limit range and candidate cap
+
+The restore `limit` accepts integers from 1 to 100. The relayer clamps values outside that range instead of rejecting the request. The relayer also caps its owner-wide candidate fetch at `min(limit * 5, 100)` blobs, and reports `source_capped` as true when the fetch hits that cap. Raising `limit` only lets restore see more blobs when `source_capped` is true and `limit < 20`. When `source_capped` is true and `truncated` is false, blobs past the cap stay out of reach, and retrying does not surface them.
