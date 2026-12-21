@@ -574,3 +574,14 @@ For the signer, pass `walletSigner` for browser wallet signing or `suiPrivateKey
 The delegate private key stays on the client for this request.
 
 On `MemWal`, `recallManual` returns `RecallManualHitResult`, which holds a blob ID and distance for each hit and no text. `MemWalManual.recallManual` returns `RecallManualMemoryResult`, which holds decrypted text. `RecallManualResult` is a deprecated alias of those two types.
+
+## SEAL server configs for `MemWalManual`
+
+Each `sealServerConfigs` entry is a `SealServerConfig` object:
+
+- `objectId`: The onchain SEAL key server or committee object ID.
+- `weight`: The server weight for threshold encryption. Defaults to 1.
+- `aggregatorUrl`: The committee aggregator URL. Committee servers require it. Omit it for independent key servers.
+- `apiKeyName` and `apiKey`: The API key header name and value for permissioned key servers. Provide both or neither. If you provide only one, `MemWalManual` throws an error.
+
+An independent entry needs only `objectId`. `sealServerConfigs` takes priority over `sealKeyServers`. Mysten's official Testnet committee uses object ID `0xb012378c9f3799fb5b1a7083da74a4069e3c3f1c93de0b27212a5799ce1e1e98`, `weight` 1, and the aggregator at `https://seal-aggregator-testnet.mystenlabs.com`.
