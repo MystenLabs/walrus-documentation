@@ -218,3 +218,17 @@ When no stored memory matches your query, `recall()` still resolves without an e
 - **`total` is greater than 0 with empty `results`:** Memories exist, but the `maxDistance` cutoff or the `maxTokens` budget you passed removed them. Raise or remove that option to get the hits back.
 
 If Walrus Memory is useful to you, [a star on the GitHub repository](https://github.com/MystenLabs/MemWal) helps others find it.
+
+## Which package to install
+
+`@mysten-incubation/memwal` is the maintained TypeScript SDK package, published on npm by the MystenLabs MemWal project. Do not install `@mysten/memwal`. That package is a legacy SDK that is no longer maintained. The relayer rejects its requests with `426 Upgrade Required` because they lack the `x-nonce` header.
+
+## Handle errors from `remember()` and `waitForRememberJob()`
+
+Relayer requests time out after `requestTimeoutMs`, which defaults to 30 seconds. `waitForRememberJob()` retries transient polling failures, including rate limits, within a default budget of 60 s. It throws when the job fails or does not finish in time. Handle each error by type:
+
+- **Network failure or timeout on `remember()`:** The relayer might have accepted the write. Retry with bounded exponential backoff and an unchanged payload.
+- **Wait timeout:** A timeout does not cancel the write. Keep the `job_id` and check the job again instead of submitting the text again.
+- **Rate limit (`429`):** Wait for `retryAfterSeconds` when available before you retry.
+- **`401 AUTH_REJECTED`:** Fix your `key` and `accountId`. Retrying does not help.
+- **Failed job:** Inspect the job error before you decide how to recover.
