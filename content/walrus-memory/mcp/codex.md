@@ -182,3 +182,7 @@ Saved memories are permanent because Walrus is immutable storage. You can stop s
 ## Node.js version requirements
 
 The Node.js minimums are security-patch levels, not API requirements. Use 22.23.4+ within 22.x, 24.22.1+ within 24.x, or 26.12.1+ within 26.x. The package `engines` field describes API compatibility, not the minimum security patch. For the reason behind these versions, see the [October 2026 Node.js security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
+
+## How the plugin launches the MCP server
+
+With the plugin install, Codex registers the memwal MCP server as a plugin-scoped resource under `plugins.<id>.mcp_servers.*`, not as a `[mcp_servers.memwal]` block in `~/.codex/config.toml`. The plugin defines the launch command itself and runs the production `npx` server. Plugin policy can enable or disable tools, but it cannot override the command or arguments. Editing `config.toml` therefore cannot redirect the bundled server to a local binary. To point the bundled server at a different relayer, export `MEMWAL_SERVER_URL` before you launch Codex.
