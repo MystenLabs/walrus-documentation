@@ -240,7 +240,7 @@ However, partial reads that use the systematic nature of the encoding might succ
 
 ## Challenge mechanism for storage attestation
 
-During an epoch, a correct storage node challenges all shards to provide symbols for blob slivers past PoA:
+During an epoch, a correct storage node challenges all shards to provide data from blob slivers past PoA:
 
 - The sequence of Sui events up to the past epoch determines the list of available blobs for the epoch. Storage nodes do not challenge inconsistent blobs, and the challenged shard can return a record proving this status instead.
 
@@ -253,3 +253,7 @@ During an epoch, a correct storage node challenges all shards to provide symbols
 - The challenge and response communication uses authentication.
 
 Challenges provide reassurance that the storage node can actually recover shard data in a probabilistic manner, preventing storage nodes from receiving payment without any evidence they can retrieve shard data. The sequential nature of the challenge and a reasonable timeout also ensure that the process is timely.
+
+## Return blob attributes as response headers
+
+The aggregator returns blob attributes as HTTP response headers only on the `/v1/blobs/by-object-id/{blob_object_id}` endpoint. If a header name on the aggregator's allow-list is present in the blob's attribute, the response includes that header. The `/v1/blobs/{blob_id}` endpoint does not apply this allow-list logic. To serve headers such as `content-disposition` that you set through blob attributes, request the blob by its object ID. For this reason, the CLI prints download URLs that use the object-ID path when a blob object is known, and falls back to the blob-ID path otherwise.
