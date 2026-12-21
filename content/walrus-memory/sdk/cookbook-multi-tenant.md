@@ -242,3 +242,7 @@ Return the verified address as `session.walletAddress` and derive the namespace 
 ## Namespace length and character limits
 
 The relayer accepts any non-empty UTF-8 string up to 255 bytes as a namespace. It measures the UTF-8 byte length, not the character count, so multi-byte characters such as CJK or emoji reach the limit sooner. It returns a bad-request error for an empty string, for a string longer than the limit, and for a string that contains a NUL byte (`\0`). Tabs, newlines, and other control characters remain allowed. The relayer applies no character whitelist, case folding, trimming, or Unicode normalization. It stores the namespace verbatim and matches it with exact equality. If you omit `namespace`, the server uses `default`.
+
+## What does recall return for a new user?
+
+A new user's namespace has no memories until the first `remember` job completes. `recall` on that namespace succeeds and returns 0 results, not an error, so treat an empty `results` array as a first-run user and generate the reply without memory context. A mistyped or differently normalized namespace also reads as 0 memories and does not raise an error. Derive the namespace in one place, such as `userNamespace`, so every route reads the same namespace that it writes.
