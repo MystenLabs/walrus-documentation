@@ -80,6 +80,8 @@ result = client.recall(RecallParams(query="preferences"))
 client.close()
 ```
 
+The SDK does not document whether you can safely call `MemWalSync` methods concurrently from multiple threads.
+
 Both support context managers (`async with MemWal.create(...)` / `with MemWalSync.create(...)`) which close the underlying HTTP client on exit.
 
 ## How do namespaces work?
@@ -113,3 +115,15 @@ Bulk (up to 20 items per call) follows the same pattern with `remember_bulk_asyn
 ## Bulk remember limits
 
 A bulk call accepts at most 20 items. The relayer rejects a larger batch instead of truncating it or splitting it for you, so chunk longer lists yourself and call `remember_bulk_and_wait` once for each chunk of 20 or fewer. To fan out without blocking, call `remember_bulk_async` for each chunk and collect the returned `job_ids` to confirm later.
+
+## Relayer environment presets
+
+The `env` argument selects a hosted relayer when you omit `server_url`:
+
+| `env` | Relayer URL |
+| --- | --- |
+| `prod` | `https://relayer.memory.walrus.xyz` |
+| `dev` | `https://relayer.dev.memwal.ai` |
+| `staging` | `https://relayer.dev.memwal.ai` |
+
+Use `staging` for testing and `prod` for production credentials. Any explicit `server_url` wins over `env`, and an unknown preset raises `ValueError`. `MemWalSync.create`, `with_memwal_langchain`, and `with_memwal_openai` also accept `env`.
