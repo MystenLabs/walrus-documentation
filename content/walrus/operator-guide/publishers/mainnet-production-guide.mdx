@@ -90,9 +90,9 @@ For additional controls, consider:
 
 ## How should you handle CORS?
 
-The publisher answers every request with cross-origin resource sharing (CORS) headers that allow any origin, method, and header. If uploads come through your backend, keep the publisher private and avoid exposing it to browsers.
+The publisher answers every request with cross-origin resource sharing (CORS) headers that allow any origin, method, and header, and it has no flag to change them. If uploads come through your backend, keep the publisher private and avoid exposing it to browsers.
 
-When browser clients must call the publisher directly, restrict origins at a reverse proxy in front of the publisher. Configure the proxy to replace the publisher's CORS headers with ones that allow only your application domains, and test preflight requests through the proxy before production launch.
+When browser clients must call the publisher directly, restrict origins at a reverse proxy in front of the publisher. Configure the proxy to replace any CORS headers the publisher sends with ones that allow only your application domains, and test preflight requests through the proxy before production launch.
 
 ## How to plan for failover
 
