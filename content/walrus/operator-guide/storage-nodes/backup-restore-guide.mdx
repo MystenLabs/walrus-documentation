@@ -240,3 +240,7 @@ A backup holds only the main database, not the events database or `event_blob_wr
 ## Why listing backups does not use the admin socket
 
 Listing backups is a top-level `walrus-node` subcommand, not a `local-admin` operation. It reads the checkpoint directory directly and does not connect to a running node, so it does not use the administration socket. You can run it while the storage node is stopped, for example before a restore.
+
+## Restore command options
+
+The restore command also takes an optional WAL path. If you don't specify one, the command restores the WAL in the same directory as the database. When the restore succeeds, the command prints a confirmation that names the restored checkpoint ID, or `latest` if you omitted `--checkpoint-id`, and reminds you that the node must restart for the changes to take effect. If you pass a checkpoint ID that does not exist in the checkpoint directory, the restore fails with `No checkpoint found`.
