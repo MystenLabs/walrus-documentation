@@ -153,3 +153,11 @@ The relayer writes the nonce only after the signature verifies. It rejects any r
 ## Stale delegate-key cache entries
 
 The relayer populates the delegate-key cache lazily during authentication and does not trust it on its own. After an owner removes a delegate key onchain, the relayer can keep accepting it until its cached verification expires (up to 30 seconds, longer while the relayer cannot read the chain; see [how quickly delegate key removal takes effect](/walrus-memory/contract/delegate-key-management#how-quickly-does-delegate-key-removal-take-effect)). The next onchain check then fails and the relayer evicts the cached entry. It does not fall back to scanning `AccountRegistry`. When verification fails, the relayer returns `401` after a constant 100 ms delay, so response timing does not reveal whether the account exists.
+
+## Delegate key revocation latency
+
+The 30-second window comes from `DELEGATE_VERIFY_CACHE_TTL`, a fixed constant in the relayer source. You cannot configure it. It is the upper bound on revocation latency while the relayer can read the chain. The relayer caches only successful verifications, keyed by account object ID and public key. It starts the clock before the onchain read, so a slow `GetObject` call does not extend the bound. A revoked key's actual lag depends on when the relayer last verified it. That lag falls anywhere up to the full 30 seconds.
+
+## Signing requests with no body
+
+The `body_sha256` field is the hex-encoded SHA-256 of the request body. For `GET` requests and other requests without a body, the relayer still hashes the empty body. Sign the SHA-256 of an empty byte string, `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Do not sign an empty string literal in that position.
