@@ -142,3 +142,15 @@ The OpenClaw plugin and the Walrus Memory MCP server use different tool names:
 
 - **OpenClaw plugin:** Registers the optional tools `memory_search` and `memory_store`. To enable them, add them to `tools.allow` in your agent profile. Hooks work without these tools.
 - **MCP server:** Exposes the `memwal_*` tools, such as `memwal_remember`, `memwal_recall`, `memwal_remember_bulk`, and `memwal_health`.
+
+## How the plugin derives an agent's namespace
+
+The plugin reads the OpenClaw session key for the current conversation (`ctx.sessionKey`) and derives the namespace from it. The main agent uses `defaultNamespace` (default: `"default"`), and every other agent uses its agent name:
+
+```
+Session key: "agent:researcher:uuid-456" → namespace: "researcher"
+Session key: "agent:coder:uuid-789"      → namespace: "coder"
+Session key: "main:uuid-123"             → namespace: "default"
+```
+
+When a sub-agent's derived namespace collides with `defaultNamespace`, the plugin uses a deterministic hashed namespace instead, so sub-agent memory stays separate from the main agent. Namespaces organize data, but they are not an onchain authorization boundary. Use separate MemWal accounts when agents require cryptographic isolation.
