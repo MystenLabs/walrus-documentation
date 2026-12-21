@@ -76,3 +76,30 @@ The indexer runs on the Sui checkpoint-ingestion framework. It reads checkpoints
 ## Repeat admin deactivation calls
 
 The early return in `admin_deactivate_account` checks only the `admin_quarantined` flag. When an account is already quarantined, the call emits neither `AccountQuarantined` nor `AccountDeactivated`, whatever the value of the `active` flag. It also does not rotate the access counter again.
+
+## What is the access counter?
+
+The access counter (`access_counter_version`) is the account's SEAL identity counter. Every SEAL key ID ends with the counter, so rotating it retires every key already handed out from decrypting ciphertext written at later counters. Withdrawing access, such as removing a delegate or freezing the account, rotates the counter. Ciphertext written under an older counter stays readable with the older key.
+
+`admin_deactivate_account` rotates the counter even when the account is already inactive. A key issued before quarantine therefore cannot decrypt ciphertext written at the new counter after quarantine clears. The early return on an already quarantined account skips this rotation, so incident-response retries do not bump the counter once per call.
+
+## Event field types
+
+Every account event (`AccountCreated`, `AccountDeactivated`, `AccountReactivated`, `AccountQuarantined`, and `AccountQuarantineCleared`) has `account_id: ID` and `owner: address`. The delegate key events use the following Move types:
+
+```move
+    public struct DelegateKeyAdded has copy, drop {
+        account_id: ID,
+        public_key: vector<u8>,
+        sui_address: address,
+        label: String,
+    }
+
+    public struct DelegateKeyRemoved has copy, drop {
+        account_id: ID,
+        public_key: vector<u8>,
+        sui_address: address,
+    }
+```
+
+`public_key` holds the raw Ed25519 public key bytes, which must be exactly 32 bytes. `label` is a plain `String`, not an optional value. `DelegateKeyRemoved` also carries `sui_address`.
