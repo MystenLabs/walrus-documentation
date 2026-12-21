@@ -140,10 +140,10 @@ Finally, the encoding type tag (representing the RedStuff version or alternative
 
 ### Metadata overhead
 
-Each storage node stores the full metadata for the blob. The metadata consists of the following components, one of which (the blob ID) is the digest of the others rather than additional independent data:
+Each storage node stores the full metadata for the blob. The metadata consists of:
 
 - A `32 B` Merkle root hash for every one of the $2N$ slivers, that is, the primary and the secondary sliver of each of the $N$ sliver pairs.
-- The `32 B` blob ID, which derives from the other metadata components rather than being independent data: it is the digest of the encoding type tag, the length of the blob before encoding, and the blob hash (the Merkle root of the tree over the sliver hashes), so a node can recompute it from the stored sliver hashes instead of relying on a cached copy.
+- The `32 B` blob ID, which is derived from the other components: it is the digest of the encoding type tag, the length of the blob before encoding, and the blob hash (the Merkle root of the tree over the sliver hashes). When a storage node receives the metadata, it recomputes the blob ID from these components and rejects the metadata if the result does not match.
 - The erasure code type (`1 B`).
 - The length of the unencoded blob size (`8 B`).
 
