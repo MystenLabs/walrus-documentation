@@ -207,3 +207,18 @@ The publisher reads `--jwt-decode-secret` according to `--jwt-algorithm`. If the
 - RS256, RS384, RS512, PS256, PS384, and PS512: a DER-encoded RSA key
 
 The publisher treats the value as key bytes, not as a PEM string or a file path. For asymmetric algorithms, pass the DER-encoded key as a hexadecimal string that starts with `0x`.
+
+## Expiration check without a decode secret
+
+When `--jwt-expiring-sec` is greater than 0, the publisher checks that `exp - iat` equals the configured value whether or not you set `--jwt-decode-secret`. The secret only changes how the publisher handles a missing `iat`:
+
+- **With a decode secret:** The publisher requires both `exp` and `iat` and rejects a token that lacks either claim.
+- **Without a decode secret:** The publisher uses 0 for a missing `iat`. A token without `iat` then passes only when its `exp` value equals the configured `--jwt-expiring-sec` value.
+
+When `--jwt-expiring-sec` is 0, the publisher skips this check.
+
+## Send an authenticated store request
+
+Send the blob with a PUT request to the `/v1/blobs` path of the publisher. Pass the JWT in the `authorization` header, formatted as `Bearer {token}`. The publisher rejects a request that has no token or that sends the token without the `Bearer` prefix.
+
+Quilt uploads to the `/v1/quilts` path go through the same JWT authentication as single blob uploads.
