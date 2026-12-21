@@ -103,7 +103,9 @@ TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
 Google has no equivalent dummy mode. For a fully offline flow, use the
 signup testbed script, which boots Oyster with a mock Google OAuth
-server (`scripts/signup-testbed.sh`). To manually exercise real
+server (`scripts/signup-testbed.sh`). Read the script before you run it
+to confirm the steps it performs and any prerequisites or arguments it
+expects. To manually exercise real
 Google OAuth, register `http://localhost:3000/signup/callback` as a
 redirect URI on a development OAuth client and set
 `OYSTER_PUBLIC_BASE_URL=http://localhost:3000`.
@@ -132,3 +134,29 @@ Oyster writes the revocation event only when the request revokes an active key t
 ## What happens when you reach the key cap?
 
 When an app already holds the maximum number of active admin keys set by `OYSTER_MAX_ADMIN_KEYS_PER_APP` (default `5`), issuing another key (`POST /signup/keys/issue`) fails with HTTP status 409 (Conflict). Oyster shows a **Key limit reached** page that states how many active keys the app has and asks the user to revoke a key they no longer use and then try again. Oyster issues no key and writes no issuance audit event. To continue, revoke an unused key in the dashboard, then issue the new key.
+
+## How to rotate an admin key in the dashboard
+
+The dashboard has no single rotate operation. To rotate a key, use two-key overlap:
+
+1. Issue a new key (`POST /signup/keys/issue`) alongside the old one.
+2. Switch your callers to the new key.
+3. Revoke the old key (`POST /signup/keys/revoke`). Revocation takes effect immediately, with no caching.
+
+Between steps 1 and 3, both keys are active and both count toward `OYSTER_MAX_ADMIN_KEYS_PER_APP`. If the app is already at the cap, revoke an unused key before you issue the new one.
+
+## Web signup routes
+
+The signup feature mounts these routes:
+
+| **Method** | **Path** | **Purpose** |
+| --- | --- | --- |
+| `GET` | `/signup` | Signup page |
+| `POST` | `/signup/start` | Start sign-in |
+| `GET` | `/signup/callback` | Google OAuth callback |
+| `GET` | `/signup/keys` | Key dashboard |
+| `POST` | `/signup/keys/issue` | Issue an admin key |
+| `POST` | `/signup/keys/revoke` | Revoke an admin key |
+| `POST` | `/signup/logout` | Sign out |
+
+No rotate route exists. Rotate a key by issuing a new one and then revoking the old one.
