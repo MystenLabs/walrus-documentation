@@ -248,3 +248,9 @@ You do not need to configure the version. `wrapLanguageModel` from the `ai` pack
 ## Who pays for storage with the managed relayer?
 
 The managed relayer pays WAL storage fees and SUI gas through its server wallets and configured gas sponsor. You do not pay gas or WAL for writes that go through it, and account ownership does not determine which wallet pays for an upload. Instead, the shared service applies usage limits. With a [self-hosted relayer](/walrus-memory/relayer/self-hosting), you fund the relayer deployment yourself.
+
+## AI SDK version compatibility
+
+The `specificationVersion: 'v3'` field belongs to the middleware definition, not to your model. AI SDK v6+ requires it, and AI SDK v4 and v5 ignore it. Because of this, the same middleware wraps both `LanguageModelV2` and `LanguageModelV3` models.
+
+The middleware types its model parameter as `any`. `LanguageModelV3` might not exist in older versions of `@ai-sdk/provider`, and the two interfaces are structurally incompatible at the type level. As a result, TypeScript does not check which interface your model implements. Version handling happens at runtime in `wrapLanguageModel`.
