@@ -95,3 +95,20 @@ When you open your `MemWalAccount` object on a Sui explorer, for example [Suisca
 - `created_at`: When the account was created, in epoch milliseconds.
 
 The relayer's public read of an owner's delegate keys lists each onchain key with `public_key` (64 lowercase hex characters, no `0x` prefix), `sui_address`, `label`, and `created_at`. Match these values against the explorer view.
+
+## Look up a blob ID on Walrus Scan
+
+For the integrity check, take the `blob_id` from a `rememberAndWait` or `recall` result and look it up on [Walrus Scan](https://walruscan.com). A blob ID that resolves on Walrus Scan confirms that Walrus stores the encrypted memory blob and that nobody changed it. The check covers the ciphertext only. Seal encryption, not content-addressing, protects the plaintext inside.
+
+## How do you resolve a blob ID?
+
+To run the integrity check, take the `blob_id` from a `rememberAndWait` or `recall` result and look it up on [Walrus Scan](https://walruscan.com). If the blob ID resolves on Walrus Scan, the encrypted memory blob is stored on Walrus and unchanged. This check covers the ciphertext only. Seal encryption protects the plaintext inside it.
+
+## What happens when a memory's storage expires?
+
+A memory persists on Walrus only for the number of epochs you paid for. An epoch is about 2 weeks on Mainnet and about 1 day on Testnet. When the epochs run out, Walrus drops the blob and the memory disappears. Renewal works in two ways:
+
+- **Console uploads:** New assets that you upload through the console renew automatically.
+- **Self-managed and agent-owned assets:** The owner of the `Blob` object extends it and pays WAL for more epochs. The blob keeps its blob ID and its place in the relayer's index. Only its expiry epoch moves forward.
+
+Renew before the expiry epoch. Once a blob lapses, you cannot recover its content or renew it. For an extend-before-expiry loop, see [Tracking Agent-Owned Blobs and Storage](/walrus-memory/fundamentals/architecture/tracking-agent-storage).
