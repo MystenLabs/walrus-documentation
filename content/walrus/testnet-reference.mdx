@@ -139,3 +139,9 @@ For the full list of errors and fixes, see the [Troubleshooting guide](/docs/tro
 - [Getting Started with Walrus](/docs/getting-started)
 - [Network Reference](/docs/network-reference)
 - [Troubleshooting](/docs/troubleshooting)
+
+## How the `--context` flag selects a network
+
+The `--context` flag selects a named context in a multi-context configuration file, such as the pre-filled `client_config.yaml`. If you omit it, the client uses the default context of the file. A separate `--config` flag sets the path of the configuration file.
+
+If you load a single-context file, such as the Testnet-only `client_config_testnet.yaml`, omit `--context`. Otherwise, the client fails with `cannot specify context when using a single-context configuration file`.
