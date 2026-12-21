@@ -171,3 +171,11 @@ The tip configuration, tip payment, and request errors end with the underlying c
 ## How do I preview the storage cost with a dry run?
 
 To preview the cost before you pay, add `--dry-run` to `walrus store` or `walrus store-quilt`. A dry run performs no onchain actions. For `walrus store`, it reports the blob ID, the unencoded size, the encoded size, the storage cost, and the encoding type for each file. For `walrus store-quilt`, it reports these values for the single quilt blob, plus the quilt index. A dry run assumes `--force`. It does not check whether the blob is already stored, so it does not account for reusing existing blobs or storage resources. For what each field means, see [How to read `walrus store --dry-run` output](/docs/system-overview/storage-costs#how-to-read-walrus-store---dry-run-output).
+
+## Estimate the cost of a store with a dry run
+
+Add `--dry-run` to `walrus store` to preview a store without performing any actions onchain. A dry run behaves like `--force` only in one respect: it does not check the current status of the blob, so it reports the cost as if the blob were new, even when Walrus already stores it. It does not store the blob again or create a Sui object. For each file, the output shows the blob ID, the unencoded size and the encoded size in bytes, the storage cost in MIST, and the encoding type.
+
+## What happens to storage when you delete a blob
+
+Deleting a deletable blob before its end epoch does not refund WAL. Instead, the Walrus contract returns the storage resource that the blob held, with its remaining size and duration. You can only delete a blob that is deletable and has not expired yet.
