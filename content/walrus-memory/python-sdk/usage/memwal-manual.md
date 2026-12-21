@@ -133,3 +133,13 @@ The relayer checks every vector you supply to `remember_manual` and `recall_manu
 - A component is not finite (NaN or infinity). The error message names the index of the first such component.
 
 To avoid both errors, pass the vector that `embed` returns.
+
+## Importance scores in recall hits
+
+The `importance` value in a hit is a per-fact bucket score. The extractor emits this score when it writes a memory, and the relayer persists it on `vector_entries.importance`. Each bucket maps to a fixed score:
+
+- `vital`: `0.9`
+- `standard`: `0.5`
+- `trivial`: `0.2`
+
+The relayer ranker can use importance as a signal alongside semantic similarity and recency. The importance weight defaults to 0, so the score affects ordering only when you set a non-zero importance weight.
