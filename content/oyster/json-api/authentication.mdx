@@ -154,3 +154,7 @@ An app owns one or more accounts, and each account holds its own API keys. To ge
 3. You send the `bearer_token` value as your API key on data routes.
 
 One app can create and manage many accounts. Each account can have up to 3 active API keys at a time.
+
+## How do you find an admin key ID to revoke?
+
+`oysterd app list-admin-keys <APP_ID>` prints a tab-separated (TSV) listing of every key for the app, including revoked ones, with the columns `id`, `prefix`, `created_at`, and `revoked_at`. Take the key ID from the `id` column and pass it to `oysterd app revoke-admin-key`. Revocation uses this globally unique key ID, not the raw key value.
