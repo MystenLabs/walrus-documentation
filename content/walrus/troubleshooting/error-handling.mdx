@@ -93,7 +93,7 @@ const result = await retryWithBackoff(() =>
 );
 ```
 
-Only retry errors that are transient. Errors such as insufficient funds, invalid blob IDs, or blobs that are too large do not benefit from retries.
+Only retry errors that are transient. Errors such as insufficient funds, invalid blob IDs, or blobs that are too large do not benefit from retries. The `isRetryable` check in the example matches error messages that contain `timeout` or `network`. The exact messages that the Walrus TypeScript SDK reports might differ, so adjust this check to match the errors you observe.
 
 ## How to verify onchain state after a timeout
 
@@ -199,3 +199,13 @@ Walrus splits each blob into a matrix of symbols and spreads it across storage n
 - **Strict:** The client fully re-encodes the decoded blob and checks the resulting blob ID. Re-encoding the whole blob is why strict reads are slower.
 
 Walrus v1.37.0 changed the default check on reads. The `--strict-consistency-check` CLI flag restores the previous strict behavior.
+
+## Default, strict, and skipped consistency checks
+
+RS2 is RedStuff with Reed-Solomon, the encoding type Walrus uses for blobs. After the client reconstructs a blob, it runs one of the following consistency checks:
+
+- **Default:** Checks the primary sliver hashes against the blob metadata.
+- **Strict:** Fully re-encodes the blob and checks the resulting blob ID.
+- **Skip:** Skips consistency checks entirely. Use it only when you trust the writer of the blob. The client still authenticates the data it receives from storage nodes.
+
+On the HTTP API, the `skip_consistency_check` query option selects the skip check. If you set both `strict_consistency_check` and `skip_consistency_check`, the aggregator rejects the request with `INVALID_CONSISTENCY_CHECK`. Reading a full quilt always uses the strict check.
