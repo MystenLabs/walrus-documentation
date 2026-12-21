@@ -98,3 +98,39 @@ The options object accepts all `MemWalConfig` fields plus these optional fields:
 - `autoSave`: Default `true`.
 - `minRelevance`: Default `0.3`.
 - `debug`: Default `false`.
+
+## Initialize `withMemWal`
+
+Pass the base AI SDK model as the first argument and the options object as the second:
+
+```ts
+const model = withMemWal(baseModel, {
+  key,
+  accountId,
+  serverUrl,
+  maxMemories: 5,
+  autoSave: true,
+});
+```
+
+Only `key` and `accountId` are required. `serverUrl` defaults to `https://relayer.memory.walrus.xyz`, `maxMemories` defaults to `5`, and `autoSave` defaults to `true`.
+
+## Signer validation in `MemWalManual.create`
+
+`MemWalManual.create` checks the signer fields when it builds the client. If you pass both `suiPrivateKey` and `walletSigner`, it throws `MemWalManual: provide suiPrivateKey OR walletSigner, not both`. If you pass neither, it throws `MemWalManual: provide either suiPrivateKey or walletSigner`.
+
+## Initialize `withMemWal`
+
+Pass the base AI SDK model as the first argument and the options object as the second:
+
+```ts
+const model = withMemWal(baseModel, {
+  key,
+  accountId,
+  serverUrl,
+  maxMemories: 5,
+  autoSave: true,
+});
+```
+
+Only `key` and `accountId` are required. `serverUrl` defaults to `https://relayer.memory.walrus.xyz`, `maxMemories` defaults to `5`, and `autoSave` defaults to `true`.
