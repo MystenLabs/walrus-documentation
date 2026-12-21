@@ -141,11 +141,12 @@ Response:
 }
 ```
 
-You can also upload a file from disk:
+You can also upload a file from disk. Set `Content-Type` to match the file:
 
 ```bash
 curl -s -X PUT \
   -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: image/png" \
   --data-binary @photo.png \
   "$OYSTER_URL/api/v1/buckets/my-bucket/blobs/images/photo.png" | jq
 ```
@@ -296,7 +297,7 @@ For the full S3 API reference, see **[S3 API Reference](s3-api/index.mdx)**.
 
 ## Content type when you omit the header
 
-If a `PUT` blob request has no `Content-Type` header, Oyster stores `application/octet-stream` as the blob's content type. `curl --data-binary` sends `application/x-www-form-urlencoded` unless you set the header, so add `-H "Content-Type: image/png"` to the upload from disk. To change the type of an existing blob, send its new `content_type` to `PATCH /api/v1/buckets/{bucket_name}/blobs/{key}/metadata`.
+If a `PUT` blob request has no `Content-Type` header, Oyster stores `application/octet-stream` as the blob's content type. `curl --data-binary` sends `application/x-www-form-urlencoded` unless you set the header, so both commands in [Upload a blob](#upload-a-blob) set it. To change the type of an existing blob, send its new `content_type` to `PATCH /api/v1/buckets/{bucket_name}/blobs/{key}/metadata`.
 
 ## How many API keys can an account have?
 
