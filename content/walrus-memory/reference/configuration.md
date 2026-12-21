@@ -147,3 +147,28 @@ Before each LLM call, the middleware uses the last user message as a search quer
 - `minRelevance`: The minimum similarity score, from 0 to 1, that a recalled memory needs for the middleware to include it.
 - `autoSave`: Whether the middleware analyzes the last user message after generation and saves the facts it extracts.
 - `debug`: Whether the middleware writes debug logs to `console.warn` with a `[Walrus Memory]` prefix.
+
+## What fields does a `SealServerConfig` entry accept?
+
+Each entry in `sealServerConfigs` is a `SealServerConfig` object:
+
+```ts
+export interface SealServerConfig {
+    /** On-chain SEAL key server or committee object ID */
+    objectId: string;
+    /** Server weight for threshold encryption. Defaults to 1. */
+    weight?: number;
+    /** Committee aggregator URL. Required for committee mode servers. */
+    aggregatorUrl?: string;
+    /** Optional API key header name for permissioned key servers */
+    apiKeyName?: string;
+    /** Optional API key value for permissioned key servers */
+    apiKey?: string;
+}
+```
+
+`MemWalManual` validates each entry when you create the client:
+
+- `objectId` must be non-empty.
+- `weight` must be a positive integer.
+- `apiKeyName` and `apiKey` must appear together, or not at all.
