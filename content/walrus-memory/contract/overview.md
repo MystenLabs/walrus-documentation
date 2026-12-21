@@ -186,3 +186,7 @@ Until finalization, `create_account`, `add_delegate_key`, `remove_delegate_key`,
 ## Frozen account behavior
 
 For what a frozen account denies and allows, see [Which entry functions does the contract expose?](#which-entry-functions-does-the-contract-expose). A second `deactivate_account` call on a frozen account aborts with `EAccountDeactivated`, so the owner cannot trigger a duplicate `AccountDeactivated` event.
+
+## Retire a `MigrationCap`
+
+When a migration worker finishes its imports, burn its `MigrationCap` by passing the cap by value to `burn_migration_cap`. After you call `finalize_migration`, any surviving cap becomes inert. The `AdminCap` has no burn path, so keep it under secure governance for future upgrades.
