@@ -59,8 +59,8 @@ While the worker is running:
 
 - The worker picks up any account whose `pool_end_epoch` falls within
   `current_epoch + POOL_EXTEND_LOOKAHEAD_EPOCHS` and extends its
-  pool by `POOL_EXTEND_EPOCHS` Walrus epochs (set this explicitly per network; the default `5` matches neither public network), provided the
-  Pearl-derived wallet has the WAL and SUI to cover it.
+  pool by `POOL_EXTEND_EPOCHS` Walrus epochs, provided the
+  Pearl-derived wallet has the WAL and SUI to cover it. The default `5` matches neither public network, so set `POOL_EXTEND_EPOCHS` explicitly per network.
 - The worker extends each pool at most once per
   `EXTENSION_CLAIM_COOLDOWN_SECS` window, so retries and
   `account.funding_required` webhook deliveries are naturally rate-
@@ -117,7 +117,7 @@ The ones worth alerting on:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `POOL_EXTEND_LOOKAHEAD_EPOCHS` | `7` | Claim any pool whose `pool_end_epoch` is less than `current_epoch + this`. Set it to at least `2`. The worker treats a pool whose end epoch is at or before the current epoch as expired, so a value of `1` claims only expired pools and never extends a live one. Leave default unless your network's epoch length is unusual. |
-| `POOL_EXTEND_EPOCHS` | `5` (always override) | Walrus epochs each `extend_storage_pool` PTB extends by. The default `5` matches neither public network, so leaving it unset is almost always wrong. Set it explicitly per network: Testnet ≈ 1 day/epoch → `30`; Mainnet ≈ 14 days/epoch → `4`. |
+| `POOL_EXTEND_EPOCHS` | `5` | Walrus epochs each `extend_storage_pool` PTB extends by. The default `5` matches neither public network, so always set it explicitly per network: Testnet ≈ 1 day/epoch → `30`; Mainnet ≈ 14 days/epoch → `4`. |
 | `EXTENSION_IDLE_SLEEP_SECS` | `30` | Sleep when a cycle finds zero work. Leave default unless tuning latency vs. RPC load. |
 | `EXTENSION_BUSY_SLEEP_MS` | `250` | Sleep between cycles while there's still work to drain. Leave default. |
 | `EXTENSION_CLAIM_BATCH_SIZE` | `100` | Max pool rows claimed per cycle. Leave default unless DB round-trip latency dominates. |
