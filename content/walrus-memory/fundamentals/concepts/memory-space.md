@@ -128,3 +128,9 @@ Never hardcode an account ID copied from docs or another project. The relayer re
 ## How the default namespace resolves
 
 If you create a client without `namespace`, the TypeScript SDK uses the literal string `default`, so the client stores into and recalls from `default`. An empty or whitespace-only `namespace` does not fall back: `create(...)` throws `namespace cannot be empty`. When a call reaches the relayer without a namespace, for example from an MCP server started without `--namespace` or `MEMWAL_NAMESPACE`, the relayer applies its own `default` namespace.
+
+## Same namespace under different owners
+
+Two owner addresses that use the same namespace string, such as `personal`, under the same app ID stay isolated without any extra configuration. The relayer scopes all vector searches and storage operations by `owner + namespace`. The server's SQL `WHERE` clause excludes other owners' entries, so the relayer never decrypts or transfers them.
+
+This isolation follows the owner of the MemWal account, not the end user who signs in to your app. In a [multi-tenant server app](/sdk/cookbook-multi-tenant), your server stores memories for many users through one account, so all of those users share one owner. In that case, cross-user isolation depends on your server mapping each authenticated wallet to its own namespace.
