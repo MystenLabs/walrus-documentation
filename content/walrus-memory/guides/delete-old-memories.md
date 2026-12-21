@@ -38,8 +38,6 @@ To delete old memories from Walrus Memory, connect your wallet to the
 preview and select the memories you want to remove, and delete them. Deletion is permanent.
 To verify it, check the **Deleted** count in the panel.
 
-The panel lists only memories written before the Walrus Memory security migration.
-
 :::warning
 Deleting a memory is permanent and you cannot undo it. Preview your memories before you
   delete them.
