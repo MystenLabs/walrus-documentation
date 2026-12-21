@@ -95,3 +95,11 @@ export function buildSealEncryptId(owner: string, counter: bigint): string {
   return `${ownerHex}${toHex(bcs.u64().serialize(counter).toBytes())}`;
 }
 ```
+
+## Namespace prefix in the Seal key ID
+
+The namespace prefix in the SDK key ID is the memory namespace. In `MemWalManual`, the optional `namespace` config field sets it, and it defaults to `default`. Each namespace produces a distinct Seal key. The namespace is an organization boundary, not an authorization boundary: every delegate on the account can request the key for every namespace.
+
+## Re-encrypted memories and blob IDs
+
+Walrus never overwrites a blob in place. The blob ID derives from the stored ciphertext, so storing a re-encrypted memory creates a new blob with a new blob ID. The previous blob keeps its own ID and its original bytes, so record the new blob ID after you re-encrypt.
