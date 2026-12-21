@@ -104,3 +104,7 @@ Restore results also include `source_capped`, which is `true` when the sidecar's
 `total` counts only blobs inside the candidate fetch for that call. When you need an exact, unbounded count, query the chain directly for the `Blob` objects the address owns.
 
 The relayer clamps `limit` to 1 to 100, and the TypeScript SDK rejects a `limit` that is not a positive integer. Older relayers might omit `source_capped`, and the SDKs then report `false`, so a `false` from an older relayer does not prove the candidate fetch stayed under the cap.
+
+## Restore limit default
+
+You can omit `limit` when you call `restore`. The TypeScript SDK declares the parameter with a default of 10, which matches the relayer's server default, and the MCP restore tool lists `limit` as not required with the same default. The positive-integer check runs on whatever value the SDK sends, including the default, so it only rejects a `limit` that you pass explicitly as zero, a negative number, or a non-integer.
