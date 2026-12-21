@@ -280,3 +280,9 @@ Each entry in `results` carries `id` (the job ID), `blob_id`, `status`, `namespa
 ## What does `health()` check?
 
 `health()` is an unauthenticated liveness and version check that returns the relayer's `status` and `version`. It confirms that the relayer is reachable, but it does not validate your delegate key or account ID. A bad key or account ID surfaces on the first authenticated call, such as `remember` or `recall`. To validate credentials at boot, make a cheap authenticated call, for example a `recall` with a trivial query, and handle its error.
+
+## Retry bulk writes without duplicates
+
+From SDK version 0.1.9, `rememberBulkAsync` and `rememberBulkAndWait` send an automatic idempotency key. The SDK derives the key from the ordered batch's text and resolved namespaces, plus a fixed 30-minute time bucket. When the key matches, the relayer returns the existing jobs instead of creating another paid write. In version 0.1.8, bulk methods send no key.
+
+The bucket is not a rolling 30-minute window: 2 attempts a few seconds apart can cross its boundary. If your agent changes the order, content, or namespaces of a batch between retries, the automatic key changes and the relayer treats the batch as a new write. For retries that can cross a bucket boundary or a process restart, persist one key with the batch, keep the items in the same order, and pass the key as `idempotencyKey` on every attempt. Reusing an explicit key for different text returns a conflict instead of overwriting a memory.
