@@ -93,3 +93,17 @@ Noter reads its Enoki zkLogin configuration from these variables:
 ## What happens when memory extraction fails?
 
 Memory extraction does not decide whether Noter saves a note. The editor autosaves the note content and plain text through the `note.update` mutation, debounced by 3 seconds, separately from memory detection. The `detectMemories` mutation reads a note that already exists in the database and returns memory data for the client to insert as Lexical nodes. When `extractMemories` fails and returns an empty array, `detectMemoriesForLexical` also returns an empty array. The note stays saved and gains no memory nodes.
+
+## What is a memory node in the Noter editor?
+
+Noter inserts each detected memory into the note as a `MemoryHighlightNode`, a custom Lexical node with the type `memory-highlight`. The node extends Lexical's `TextNode` and renders the memory text as highlighted text, styled by its status. It stores all memory data directly in the editor state, with no separate database table. That data includes the memory ID, category, importance, creation time, and status.
+
+The category is one of `note`, `fact`, `preference`, `todo`, or `general`. The status tracks the memory through its save flow:
+
+- `pending`: awaiting user approval
+- `signing`: user signing in wallet
+- `uploading`: uploading to Walrus
+- `indexing`: adding to HNSW index
+- `saved`: successfully saved to blockchain
+- `error`: failed to save
+- `rejected`: user rejected
