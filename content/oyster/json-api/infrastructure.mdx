@@ -154,3 +154,7 @@ The extension worker exposes its own metrics, such as `oyster_extension_cycles_t
 A `PooledBlob` is the Sui object that registers a blob in an account's storage pool. Each `blobs` row stores its ID in `pooled_blob_object_id`. An orphan is an onchain `PooledBlob` that outlived its database row, either because the onchain delete transaction failed after Oyster removed the row, or because an upload's certify transaction failed after register landed.
 
 When a client later uploads the same content, the register transaction aborts with `EFieldAlreadyExists`. Oyster recovers the existing `PooledBlob` ID, writes it to the new row, and returns success instead of `502`. The recovery does not register additional encoded bytes. The `oyster_register_dedup_self_heal_total` counter records these recoveries, with the `cause` label set to `db_miss` or `orphan_recovered`, and the `certified` label set to `already` or `completed`. Watch it alongside `oyster_delete_db_only_total`.
+
+## Extension worker metrics address
+
+`OYSTER_EXTENSION_METRICS_BIND_ADDR` defaults to `0.0.0.0:50053`. When you run `oysterd extend` without setting it, scrape the extension worker metrics on **port 50053**.
