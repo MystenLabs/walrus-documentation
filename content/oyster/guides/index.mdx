@@ -19,3 +19,7 @@ Oyster guides show you how to work with Oyster beyond the API reference, from cl
 - **[Repairing Uncertified Blobs](uncertified-blob-repair.mdx)**: operator
   runbook for `PooledBlob`s registered but never certified
   (`oysterd blobs repair`)
+
+## Scope of master-seed rotation
+
+Master-seed rotation applies to every Oyster account wallet, including accounts that hold onchain assets. Pearl derives each wallet as an Ed25519 key from a versioned master seed, and each account records its version in `accounts.key_version`. `oysterd keys migrate` moves every account's onchain assets (`StoragePool`, SUI, and WAL) from the address under the current seed version to the address under the new one, signs with the old key, and then re-stamps the account. `oysterd keys sweep` recovers funds that reach a retired address after the migration.
