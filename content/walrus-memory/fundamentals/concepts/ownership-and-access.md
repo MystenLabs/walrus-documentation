@@ -121,3 +121,16 @@ The `memwal::account` smart contract enforces the one-account limit onchain thro
 ## Delegate public key format
 
 Pass the delegate public key to `addDelegateKey` and `removeDelegateKey` as a raw Ed25519 public key, either as a 32-byte `Uint8Array` or as a hex string. The SDK converts a hex string to bytes and throws `Invalid Ed25519 public key length` if the key is not 32 bytes. `generateDelegateKey()` returns `publicKey` as a `Uint8Array`, so you can pass it directly. In hex form, the key is 64 characters without a `0x` prefix. This is the same value that the dashboard shows as the Agent ID and that `memwal.getPublicKeyHex()` returns. The contract derives the delegate's Sui address from this public key onchain.
+
+## Restrict namespaces in a multi-tenant server
+
+Choose the namespace on the server for each request. Verify the user's wallet signature server-side, then derive the namespace from the verified address. Never take the namespace or raw address from an unauthenticated request body. If a client can send its own namespace, any user can read another user's bucket. The [multi-tenant cookbook](/walrus-memory/sdk/cookbook-multi-tenant) derives a deterministic namespace from the address:
+
+```ts
+// lib/memory/namespace.ts
+export function userNamespace(walletAddress: string): string {
+  return `myapp-${walletAddress.toLowerCase()}`;
+}
+```
+
+Namespaces match exactly, with no prefix or hierarchy, so lowercase the address. Otherwise `0xAB…` and `0xab…` become different buckets. Prefix the namespace with your app name so multiple apps can share one account without colliding. Keep the namespace stable. A timestamp or session ID in the namespace loses the user's history on the next request.
