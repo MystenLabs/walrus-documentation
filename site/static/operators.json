@@ -79,7 +79,7 @@
       },
       "https://walrus-aggregator.brightlystake.com": {
         "operator": "Brightlystake",
-        "functional": false
+        "cache": true
       },
       "https://walrus-aggregator.chainbase.online": {
         "operator": "Chainbase Staking",
@@ -131,7 +131,7 @@
       },
       "https://walrus-cache-mainnet.latitude.sh": {
         "operator": "Latitude",
-        "cache": false
+        "cache": true
       },
       "https://walrus-cache-mainnet.overclock.run": {
         "operator": "Overclock",
@@ -235,7 +235,7 @@
       },
       "http://walrus.equinoxdao.xyz:9000": {
         "operator": "EquinoxDao",
-        "cache": false
+        "functional": false
       },
       "http://67.220.194.10:9000": {
         "operator": "Nansen",
@@ -359,7 +359,7 @@
       },
       "https://walrus-testnet-aggregator.chainbase.online": {
         "operator": "Chainbase Staking",
-        "cache": true
+        "cache": false
       },
       "https://walrus-testnet-aggregator.chainflow.io": {
         "operator": "Chainflow",
@@ -479,7 +479,7 @@
       },
       "http://walrus-testnet.equinoxdao.xyz:9000": {
         "operator": "EquinoxDao",
-        "cache": true
+        "functional": false
       },
       "http://walrus-testnet.suicore.com:9000": {
         "operator": "Suicore",
