@@ -174,3 +174,11 @@ The extension worker (`oysterd extend`) is the background process that keeps eve
 ## How fast does `keys migrate` run?
 
 In a real run, `oysterd keys migrate` processes one account at a time and waits 100 milliseconds after each account so a large fleet does not overload the RPC. Dry runs skip the pause. The command has no concurrency flag: its only options are `--to-version`, `--account`, `--dry-run`, and `--break-lock`.
+
+## When does a new active version take effect?
+
+Pearl reads `PEARL_ACTIVE_KEY_VERSION` (default 1) when it loads its configuration at startup, so changing the value requires a Pearl restart. Restart Pearl first, then Oyster: Oyster queries Pearl's active version when it connects at startup. Until Oyster restarts, it stamps brand-new accounts with the old active version, which is still valid. Existing accounts always sign with the version stored on their row, so the order of restarts never affects them.
+
+## What integrators see during migration
+
+A write against a locked account fails with `503 Service Unavailable`, a `Retry-After` header, and the error `account key migration in progress; retry shortly`. On the S3 API the error is `SlowDown`. The caller retries the request after the indicated delay. Tell integrators to honor `Retry-After` on uploads, deletes, and admin cap shrinks. The lock lasts for one or two Sui transactions per account, so retries succeed soon after the account moves to the new address.
