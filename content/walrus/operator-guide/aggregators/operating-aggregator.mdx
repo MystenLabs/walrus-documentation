@@ -278,3 +278,15 @@ note "✓ all chunks stored successfully"
 </details>
 
 For more information about maximum blob sizes, run `walrus info`.
+
+## Aggregator API documentation
+
+A running aggregator serves its OpenAPI documentation at `/v1/api`. This path uses the `/v1` prefix even for alpha endpoints such as `/v1alpha/blobs/concat` and `/v1alpha/blobs/{blob_id}/stream`, so use `YOUR_AGGREGATOR_URL/v1/api` to browse every endpoint the aggregator exposes.
+
+## Errors from the concat endpoint
+
+When a request to `/v1alpha/blobs/concat` fails because of an ID, the aggregator returns one of the following error reasons. Each error message names the ID that caused the failure:
+
+- `INVALID_ID_FORMAT`: The ID is neither a valid blob ID nor a valid object ID. The status is `InvalidArgument`, and the message is `invalid ID format: {id}`.
+- `OBJECT_ID_RESOLUTION_FAILED`: The aggregator cannot resolve an object ID to a blob ID. The status is `NotFound`, and the message is `failed to resolve object ID {object_id}: {message}`.
+- `BLOB_NOT_FOUND`: One of the requested blobs does not exist. The status is `NotFound`, and the message is `blob not found: {blob_id}`.
