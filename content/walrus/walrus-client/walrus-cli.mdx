@@ -180,3 +180,17 @@ $ RUST_LOG=walrus=trace walrus info
 ```
 
 By default, `info` level logs are enabled. The `debug` and `trace` levels can give a more in-depth understanding of what a command does or how it fails.
+
+## Default `walrus get-wal` exchange amount
+
+The default amount is built into the `walrus` binary. `client_config.yaml` has no setting for it: the file only lists the exchange objects under `exchange_objects`. The default stays the same whichever exchange object the command uses, whether it picks one from the configuration file or you name one with `--exchange-id`. To exchange a different amount, pass `--amount`.
+
+## Verify the client configuration
+
+Run `walrus info` to confirm that the client reaches the Walrus system you configured. With no subcommand, it prints epoch, storage, size, and price information under the heading `Walrus system information`. The epoch section shows the start time and end time of the current epoch.
+
+To print only one part, add a subcommand:
+
+- `epoch`: Information about the current epoch.
+- `price`: Price information for storage.
+- `all`: All information, including byzantine fault tolerance (BFT) and committee information.
