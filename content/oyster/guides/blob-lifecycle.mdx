@@ -60,7 +60,9 @@ While the worker is running:
 - The worker picks up any account whose `pool_end_epoch` falls within
   `current_epoch + POOL_EXTEND_LOOKAHEAD_EPOCHS` and extends its
   pool by `POOL_EXTEND_EPOCHS` Walrus epochs, provided the
-  Pearl-derived wallet has the WAL and SUI to cover it. The default `5` matches neither public network, so set `POOL_EXTEND_EPOCHS` explicitly per network.
+  Pearl-derived wallet has the WAL and SUI to cover it. The
+  `POOL_EXTEND_EPOCHS` default of `5` matches neither public network,
+  so set it for each network as shown in [Configuration](#configuration).
 - The worker extends each pool at most once per
   `EXTENSION_CLAIM_COOLDOWN_SECS` window, so retries and
   `account.funding_required` webhook deliveries are naturally rate-
