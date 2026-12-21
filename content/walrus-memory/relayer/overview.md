@@ -140,3 +140,13 @@ for the full breakdown.
 ## Sidecar URL configuration
 
 `SIDECAR_URL` takes a full absolute URL, including the scheme, host, and port, not a port number alone. When you leave the variable unset, the relayer uses `http://localhost:9000`. If you set `SIDECAR_SEAL_URL` to route Seal calls separately, it must also be a valid absolute URL, or the relayer stops at startup.
+
+## What is Enoki build?
+
+Enoki is a transaction sponsorship service. When Enoki sponsorship is enabled, the sidecar builds the Walrus register transaction kind with its Sui client, then sends it to the Enoki `/transaction-blocks/sponsor` endpoint. Enoki returns sponsored transaction bytes that the uploader key signs, so the uploader wallet does not act as the gas owner. Because the sidecar builds the transaction through its Sui client, the Enoki build step uses the same Sui transport as Walrus register and certify. Expired or missing Enoki sponsorships count as transient errors, and the relayer treats them as refundable infrastructure failures.
+
+## What happens when the sidecar becomes unhealthy?
+
+After startup, a sidecar watchdog in the relayer checks the sidecar health endpoint, and the separate Seal sidecar endpoint when you configure one, every 30 seconds by default. A successful check resets the failure count. After 6 consecutive failed checks (about 3 minutes), the relayer stops the sidecar and exits with status 1. Your supervisor, for example Kubernetes or Railway, then restarts the whole container with a fresh sidecar. Until the restart, `/health` reports `write_ready:false`, Seal calls return 503, and Walrus uploads fail with 500. The relayer does not restart the sidecar in place.
+
+To tune the watchdog, set `SIDECAR_WATCHDOG_INTERVAL_SECS`, `SIDECAR_WATCHDOG_TIMEOUT_SECS`, and `SIDECAR_WATCHDOG_MAX_FAILURES`.
