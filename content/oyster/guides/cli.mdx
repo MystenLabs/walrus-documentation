@@ -507,3 +507,9 @@ To install the `oyster` client, see [How to install oyster-cli](#install).
 Pearl is the gRPC service that holds Oyster's master seeds. It derives every account's Ed25519 wallet key from a master seed with HKDF-SHA256. Pearl can hold several seeds at once, each with a version number, and each account records which version its wallet derives from (`accounts.key_version`).
 
 A new seed means a new wallet address, so rotation is an onchain move. `oysterd keys migrate` transfers the account's `StoragePool` object, SUI coins, and WAL coins to the new-version address in transactions that the old key signs. It then verifies that the pool arrived and re-stamps the account. After the move, the funding webhook and `GET /account/wallet` report the new address. Operators run this command so that they can retire a leaked seed quickly. See [Pearl Master-Seed Rotation](key-rotation.md) for the operator runbook.
+
+## What is Pearl?
+
+Pearl is the gRPC service that signs transactions for Oyster accounts. It derives each account's private key from a master seed (HKDF-SHA256) and holds keys in memory only, never at rest. Pearl can hold multiple master seeds, and each account records the seed version it derives its wallet key from. This seed version is the account's key version.
+
+The `oysterd keys` subcommands perform Pearl master-seed rotation: they move accounts' onchain assets between key versions so operators can retire a leaked seed. Only operators run these commands. You do not need them to work with an existing deployment through `oyster`.
