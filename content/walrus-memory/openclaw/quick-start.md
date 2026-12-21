@@ -247,7 +247,7 @@ If `openclaw memwal stats` reports the plugin as connected but the logs never sh
 
 ## Which config key sets the relayer URL?
 
-The plugin reads the relayer URL from the `serverUrl` field in the `config` block. Only `privateKey` expands `${ENV_VAR}` references. The plugin keeps `serverUrl` and every other field literal, so a secret cannot land in `serverUrl`. Write the full relayer URL as the value instead of an environment variable reference.
+The plugin reads the relayer URL from the `serverUrl` field in the `config` block. The example in [Configure OpenClaw](#configure-openclaw) uses an environment variable reference only for `privateKey`. Write the full relayer URL as the value instead of an environment variable reference.
 
 ## Why is it called a delegate key?
 
