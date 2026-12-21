@@ -92,11 +92,11 @@ for PORT in 80 443 9185; do
 done
 ```
 
-Make the firewall configuration persistent across reboots:
+Make the firewall configuration persistent across reboots by installing `iptables-persistent` and writing the current rules to the file it restores at boot:
 
 ```sh
 sudo apt-get install iptables-persistent
-sudo iptables-save
+sudo sh -c 'iptables-save > /etc/iptables/rules.v4'
 ```
 
 Verify the rules with `sudo iptables -L INPUT -n`.
@@ -315,7 +315,7 @@ The `walrus-node setup` command generates the node configuration and a Sui walle
 - `--additional-rpc-endpoints`: Additional Sui RPC endpoints for redundancy (you can specify this option multiple times).
 - `--storage-price` and `--write-price`: Your voting parameters for the storage price per MiB per epoch, and the write price per MiB (one-time fee). The `--price-currency` option determines the unit. Check with the Walrus Foundation for the current recommended values.
 - `--price-currency`: The currency unit for `--storage-price` and `--write-price`. Accepts `frost` (default) or `nanousd`. See [Pricing currency: FROST and NanoUSD](#pricing-currency) for the difference between the two and how stable pricing works.
-- `--commission-rate`: Commission rate in basis points (100 bp = 1%). See the [FAQ](/docs/operator-guide/storage-nodes/storage-node-faq#commission) for details. The default value of 6000 bp (60%) is the maximum commission rate if you intend to receive staking from the Walrus Foundation.
+- `--commission-rate`: Commission rate in basis points (bp). One basis point is 0.01%, so 100 bp = 1%. See the [FAQ](/docs/operator-guide/storage-nodes/storage-node-faq#commission) for details. The default value of 6000 bp (60%) is the maximum commission rate if you intend to receive staking from the Walrus Foundation.
 - `--metrics-push-url`: URL for pushing Prometheus metrics. The Walrus Foundation provides a metrics endpoint for committee members.
 - `--image-url`, `--project-url`, `--description`: Optional metadata about your node.
 
