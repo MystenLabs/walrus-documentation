@@ -142,3 +142,19 @@ Besides registering a new blob, you can use a `Storage` resource in these ways:
 ## How is the write fee calculated?
 
 One storage unit is 1 MiB (`BYTES_PER_UNIT_SIZE`), and the encoded size rounds up to whole units. Unlike the storage price, the write fee does not depend on the number of epochs.
+
+## Encoded size and the number of shards
+
+The `encoded_size` accessor takes the number of shards as an extra argument, `n_shards`, and computes the encoded length from the blob's unencoded `size` and its `encoding_type`:
+
+```move
+public fun encoded_size(self: &Blob, n_shards: u16): u64 {
+    encoding::encoded_blob_length(
+        self.size,
+        self.encoding_type,
+        n_shards,
+    )
+}
+```
+
+Registration uses the same `encoding::encoded_blob_length` computation to check that the encoded blob fits in the `Storage` resource, and aborts with `EResourceSize` when it does not.
