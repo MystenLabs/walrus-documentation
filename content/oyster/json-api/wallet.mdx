@@ -86,3 +86,7 @@ Pearl expands the output to 32 bytes, uses those bytes as an Ed25519 seed, and c
 A new seed version produces a new address, so the assets at the old address must move to it. Your operator runs `oysterd keys migrate`. The command signs with the old key and transfers your account's `StoragePool` (with all of its `PooledBlob`s), SUI coins, and WAL coins to the new address. It then re-stamps `key_version`. During the migration, uploads and deletes for your account return `503`.
 
 After the migration, any funds you send to an old address you saved stay there until your operator runs `oysterd keys sweep`. That command moves them to your current address. After your operator removes the old seed, anything sent to the old address is unrecoverable. Read the address from this endpoint before each payment instead of storing it.
+
+## Wallet address format
+
+Pearl returns the wallet address as a 66-character string: the `0x` prefix followed by 64 hexadecimal characters. The `address` field uses the same format as the `pearl_address` field in `account.funding_required` webhook deliveries. Repeated requests for the same account return the same string.
