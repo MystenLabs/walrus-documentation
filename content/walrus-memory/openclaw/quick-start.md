@@ -154,7 +154,7 @@ You can add these to the `config` block to tune behavior. The defaults work well
     ```
 
     :::tip
-If you see `health check failed`, check that your relayer URL is reachable and that you set the `MEMWAL_PRIVATE_KEY` environment variable. The `key: e21d...ed9b` value in the `registered` line confirms that the gateway process resolves the variable. If that masked key is absent, the gateway does not see `MEMWAL_PRIVATE_KEY`. Export it in the environment the gateway starts from and run `openclaw gateway stop && openclaw gateway` again.
+If you see `health check failed`, check that your relayer URL is reachable. If the `registered` line is missing, the plugin did not load. Check that `MEMWAL_PRIVATE_KEY` is set in the environment the gateway starts from, then run `openclaw gateway stop && openclaw gateway` again. The masked key in the `registered` line, such as `key: e21d...ed9b`, confirms that the gateway loaded your delegate key.
 :::
 
 
@@ -168,8 +168,7 @@ Run the stats command to confirm the plugin is connected:
 $ openclaw memwal stats
 ```
 
-This shows the relayer status, your key (masked), account ID, active namespace, and whether auto-recall and auto-capture are enabled. A masked key here means the gateway process expands `"privateKey": "${MEMWAL_PRIVATE_KEY}"` successfully. If it is empty, you did not set the variable in the environment the gateway starts from.
-
+This shows the relayer status, your key (masked), account ID, active namespace, and whether auto-recall and auto-capture are enabled.
 ### Test the memory loop
 
 The core value of the plugin is the automatic recall and capture cycle. Test it end-to-end:
