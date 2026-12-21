@@ -95,7 +95,7 @@ If `result.results` contains the stored text, the full path works inside the Wor
 
 ## How long does `waitForRememberJob` wait?
 
-`waitForRememberJob` blocks the calling request while it polls the relayer for the job status. It makes the first poll immediately, then backs off with jitter around 1.5 s, growing toward 5 s. The default budget is 60 s. Against the production relayer, a single short fact takes 30–75s to finish, because the relayer accepts the job in about 1 s and spends the rest in the upload queue. Under upload congestion, the relayer keeps a job `running` for up to about 25 minutes.
+`waitForRememberJob` blocks the calling request while it polls the relayer for the job status. It makes the first poll immediately, then backs off with jitter around 1.5 s, growing toward 5 s. The default budget is 60 s. Completion time depends on the relayer's upload queue. Under upload congestion, a job can stay `running` for up to about 25 minutes while the relayer retries.
 
 When the budget runs out, the call throws `MemWalRememberJobTimeoutError` (`name: "MemWalRememberJobTimeout"`, `status: 504`) with `lastStatus` and `serverError`. A wait timeout does not cancel the write or prove it failed. In a request handler, you can persist `job.job_id` and check it again later instead of blocking until the job finishes.
 
@@ -104,3 +104,11 @@ When the budget runs out, the call throws `MemWalRememberJobTimeoutError` (`name
 A later request can resume the job from its stored ID. Call `getRememberStatus` for a single status read, or call `waitForRememberJob` with the same job ID to keep waiting within that request's budget.
 
 Status reads use the delegate-key request budget, so space out checks instead of polling repeatedly. On a `429`, respect the server's retry delay, exposed as `retryAfterSeconds` when available. While the job is still running, do not send the text again under a new idempotency key, because that stores it twice.
+
+## Rate limits on status reads
+
+A delegate key is the Ed25519 key your client signs requests with. The relayer rate-limits requests in layers. The first layer counts requests per delegate key. The second layer counts burst requests per account. When the account layer denies a request, the relayer rolls back the entries it recorded for the delegate key, so that denial does not spend the delegate key's budget. Status reads count against the delegate-key layer, so frequent polling from a Worker can exhaust it without making the upload finish sooner.
+
+## Read a remember job's status
+
+`getRememberStatus(jobId)` makes a single status read and resolves with a `RememberJobStatus` object. The object includes `job_id` and `status`. A completed job (`status: "done"`) also carries `owner`, `namespace`, and `blob_id`. An unknown job ID resolves with `status: "not_found"`, while `waitForRememberJob` throws `MemWalRememberJobNotFoundError` for the same case. Because it makes one read, `getRememberStatus` suits a later request that only needs to check the current state without waiting.
