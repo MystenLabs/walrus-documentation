@@ -161,13 +161,13 @@ Before wiring the SDK into your app:
 | --- | --- | --- | --- |
 | `key` | `string` | Yes | Ed25519 private key in hex |
 | `accountId` | `string` | Yes | MemWalAccount object ID on Sui |
-| `serverUrl` | `string` | No | Relayer URL, use `https://relayer.memory.walrus.xyz` (Mainnet) or `https://relayer.dev.memwal.ai` (Testnet) for the [managed relayer](/walrus-memory/relayer/public-relayer) |
+| `serverUrl` | `string` | No | Relayer URL, use `https://relayer.memory.walrus.xyz` (Mainnet) or `https://relayer.dev.memwal.ai` (Testnet) for the [managed relayer](/walrus-memory/relayer/public-relayer), falls back to the Mainnet relayer if omitted |
 | `namespace` | `string` | No | Default namespace, falls back to `"default"` |
 
 ## How to store your first memory
 
 :::warning
-**Use your own account, not an example one.** Generate your own `accountId` and delegate key at [memory.walrus.xyz](https://memory.walrus.xyz) before running. Recall is scoped per **account + namespace**, so writing against an account ID copied from docs or another project means your memories land in a shared space that everyone using it can read, instead of being isolated to you. The values below are placeholders; replace them with your own.
+**Use your own account, not an example one.** Generate your own `accountId` and delegate key at [memory.walrus.xyz](https://memory.walrus.xyz) before running. Recall returns only memories from the same account and namespace. If you write to an account ID that you copied from docs or another project, your memories land in a shared space that everyone using that account can read. The values below are placeholders; replace them with your own.
 :::
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/sdk/quick-start.md" target="_blank" className="code-source-link">Source: sdk/quick-start.md</a>
