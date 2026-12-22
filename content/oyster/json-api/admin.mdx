@@ -1,6 +1,6 @@
 ---
 title: "Admin API"
-description: The Oyster Admin API and oysterd server commands let app operators manage accounts, storage caps, API keys, S3 access keys, webhooks, and admin keys.
+description: The Oyster Admin API lets app operators create and list accounts, adjust per-account storage caps using max_unencoded_bytes and avg_blob_size lower-bound semantics, and manage API keys and S3 access keys. All endpoints require admin-key Bearer authentication, and an app can only manage accounts it created.
 keywords: [ Oyster, Admin API, accounts, storage cap, API keys, S3 access keys, webhooks, admin keys, oysterd, Bearer token, avg_blob_size, max_unencoded_bytes, key rotation ]
 ---
 
@@ -91,7 +91,7 @@ Lists the accounts your app owns, oldest first, with the number of active
 (non-revoked) API keys on each. Requires admin-key authentication. Use this
 endpoint to look up an `account_id` after you create an account.
 
-**Response** (`200 OK`): an array of objects with these fields.
+**Response** (`200 OK`): a JSON array of account objects, oldest first, each with these fields.
 
 | Field | Type | Description |
 |-------|------|-------------|
