@@ -79,7 +79,7 @@ Precedence for the active-context name (highest first):
 
 If you set none of the three and the file has exactly one context, the
 CLI uses that context automatically. Ad-hoc `--url ... --api-key ...`
-invocations without any context still work for one-time commands.
+invocations without any context still work for one-time commands. Because reads are public, read-only commands such as `oyster read` need only `--url`; you can omit `--api-key` and the context's `api_key` field.
 
 You can also override individual fields with flags:
 
