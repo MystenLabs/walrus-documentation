@@ -129,7 +129,7 @@ Submit up to 20 memories in one request and return the accepted job IDs immediat
 
 ### `rememberBulkAndWait(items, opts?): Promise<RememberBulkResult>`
 
-Submit a bulk remember request and wait until every job reaches a terminal state. Unlike `waitForRememberJob`, a failed or non-terminal job is reported per-item in the result rather than thrown. The one case this (and `waitForRememberJobs`) still throws is `MemWalRateLimitedError` (`status` 429): every status read was rate-limited, including a final confirming read after the deadline, so none of the batch's writes could be confirmed.
+Submit a bulk remember request and wait until every job reaches a terminal state. Unlike `waitForRememberJob`, a failed or non-terminal job is reported per-item in the result rather than thrown. The one case this (and `waitForRememberJobs`) still throws is `MemWalRateLimitedError` (`status` 429): every status read was rate-limited, including a final confirming read after the deadline, so none of the batch's writes could be confirmed. `opts` is a `RememberBulkOptions` with `pollIntervalMs` (default `1500`) and `timeoutMs` (default `120_000`), the same options `waitForRememberJobs` accepts.
 
 ### `waitForRememberJobs(jobIds, namespaces?, opts?): Promise<RememberBulkResult>`
 
