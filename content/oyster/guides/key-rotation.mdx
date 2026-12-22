@@ -1,7 +1,24 @@
 ---
 title: "Pearl Master-Seed Rotation"
 description: "Rotate the Pearl master seed and migrate Oyster account wallets to a new seed version."
-keywords: [ Pearl, Oyster, master seed, key rotation, seed version, oysterd, wallet migration ]
+keywords:
+  - Pearl
+  - Oyster
+  - master seed
+  - key rotation
+  - seed version
+  - oysterd
+  - wallet migration
+  - oysterd keys migrate
+  - oysterd keys status
+  - oysterd keys sweep
+  - Ed25519
+  - HKDF-SHA256
+  - accounts.key_version
+  - StoragePool
+  - NeedsGas
+  - PEARL_ACTIVE_KEY_VERSION
+  - runbook
 questions:
   - How do you rotate the Pearl master seed?
   - How do you migrate Oyster account wallets to a new seed version?
@@ -56,8 +73,9 @@ fly, so after the flip they report the new one.
    secret manager alongside the current one. Never reuse a seed.
 
 2. **Deploy Pearl with both seeds.** The existing seed stays version 1
-   (`PEARL_MASTER_SEED`); the new one is `PEARL_MASTER_SEED_V2` (or
-   `--pearl-master-seed-version-file 2:PATH`). Leave
+   (`PEARL_MASTER_SEED`). The new seed is version 2: set it in the
+   `PEARL_MASTER_SEED_V2` environment variable, or, to read it from a
+   file, pass `--pearl-master-seed-version-file 2:PATH`. Leave
    `PEARL_ACTIVE_KEY_VERSION=1` for now. Pearl refuses to start if the
    active version has no seed, and refuses to sign for a version it does
    not hold, so a typo fails closed.
@@ -91,8 +109,9 @@ fly, so after the flip they report the new one.
    Per account the tool takes a lock (`accounts.key_migrating_since`),
    moves the objects, confirms the new address owns the pool, sets
    `key_version = 2`, and releases the lock. While an account is locked,
-   uploads, deletes, and admin cap shrinks answer `503` and the extension
-   worker skips its pool; the tool holds the lock for the duration of one
+   uploads, deletes, and admin cap shrinks answer `503` and the
+   [extension worker](#what-is-the-extension-worker) skips its pool; the
+   tool holds the lock for the duration of one
    or two Sui transactions per account. Reads are unaffected throughout.
 
    The command prints one TSV line per account and exits non-zero if any
@@ -148,8 +167,8 @@ For each migrated account, all of the following hold:
   the pool owner check the tool performs).
 - The old address owns no objects.
 - `GET /api/v1/account/wallet` returns the new address.
-- A fresh upload, a read of a pre-rotation blob, and an extension cycle
-  all succeed.
+- A fresh upload, a read of a pre-rotation blob, and an
+  [extension cycle](#what-is-the-extension-worker) all succeed.
 
 The `key_rotation_e2e` test in `crates/oyster-e2e-tests` runs exactly
 this sequence against an account created under version 1 on an
