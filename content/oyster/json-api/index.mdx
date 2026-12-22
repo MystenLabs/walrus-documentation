@@ -4,13 +4,13 @@ description: "The Oyster JSON API reference covers the base URL, Bearer token au
 keywords: [ Oyster, JSON API, REST API, authentication, Bearer token, error responses, status codes, pagination, InsufficientBalance, CapExceeded, 402 Payment Required, 412 Precondition Failed ]
 ---
 
-Oyster serves the JSON API under `/api/v1/`. All requests and responses
+Oyster serves the JSON API under `/api/v1`. All requests and responses
 use JSON (except blob content, which is raw binary). Authenticated endpoints
 require a Bearer token in the `Authorization` header.
 
 ## What is the base URL? {#base-url}
 
-All API endpoints use the `/api/v1` prefix:
+All API endpoints use the `/api/v1` prefix, followed by the endpoint path (for example, `$OYSTER_URL/api/v1/buckets`):
 
 ```
 $OYSTER_URL/api/v1/
