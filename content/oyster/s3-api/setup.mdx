@@ -77,7 +77,7 @@ haven't created any yet):
 }
 ```
 
-If the command fails instead, check that `endpoint_url` matches your Oyster instance's endpoint URL and that the credentials in the `oyster` profile are the `access_key_id` and `secret_access_key` returned in Step 1. Because Oyster shows the secret only once, create a new access key if you did not save it.
+If the command fails instead, check that `endpoint_url` matches your Oyster instance's endpoint URL and that the credentials in the `oyster` profile are the `access_key_id` and `secret_access_key` returned in Step 1. Because Oyster shows the secret only once, create a new access key if you did not save it. If an SDK call (boto3, the AWS SDK for JavaScript, or `aws-sdk-s3`) fails instead, make the same checks in the client configuration, and also confirm that the client sets path-style addressing and a custom endpoint; see [How to configure AWS SDKs for Oyster](#how-to-configure-aws-sdks-for-oyster).
 
 ## Quick test
 
@@ -163,5 +163,5 @@ let client = aws_sdk_s3::Client::from_conf(config);
 :::warning
 Always set `force_path_style: true` (or equivalent). Oyster
 uses path-style URLs (`endpoint/bucket/key`), not virtual-hosted-style
-(`bucket.endpoint/key`).
+(`bucket.endpoint/key`). If an SDK request fails, check this setting first, then check that the endpoint matches your Oyster instance's endpoint URL and that the credentials are the `access_key_id` and `secret_access_key` returned in Step 1.
 :::
