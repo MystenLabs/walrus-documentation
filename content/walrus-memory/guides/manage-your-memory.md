@@ -93,7 +93,7 @@ Storing into one namespace never affects another, and recall in `personal` never
 Choose namespaces before you write at scale. Because recall and restore match a namespace exactly, splitting or merging memories across namespaces later means re-writing them. A small, stable set of namespaces is easier to manage than many overlapping ones.
 :::
 
-## How to list the namespaces on an account
+## How to list the namespaces on an account from the SDK or MCP
 
 To discover the namespaces on an account, call `listNamespaces` from the SDK (`list_namespaces` in the Python SDK, or the `memwal_namespaces` MCP tool). It returns metadata only, with no blob fetch or decryption: each namespace's name, `memory_count`, `storage_used`, and `updated_at`. Results come in pages. Pass the previous page's `next_cursor` as `cursor`, and keep paging while `has_more` is true. Namespaces are flat and exact-match, so to work with a prefix such as `proj/`, filter the names client-side and recall each one.
 
