@@ -86,7 +86,7 @@ Run these as separate commands in a terminal, stopping if one fails. Agents with
 
 Restart Claude Code, then ask the agent to run `memwal_login` and open the URL it returns to connect your wallet. MCP-only is not a complete Claude Code setup: without the plugin, the agent often writes Claude's built-in `MEMORY.md` instead of calling `memwal_remember`.
 
-        Claude's system prompt still prefers `MEMORY.md` over MCP instructions. Merge this block into `~/.claude/CLAUDE.md` yourself, or let the agent do it after it shows you the block and you approve. Do not replace the file. If `<!-- memwal:start -->` ... `<!-- memwal:end -->` is already there, replace that span only. Turn off Claude's built-in (native) memory in account settings if it is on:
+        Claude's system prompt still prefers `MEMORY.md` over MCP instructions. Merge this block into `~/.claude/CLAUDE.md` yourself, or let the agent do it after it shows you the block and you approve. If the file does not exist, create it with this block. Do not replace the file. If `<!-- memwal:start -->` ... `<!-- memwal:end -->` is already there, replace that span only. Turn off Claude's built-in (native) memory in account settings if it is on:
 
         ```markdown
         <!-- memwal:start -->
@@ -124,7 +124,7 @@ Restart Claude Code, then ask the agent to run `memwal_login` and open the URL i
 | **Component** | **Plugin** | **MCP-only** |
 |---|:-:|:-:|
 | Walrus Memory MCP (memory tools) | ✓ | ✓ |
-| Lifecycle hooks (automatic recall, and automatic save once you turn it on) | ✓ | ✗ |
+| Lifecycle hooks (session start, user prompt, post-tool) | ✓ | ✗ |
 
 MCP-only still recalls on its own because the tool descriptions are proactive, and it saves on its own when automatic memory is on. The plugin adds hooks that reinforce the behavior and make the agent **prefer Walrus Memory over Claude Code's built-in memory**.
 
@@ -200,7 +200,7 @@ Your Claude Code version predates plugin support. Update Claude Code, or use the
 **The browser sign-in cannot open (SSH, containers, headless machines).**
 `memwal_login` needs a browser. Sign in once on a desktop machine, then copy `~/.memwal/credentials.json` to the same path on the headless machine.
 
-That file holds the raw delegate private key, so treat it as a secret: transfer it over a secure channel such as `scp` rather than pasting it or sending it through chat, and restrict it on arrival.
+That file holds the raw delegate private key. The delegate key is a key pair your account authorizes to read and write memory on your behalf, so treat the file as a secret: transfer it over a secure channel such as `scp` rather than pasting it or sending it through chat, and restrict it on arrival.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/mcp/claude-code.md" target="_blank" className="code-source-link">Source: mcp/claude-code.md</a>
 
