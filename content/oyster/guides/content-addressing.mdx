@@ -90,7 +90,7 @@ curl -s "$OYSTER_URL/api/v1/blobs/by-blob-id/2cf24dba5fb0a30e26e83b2ac5b9e29e1b1
 ```
 
 This is a **public endpoint** with no authentication required. It always
-returns the content with `Content-Type: application/octet-stream`.
+returns the content of the blob whose blob ID matches the one in the URL.
 
 This is useful when you have stored a blob ID externally (for example, in a
 database or onchain) and want to retrieve the data directly.
