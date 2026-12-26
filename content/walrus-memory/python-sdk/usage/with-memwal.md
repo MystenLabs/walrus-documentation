@@ -159,7 +159,7 @@ In the Python SDK, `withMemWal` is an alias that maps to `with_memwal_langchain`
 Both `with_memwal_langchain` and `with_memwal_openai` resolve the relayer in this order:
 
 - An explicit `server_url` always wins, even if you also pass `env`.
-- `env` applies only when you omit `server_url`. `prod` selects `https://relayer.memory.walrus.xyz` and `staging` selects `https://relayer.dev.memwal.ai`.
+- `env` applies only when you omit `server_url`. `prod` selects `https://relayer.memory.walrus.xyz`, `dev` and `staging` both select `https://relayer.dev.memwal.ai`, and `local` selects `http://127.0.0.1:8000`.
 - If you pass neither, the wrapper uses the default `server_url`, `https://relayer.memory.walrus.xyz`.
 
 An unknown `env` preset raises `ValueError`.

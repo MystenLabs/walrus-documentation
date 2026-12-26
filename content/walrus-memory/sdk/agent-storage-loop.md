@@ -42,7 +42,7 @@ The loop has four stages:
 
 ## How to set up Walrus Memory in an agent runtime
 
-An agent runtime has no human to click through a wallet or paste a key at a prompt. Generate the account ID and delegate key once at [dev.memwal.ai](https://dev.memwal.ai) for Testnet, store them as secrets, and load them from the environment at startup.
+An agent runtime has no human to click through a wallet or paste a key at a prompt. Generate the account ID and delegate key once at [dev.memwal.ai](https://dev.memwal.ai) for Testnet, store them as secrets, and load them from the environment at startup. The `health()` call in the setup below is an unauthenticated liveness and version check: it confirms that the relayer is reachable, but it does not validate your delegate key or account ID. To validate credentials at boot, make a cheap authenticated call, for example a `recall` with a trivial query, and handle its error.
 
 <a href="https://github.com/MystenLabs/MemWal/blob/dev/docs/sdk/agent-storage-loop.md" target="_blank" className="code-source-link">Source: sdk/agent-storage-loop.md</a>
 

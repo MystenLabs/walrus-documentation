@@ -33,7 +33,7 @@ answer: >-
   Advanced Walrus Memory features include manual registration (rememberManual/recallManual) for pre-computed vectors and encrypted payloads, analyze() for LLM-based fact extraction from longer text, and withMemWal AI middleware for automatic recall before generation and auto-save after generation.
 ---
 
-Advanced Walrus Memory features include manual registration (`rememberManual()` and `recallManual()`) for precomputed vectors and encrypted payloads, `analyze()` for LLM-based fact extraction from longer text, and the `withMemWal` AI middleware for automatic recall before generation and auto-save after generation (on by default; set `autoSave: false` to turn it off). The relayer uploads your encrypted payloads to Walrus and extracts structured facts for `analyze()`.
+Advanced Walrus Memory features include manual registration (`rememberManual()` and `recallManual()`) for precomputed vectors and encrypted payloads, where each `recallManual()` hit contains only `blob_id` and `distance`, with no decrypted text, `analyze()` for LLM-based fact extraction from longer text, and the `withMemWal` AI middleware for automatic recall before generation and auto-save after generation (on by default; set `autoSave: false` to turn it off). The relayer uploads your encrypted payloads to Walrus and extracts structured facts for `analyze()`.
 
 ## When to use advanced features
 
