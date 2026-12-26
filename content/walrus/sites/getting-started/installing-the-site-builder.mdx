@@ -174,7 +174,7 @@ Commands:
 
 ### Installing on Windows {#windows}
 
-You can use Windows PowerShell to download the latest build from the GCS bucket. 
+You can use Windows PowerShell to download the latest build from the GCS bucket. The following command downloads the Mainnet binary; to download the Testnet binary instead, replace `site-builder-mainnet-latest-windows-x86_64.exe` with `site-builder-testnet-latest-windows-x86_64.exe` in the URL. 
 
 ```powershell
 (New-Object System.Net.WebClient).DownloadFile("https://storage.googleapis.com/mysten-walrus-binaries/site-builder-mainnet-latest-windows-x86_64.exe", "site-builder.exe")
