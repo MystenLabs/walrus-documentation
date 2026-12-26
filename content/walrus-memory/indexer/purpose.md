@@ -62,7 +62,7 @@ After a successful resolution, the mapping is cached in `delegate_key_cache`. Th
 
 ## Configuration
 
-The indexer reads these environment variables:
+The indexer reads these environment variables. When you run the indexer from the Docker image, also set `INDEXER_REMOTE_STORE_URL`, which the image uses to fill the `--remote-store-url` flag:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
@@ -73,7 +73,7 @@ It also takes 2 command-line flags:
 
 | Flag | Description |
 |------|-------------|
-| `--remote-store-url` | URL of the remote checkpoint store to read checkpoints from |
+| `--remote-store-url` | URL of the remote checkpoint store to read checkpoints from. From the Docker image, set the `INDEXER_REMOTE_STORE_URL` environment variable instead of passing this flag; the image fills the flag from it. |
 | `--first-checkpoint` | Checkpoint to start from. Use one at or before the checkpoint that published your Walrus Memory package, so the indexer sees every `AccountCreated` event. |
 
 ## Running

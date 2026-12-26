@@ -71,7 +71,7 @@ In every case, the registry entry for the address stays in place.
 
 ## Seal key ID construction
 
-The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version)`. That tail is the owner's 32 bytes followed by the account's 8-byte little-endian rotation counter. Any bytes can precede the tail. The SDK puts a namespace there, so its full layout is `id = hex(utf8(namespace)) || hex(ownerAddress[2:]) || hex(u64le(counter))`. The Seal SDK adds the package ID prefix automatically.
+The Seal key ID must end with `BCS(owner_address) ‖ BCS(access_counter_version)`. That tail is the owner's 32 bytes followed by the account's 8-byte little-endian rotation counter. Any bytes can precede the tail. The SDK puts a namespace there, so its full layout is `id = hex(utf8(namespace)) || hex(normalizeSuiAddress(ownerAddress)[2:]) || hex(u64le(counter))`, since the address must be normalized to its full 32-byte form before you strip the `0x` prefix. The Seal SDK adds the package ID prefix automatically.
 
 `seal_approve` applies the tail check to owners and delegates alike, and it rejects any counter above the account's current one. Read the counter fresh from chain immediately before you encrypt. If you encrypt under a stale counter, a delegate you just removed can still decrypt the data.
 

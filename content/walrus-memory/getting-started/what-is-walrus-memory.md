@@ -137,7 +137,7 @@ Sui smart contracts enforce ownership and access rules, giving you explicit, pro
 
 **Delegate Access**
 
-Grant scoped access to other agents, users, or services. The owner manages every grant onchain, enabling agent coordination and cross-app workflows.
+Grant scoped access to other agents, users, or services. The owner manages every grant onchain, enabling agent coordination and cross-app workflows. You can manage accounts, memory, and delegate keys visually in the Dashboard.
 
 </div>
 </Cards>
@@ -234,7 +234,7 @@ Restore is a recovery operation, not a sync. It leaves already-indexed blobs alo
 
 Before you adopt Walrus Memory, check its supported runtimes and fixed design constraints:
 
-- **Runtimes:** The SDK initializes entirely from configuration, so it runs in a backend service, a cron job, or an autonomous agent. Walrus Memory also offers a separate Python SDK, which signs requests with your Ed25519 delegate key and sends text over HTTPS. The AI middleware accepts models from AI SDK v4/v5 and v6+.
+- **Runtimes:** The SDK initializes entirely from configuration, so it runs in a backend service, a cron job, or an autonomous agent. Walrus Memory also offers a separate Python SDK, which signs requests with your Ed25519 delegate key and sends text over HTTPS. The [smart contract](/walrus-memory/contract/overview) enforces ownership and delegate access onchain. The AI middleware accepts models from AI SDK v4/v5 and v6+.
 - **Server-side processing:** With the default client, the relayer performs encryption, embedding, and Walrus storage, so it sees your plaintext. To keep plaintext on your side, use the `MemWalManual` client instead of the default client, or self-host the [relayer](/walrus-memory/relayer/self-hosting) in a [trusted execution environment (TEE)](/walrus-memory/relayer/nautilus-tee).
 - **Sui-only ownership:** Ownership records live on Sui. Walrus Memory never mirrors a memory onto another chain, and an Ethereum address cannot own a memory account.
 - **Storage costs:** Walrus charges storage in WAL. Your agent neither holds nor spends WAL when a relayer fronts that cost.

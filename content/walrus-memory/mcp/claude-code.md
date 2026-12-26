@@ -126,7 +126,7 @@ Restart Claude Code, then ask the agent to run `memwal_login` and open the URL i
 | Walrus Memory MCP (memory tools) | ✓ | ✓ |
 | Lifecycle hooks (automatic recall, and automatic save once you turn it on) | ✓ | ✗ |
 
-MCP-only still recalls on its own because the tool descriptions are proactive, and it saves on its own when automatic memory is on. The plugin adds hooks that reinforce the behavior and make the agent **prefer Walrus Memory over Claude Code's built-in memory**.
+MCP-only provides the memory tools without hooks, but it still recalls on its own because the tool descriptions are proactive, and it saves on its own when automatic memory is on. The plugin adds hooks that reinforce the behavior and make the agent **prefer Walrus Memory over Claude Code's built-in memory**.
 
 The plugin also starts the server differently. Instead of resolving the package name with `npx`, it installs the pinned version once into `~/.memwal/runtime/memwal-mcp@<version>` and launches that absolute path. `npx` resolves a name against the directory you started the client in, which is your project, so if your project contains a package with the same name that claims the pinned version, `npx` runs that package instead. The version pin does not prevent that. The plugin's launcher never looks at your project's `node_modules`, and it fails rather than falling back if it cannot install the pinned version.
 

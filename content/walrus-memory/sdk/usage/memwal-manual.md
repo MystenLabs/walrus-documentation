@@ -67,7 +67,7 @@ const manual = MemWalManual.create({
 });
 ```
 
-The `key` field is the delegate key that authenticates the client to the relayer. It differs from `suiPrivateKey`, which signs the Seal and Walrus operations that encrypt and store the data. For more on how the two keys work together, see [Agent state: holding your own keys](#agent-state-holding-your-own-keys).
+The SDK ships under the `@mysten-incubation` npm scope, so the manual client is imported from `@mysten-incubation/memwal/manual`. The `key` field is the delegate key that authenticates the client to the relayer. It differs from `suiPrivateKey`, which signs the Seal and Walrus operations that encrypt and store the data. For more on how the two keys work together, see [Agent state: holding your own keys](#agent-state-holding-your-own-keys).
 
 ## Core methods
 

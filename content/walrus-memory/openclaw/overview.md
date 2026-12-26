@@ -32,7 +32,7 @@ answer: >-
   The Walrus Memory plugin for OpenClaw adds portable, verifiable agent memory that works alongside OpenClaw's file-based memory. It automatically recalls relevant context and captures new facts in the background using hooks, with no user action needed. Features include SEAL-encrypted storage on Walrus, cross-app memory portability, multi-agent namespace isolation, prompt injection protection, optional LLM tools (memory_search, memory_store), and CLI commands for debugging.
 ---
 
-The Walrus Memory plugin adds **portable, verifiable agent memory** to OpenClaw agents. It works alongside OpenClaw's existing file-based memory, automatically recalling relevant context and capturing new facts in the background, with no user action needed. Memory is not locked to a single runtime: it operates across agents, apps, and workflows.
+The Walrus Memory plugin adds **portable, verifiable agent memory** to OpenClaw agents. It works alongside OpenClaw's existing file-based memory, automatically recalling relevant context and capturing new facts in the background, with no user action needed. Both hooks are on by default, controlled by the `autoRecall` and `autoCapture` settings. Memory is not locked to a single runtime: it operates across agents, apps, and workflows.
 
 ## Features
 
@@ -41,14 +41,14 @@ The Walrus Memory plugin adds **portable, verifiable agent memory** to OpenClaw 
 
 **Automatic Recall**
 
-Relevant memories are injected into the LLM's context before each conversation turn
+Relevant memories are injected into the LLM's context before each conversation turn. On by default via the `autoRecall` setting
 
 </div>
   <div className="feature-card">
 
 **Automatic Capture**
 
-Facts are extracted from conversations and stored as encrypted memories after each turn
+Facts are extracted from conversations and stored as encrypted memories after each turn. On by default via the `autoCapture` setting
 
 </div>
   <div className="feature-card">
