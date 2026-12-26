@@ -63,7 +63,7 @@ writing anything.
   `WALRUS_SYSTEM_OBJECT`, `WALRUS_STAKING_OBJECT`. Pearl, the signing
   service that Oyster reaches at `PEARL_GRPC_URL`, signs certify and
   delete transactions under each account's own key, and the
-  account's wallet pays for them (SUI gas only; no WAL).
+    account's wallet pays for them in SUI gas; see [What do repair transactions cost?](#what-do-repair-transactions-cost) for the details, including confirming each affected account's wallet holds enough SUI.
 - The tool skips an account under `oysterd keys migrate` (`FAILED: signer:
   key migration in progress`); re-run after the rotation.
 
