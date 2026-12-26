@@ -98,7 +98,7 @@ A limitation of the WebKit engine prevents in-app browsers on iOS from loading s
 - This means iOS wallet users cannot interact with onchain features (wallet connection, transaction signing) from within a service-worker portal.
 - Browsing a Walrus Site on iOS through a standard browser (Safari, Chrome, and so on) still works correctly.
 
-**Recommended mitigation:** If you use a service-worker portal as your primary access point, redirect iOS wallet users to a server-side portal (for example, `https://wal.app`). This allows the wallet interaction to function correctly through the `<site_name>.wal.app` server-side endpoint.
+**Recommended mitigation:** If you use a service-worker portal as your primary access point, redirect iOS wallet users to a server-side portal (for example, `https://wal.app`). This allows the wallet interaction to function correctly through the `<site_name>.wal.app` server-side endpoint. Note that `wal.app` resolves SuiNS-named subdomains but does not resolve Base36 subdomains, so the site needs a SuiNS name to be reachable there.
 
 ### Are progressive web apps supported?
 
