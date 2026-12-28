@@ -158,3 +158,13 @@ PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension s
 - Scopes all queries to `owner + namespace` (package ID provides cross-deployment isolation through Seal)
 
 This is an operational component, it makes recall fast and keeps onchain lookups efficient, but the encrypted source of truth always lives on Walrus. If the database is lost, the [restore flow](/walrus-memory/sdk/usage/memwal) can rebuild it from Walrus.
+
+## What happens during restore
+
+Restore follows a different path from store and recall. Instead of reading vector rows from the indexed database, the relayer goes back to Walrus and Sui:
+
+1. The relayer queries the onchain Walrus `Blob` objects that the owner holds, filtered by the namespace metadata attached at write time.
+2. It compares the results against the indexed database to find the blobs it already indexed.
+3. It downloads, decrypts, re-embeds, and re-indexes only the missing blobs. It preserves each memory's `created_at` from the Sui creation transaction timestamp of its `Blob` object.
+
+Each call processes up to `limit` blobs (default 10). Restore skips blobs the relayer already indexed, so you can run it more than once safely.
