@@ -26,7 +26,7 @@ computed from its contents.
 
 Key properties:
 - **Reads are public:** no authentication needed to download a blob
-- **Writes require authentication:** uploading, updating, and deleting need a Bearer
+- **Writes and listing require authentication:** uploading, updating, deleting, and listing blobs need a Bearer
   token
 - **Overwrite semantics:** uploading to an existing key replaces the blob
 - **Content-addressed:** Oyster stores identical content only once

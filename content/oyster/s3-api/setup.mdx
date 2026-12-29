@@ -163,5 +163,5 @@ let client = aws_sdk_s3::Client::from_conf(config);
 :::warning
 Always set `force_path_style: true` (or equivalent). Oyster
 uses path-style URLs (`endpoint/bucket/key`), not virtual-hosted-style
-(`bucket.endpoint/key`).
+(`bucket.endpoint/key`). If an SDK request fails, check this setting first, then check that the endpoint matches your Oyster instance's endpoint URL and that the credentials are the `access_key_id` and `secret_access_key` returned in Step 1.
 :::
