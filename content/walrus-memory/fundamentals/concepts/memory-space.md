@@ -84,7 +84,7 @@ const memwal = MemWal.create({
 
 The **app ID** is the Walrus Memory package ID deployed on Sui (`MEMWAL_PACKAGE_ID`). Each relayer deployment ties to a single package ID. [Seal encryption](#what-is-seal-encryption) key derivation and Walrus blob metadata use this package ID.
 
-Two separate Walrus Memory deployments can each have a user with a `personal` namespace, and their memories never mix, because the app ID (package ID) is different. This means the vector database scopes queries by `owner + namespace`, while the encryption and blob discovery layer provides an additional isolation boundary through the package ID.
+Two separate Walrus Memory deployments can each have a user with a `personal` namespace, and their memories never mix, because the app ID (package ID) is different. The full triple `owner + namespace + app_id` forms the boundary, and because the package ID is part of encryption, a separate deployment with a different package ID provides cross-deployment isolation at the encryption layer.
 
 ## How it works in practice
 
