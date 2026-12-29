@@ -40,7 +40,7 @@ A Walrus shard that loses its slivers recovers them by requesting recovery symbo
 
 Consider that shard 3 fails, losing its slivers, and needs to recover them. Recovery symbols are ordinary sliver symbols: each one is the symbol where a contacted shard's sliver intersects the lost sliver. This example recovers the primary sliver first. When the other shards hold their slivers, either order works, and storage nodes recover both slivers concurrently. Only in the [worst-case initial sharing](red-stuff-parameters#worst-case-initial-sharing) does the secondary sliver have to come first, because it needs only $N-2f$ symbols.
 
-In the matrices in this section, red marks the symbols of the lost slivers and green marks the recovery symbols that other shards provide. Shards never store the lower-right quadrant. In the following matrix, row 3 is the primary sliver of shard 3 and column 3 is its secondary sliver.
+In the matrices in this section, red marks the symbols of the lost slivers and green marks the recovery symbols that other shards provide. Shards never store the lower-right quadrant, which is why the columns 5 and 6 entries ($r_{0,5}$ through $r_{2,6}$) appear only in the top three rows and the remaining positions in that quadrant are left blank. In the following matrix, row 3 is the primary sliver of shard 3 and column 3 is its secondary sliver.
 
 $$
 \left[

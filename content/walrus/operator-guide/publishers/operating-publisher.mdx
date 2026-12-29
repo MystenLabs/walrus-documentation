@@ -151,7 +151,7 @@ Replace `publisher` with `daemon` to run both an aggregator and publisher on the
 
 ## Sample `systemd` configuration
 
-The sample `systemd` configuration assumes that you have already downloaded the [client configuration](#client-config) and [created and funded the publisher wallet](#fund-publisher).
+The sample `systemd` configuration assumes that you have already downloaded the [client configuration](#client-config) and [created and funded the publisher wallet](#fund-publisher). The sample does not set `--n-clients`, so the service creates and funds the default of 8 sub-wallets; add `--n-clients NUM` to the `ExecStart` line to change this (see [Set sub-wallets and upload concurrency](#sub-wallets-concurrency)).
 
 To run the publisher as a production service, create a systemd service at `/etc/systemd/system/walrus-publisher.service`:
 
