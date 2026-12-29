@@ -11,8 +11,17 @@ keywords:
   - sync
   - namespace
   - middleware
+  - MemWal
+  - MemWalSync
+  - remember
+  - recall
+  - job_id
+  - LangChain
+  - OpenAI
+  - bulk remember
+  - asyncio
 goal:
-  description: Choose between the async Walrus Memory and sync SyncMemWal clients, configure the correct namespace for your data scope, and wire up the client in your Python application.
+  description: Choose between the async MemWal and sync MemWalSync clients, configure namespaces per client or per call, understand the async remember and job-polling model, apply bulk remember limits, and wire up LangChain or OpenAI middleware in your Python application.
   requires:
     - has_frontmatter:
         - title
