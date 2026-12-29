@@ -174,7 +174,7 @@ This prints the blob contents to stdout. Save to a file with `-o`:
 oyster read hello.txt --bucket my-bucket -o downloaded.txt
 ```
 
-> Reading blobs does not require an API key. Reads are public.
+> Reading blobs does not require an API key. Reads are public, so you can run `oyster read` against a deployment by passing only `--url <URL>` (the Oyster server URL), with no `--api-key`.
 
 ### List blobs
 

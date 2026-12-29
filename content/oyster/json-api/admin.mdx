@@ -91,7 +91,7 @@ Lists the accounts your app owns, oldest first, with the number of active
 (non-revoked) API keys on each. Requires admin-key authentication. Use this
 endpoint to look up an `account_id` after you create an account.
 
-**Response** (`200 OK`): an array of objects with these fields.
+**Response** (`200 OK`): a JSON array of account objects, oldest first, each with these fields.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -496,7 +496,7 @@ GET /api/v1/admin/app
 
 Returns the authenticated app, including the current webhook URL and
 the base64-encoded Ed25519 public key paired with it. Use this endpoint
-when you need to retrieve the response from `PUT /api/v1/admin/app/webhook`.
+at any time to read the app's current webhook URL and public key, including after calling `PUT /api/v1/admin/app/webhook`, which returns the same shape.
 
 **Response** (`200 OK`):
 

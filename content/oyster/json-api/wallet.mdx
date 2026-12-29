@@ -54,11 +54,11 @@ curl -s -H "Authorization: Bearer $API_KEY" \
 | Status | Condition |
 |--------|-----------|
 | `401` | Missing or invalid API key |
-| `503` | Wallet service unavailable (Pearl not configured or unreachable) |
+| `503` | Wallet service unavailable (Pearl not configured or unreachable). See [What is Pearl?](#what-is-pearl) |
 
 ## What is Pearl?
 
-Pearl is the custodial wallet service that runs alongside Oyster as a separate gRPC server. It derives Ed25519 keys through HKDF-SHA256 and signs Sui transaction blocks. Oyster asks Pearl for your account's wallet address, so this endpoint returns `503` when Oyster cannot reach Pearl.
+Pearl is the custodial wallet service that runs alongside Oyster as a separate gRPC server. It derives Ed25519 keys through HKDF-SHA256 and signs Sui transaction blocks. Oyster asks Pearl for your account's wallet address, so this endpoint returns `503` when Oyster cannot reach Pearl. Because Oyster does not cache the address and asks Pearl for it on each request, a `503` caused by a temporarily unreachable Pearl clears on its own: retry the request, and if it keeps returning `503`, Pearl is not configured or is still unreachable, so ask your operator to check that the Pearl gRPC server is running.
 
 ## Set the Oyster server address
 
